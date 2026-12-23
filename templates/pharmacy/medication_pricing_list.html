@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "تسعير الأدوية" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<section class="mc-hero mc-hero--page"><span class="mc-hero-chip">{% trans "إدارة الأسعار" %}</span><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><h1>{% trans "سياسة تسعير الأدوية" %}</h1><p>{% trans "مراجعة أسعار البيع المعتمدة لكل دواء" %}</p></div></div></section>
+<div class="alert alert-info">{% trans "يُحدد سعر بيع صريح لكل دواء. لا يُشتق سعر المريض تلقائياً من تكلفة الشراء، وتُسجل كل تعديلات الأسعار في AuditLog." %}</div>
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "قائمة الأسعار" %}</h2></div><div class="mc-panel-body p-0"><div class="table-responsive-mc"><table class="table table-hover align-middle mb-0 mc-table-stack"><thead><tr><th>{% trans "الرمز" %}</th><th>{% trans "الدواء" %}</th><th>{% trans "سعر البيع للمريض" %}</th><th>{% trans "الإجراء" %}</th></tr></thead><tbody>{% for medication in medications %}<tr><td data-label="{% trans 'الرمز' %}"><span class="mc-badge mc-badge-muted">{{ medication.code }}</span></td><td class="fw-semibold" data-label="{% trans 'الدواء' %}">{{ medication.name }} {{ medication.strength }}</td><td dir="ltr" data-label="{% trans 'سعر البيع للمريض' %}">{{ medication.sale_price }}</td><td data-label="{% trans 'الإجراء' %}"><a class="btn btn-sm btn-outline-primary" href="{% url 'pharmacy:medication_price_update' medication.pk %}">{% trans "تعديل السعر" %}</a></td></tr>{% empty %}<tr><td colspan="4"><div class="mc-empty-state"><strong>{% trans "لا توجد أدوية فعالة." %}</strong></div></td></tr>{% endfor %}</tbody></table></div></div></section>
+</div>
+{% endblock %}

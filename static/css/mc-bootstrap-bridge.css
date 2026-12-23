@@ -1,0 +1,61 @@
+/* Bootstrap utility bridge.
+   Bootstrap ships color utilities (.bg-white, .text-muted, .border-top ...) with !important inside the
+   `vendor` layer. For !important declarations the EARLIER layer wins, so ordinary overrides in later layers
+   can never beat them. The `bs-fix` layer is declared before `vendor`, so these !important rules do.
+   Every color here comes from tokens, so both themes stay correct. Do not add non-important rules here. */
+@layer bs-fix, vendor, reset, tokens, base, layout, components, utilities, overrides;
+
+@layer bs-fix {
+  /* ---- Backgrounds ---- */
+  .bg-white, .bg-body, .bg-body-tertiary { background-color: var(--surface) !important; }
+  .bg-light, .bg-body-secondary, .bg-secondary { background-color: var(--surface-soft) !important; color: var(--ink) !important; }
+  .bg-dark { background-color: var(--surface-strong) !important; color: var(--ink) !important; }
+  .bg-primary { background-color: var(--teal-2) !important; color: var(--button-text) !important; }
+  .bg-success { background-color: var(--emerald) !important; color: var(--button-success-text) !important; }
+  .bg-danger { background-color: var(--danger) !important; color: var(--button-danger-text) !important; }
+  .bg-warning { background-color: var(--mc-warning) !important; color: var(--button-warning-text) !important; }
+  .bg-info { background-color: var(--cyan) !important; color: var(--button-info-text) !important; }
+  .bg-transparent { background-color: transparent !important; }
+
+  /* Soft tints (.bg-X.bg-opacity-10): tinted surface + readable colored text. */
+  .bg-primary.bg-opacity-10, .bg-primary.bg-opacity-25 { background-color: color-mix(in oklab, var(--teal) 14%, var(--surface)) !important; color: var(--teal-2) !important; }
+  .bg-success.bg-opacity-10, .bg-success.bg-opacity-25 { background-color: color-mix(in oklab, var(--emerald) 14%, var(--surface)) !important; color: var(--emerald) !important; }
+  .bg-danger.bg-opacity-10, .bg-danger.bg-opacity-25 { background-color: color-mix(in oklab, var(--danger) 14%, var(--surface)) !important; color: var(--danger) !important; }
+  .bg-warning.bg-opacity-10, .bg-warning.bg-opacity-25 { background-color: color-mix(in oklab, var(--mc-warning) 16%, var(--surface)) !important; color: var(--mc-warning) !important; }
+  .bg-info.bg-opacity-10, .bg-info.bg-opacity-25 { background-color: color-mix(in oklab, var(--cyan) 14%, var(--surface)) !important; color: var(--cyan) !important; }
+
+  /* ---- Text ---- */
+  .text-muted, .text-body-secondary, .text-secondary { color: var(--muted) !important; }
+  .text-body, .text-body-emphasis, .text-dark, .text-black, .text-reset { color: var(--ink) !important; }
+  .text-primary { color: var(--teal-2) !important; }
+  .text-success { color: var(--emerald) !important; }
+  .text-danger { color: var(--danger) !important; }
+  .text-warning { color: var(--mc-warning) !important; }
+  .text-info { color: var(--cyan) !important; }
+  .text-white-50 { color: var(--muted) !important; }
+  .link-primary { color: var(--teal-2) !important; }
+  .link-secondary, .link-dark, .link-body-emphasis { color: var(--ink) !important; }
+  .link-light { color: var(--ink) !important; }
+
+  /* text-bg-* pairs (solid pills) */
+  .text-bg-primary { color: var(--button-text) !important; background-color: var(--teal-2) !important; }
+  .text-bg-success { color: var(--button-success-text) !important; background-color: var(--emerald) !important; }
+  .text-bg-danger { color: var(--button-danger-text) !important; background-color: var(--danger) !important; }
+  .text-bg-warning { color: var(--button-warning-text) !important; background-color: var(--mc-warning) !important; }
+  .text-bg-info { color: var(--button-info-text) !important; background-color: var(--cyan) !important; }
+  .text-bg-secondary, .text-bg-light, .text-bg-dark { color: var(--ink) !important; background-color: var(--surface-soft) !important; }
+
+  /* ---- Borders ---- */
+  .border, .border-top, .border-bottom, .border-start, .border-end { border-color: var(--line) !important; }
+  .border-primary { border-color: var(--teal) !important; }
+  .border-success { border-color: var(--emerald) !important; }
+  .border-danger { border-color: var(--danger) !important; }
+  .border-warning { border-color: var(--mc-warning) !important; }
+  .border-info { border-color: var(--cyan) !important; }
+  .border-light, .border-secondary, .border-dark { border-color: var(--line) !important; }
+
+  /* ---- Motion kill switch: user chose "off", or "auto" while the OS asks to reduce motion. ---- */
+  html[data-motion-active="0"] *, html[data-motion-active="0"] *::before, html[data-motion-active="0"] *::after {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+}

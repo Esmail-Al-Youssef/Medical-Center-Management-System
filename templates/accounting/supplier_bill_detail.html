@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load ui_i18n %}
+{% block title %}{% trans "ذمة المورد #" %}{{ bill.pk }}{% endblock %}
+{% block content %}
+<div class="accounting-page">
+  <section class="mc-hero mc-hero--page mb-4"><span class="mc-hero-chip">{% trans "المحاسبة والموردون" %}</span><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><h1>{% trans "تفاصيل ذمة المورد" %}</h1><p>{% trans "متابعة منظمة وآمنة للحركات والأرصدة المالية" %}</p></div></div></section>
+
+
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h1 class="h4 mb-1">{% trans "ذمة المورد #" %}{{ bill.pk }}</h1><p class="text-muted mb-0">{{ bill.purchase_order.supplier.name }}{% trans " · طلب الشراء #" %}{{ bill.purchase_order_id }}</p></div>{% if bill.balance_due > 0 %}<a class="btn btn-primary accounting-primary-btn" href="{% url 'accounting:supplier_settlement_add' bill.pk %}">{% trans "تسجيل تسوية" %}</a>{% endif %}</div>
+<div class="row g-3 mb-4"><div class="col-md-4"><div class="mc-stat-card"><div class="mc-stat-label">{% trans "قيمة الذمة" %}</div><div class="mc-stat-value" dir="ltr">{{ bill.total_amount }}</div></div></div><div class="col-md-4"><div class="mc-stat-card"><div class="mc-stat-label">{% trans "إجمالي المسدد" %}</div><div class="mc-stat-value" dir="ltr">{{ bill.total_settled }}</div></div></div><div class="col-md-4"><div class="mc-stat-card"><div class="mc-stat-label">{% trans "الرصيد المتبقي" %}</div><div class="mc-stat-value" dir="ltr">{{ bill.balance_due }}</div></div></div></div>
+<div class="mc-panel"><div class="mc-panel-head"><h2 class="h6 mb-0">{% trans "سجل التسويات" %}</h2></div><div class="table-responsive-mc"><table class="table table-hover accounting-table mb-0"><thead><tr><th>{% trans "التاريخ" %}</th><th>{% trans "المبلغ" %}</th><th>{% trans "رقم حركة الصندوق" %}</th><th>{% trans "الوردية" %}</th><th>{% trans "المسجل" %}</th></tr></thead><tbody>{% for settlement in bill.settlements.all %}<tr><td>{{ settlement.created_at|date:"Y-m-d H:i" }}</td><td dir="ltr">{{ settlement.amount }}</td><td>#{{ settlement.cash_movement_id }}</td><td>#{{ settlement.cash_movement.session_id }}</td><td>{{ settlement.recorded_by.get_full_name|default:settlement.recorded_by.username }}</td></tr>{% empty %}<tr><td colspan="5" class="text-center text-muted p-3">{% trans "لم تسجل أي تسوية بعد." %}</td></tr>{% endfor %}</tbody></table></div></div>
+  </div>
+{% endblock %}

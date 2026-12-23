@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load ui_i18n %}
+{% load i18n %}
+{% block title %}{% trans "الفواتير" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<section class="mc-hero mc-hero--page"><span class="mc-hero-chip">{% trans "الإدارة المالية" %}</span><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><h1>{% trans "الفواتير" %}</h1><p>{% trans "متابعة فواتير المرضى والأرصدة وحالة السداد" %}</p></div></div></section>
+<section class="mc-panel">
+  <div class="mc-panel-head"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2"><div><h2 class="h5 fw-bold mb-1">{% trans "سجل الفواتير" %}</h2><p class="small text-muted mb-0">{% trans "الفواتير المسجلة في النظام" %}</p></div><span class="d-flex align-items-center gap-2">{% include "includes/export_button.html" %}<span class="mc-badge mc-badge-muted">{{ invoices|length }}{% trans " سجل" %}</span></span></div></div>
+  {% if invoices %}
+  <div class="table-responsive-mc"><table class="table table-hover align-middle mb-0 mc-table-stack"><thead><tr><th>{% trans "المريض" %}</th><th class="text-end">{% trans "الإجمالي" %}</th><th class="text-end">{% trans "المدفوع" %}</th><th class="text-end">{% trans "المتبقي" %}</th><th>{% trans "الحالة" %}</th><th class="text-center">{% trans "الإجراء" %}</th></tr></thead><tbody>
+  {% for invoice in invoices %}<tr><td class="fw-semibold" data-label="{% trans 'المريض' %}">{{ invoice.patient.full_name }}</td><td dir="ltr" class="text-end" data-label="{% trans 'الإجمالي' %}">{{ invoice.total_amount }}</td><td dir="ltr" class="text-end text-success" data-label="{% trans 'المدفوع' %}">{{ invoice.total_paid }}</td><td dir="ltr" class="text-end fw-semibold" data-label="{% trans 'المتبقي' %}">{{ invoice.balance_due }}</td><td data-label="{% trans 'الحالة' %}"><span class="mc-badge mc-badge-info">{{ invoice.get_status_display|choice_label }}</span></td><td class="text-center" data-label="{% trans 'الإجراء' %}"><a href="{% url 'billing:invoice_detail' invoice.pk %}" class="btn btn-sm btn-outline-primary px-3">{% trans "عرض التفاصيل" %}</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}{% trans "لا توجد فواتير لعرضها حالياً." as empty_text %}{% trans "لا توجد فواتير بعد" as empty_title %}{% include "includes/empty_state.html" with icon="invoice" title=empty_title text=empty_text %}{% endif %}
+</section>
+</div>
+{% endblock %}

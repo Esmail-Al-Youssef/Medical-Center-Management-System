@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "مرحباً بك في بوابتك" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "بوابة المريض" as page_chip %}{% trans "مرحباً بك في بوابتك" as page_title %}{% trans "ملخص سريع لمواعيدك ونتائجك وفواتيرك." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+{% include "portal/_nav.html" %}
+{% if not patient %}
+{% trans "حسابك غير مرتبط بملف مريض بعد" as t %}{% trans "يرجى مراجعة الاستقبال لربط حسابك بملفك الطبي." as x %}{% include "includes/empty_state.html" with icon="users" title=t text=x %}
+{% else %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4">{% trans "مواعيد قادمة" as l %}{% include "includes/stat_card.html" with label=l value=upcoming|length icon="calendar" tone="teal" %}</div>
+  <div class="col-md-4">{% trans "نتائج تحاليل جاهزة" as l %}{% include "includes/stat_card.html" with label=l value=lab_ready icon="flask" tone="purple" %}</div>
+  <div class="col-md-4">{% trans "رصيد مستحق" as l %}{% include "includes/stat_card.html" with label=l value=balance_due icon="invoice" tone="teal" %}</div>
+</div>
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "أقرب المواعيد" %}</h2></div>
+{% if upcoming %}<ul class="list-group list-group-flush">{% for a in upcoming %}<li class="list-group-item">{{ a.date }} — {{ a.start_time|time:"H:i" }} · {{ a.doctor }} · {{ a.clinic }}</li>{% endfor %}</ul>
+{% else %}{% trans "لا توجد مواعيد قادمة." as x %}{% include "includes/empty_state.html" with icon="calendar" text=x %}{% endif %}</section>
+{% endif %}
+</div>
+{% endblock %}

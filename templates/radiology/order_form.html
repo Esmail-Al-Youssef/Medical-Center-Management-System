@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "طلب أشعة جديد" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page radiology-form-page">
+{% trans "خدمات التصوير الطبي" as page_chip %}{% trans "إنشاء طلب تصوير طبي" as page_title %}{% trans "أدخل بيانات طلب الأشعة لإرساله إلى فريق التصوير." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات طلب الأشعة" %}</h2><span class="text-muted small">{% trans "يرجى مراجعة البيانات قبل الحفظ" %}</span></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">{% for field in form %}<div>{% include "includes/form_field.html" %}</div>{% endfor %}</div>
+        {% url 'radiology:order_list' as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=_("حفظ الطلب") %}
+    </form>
+</section>
+</div>
+{% endblock %}

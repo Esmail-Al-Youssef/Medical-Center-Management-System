@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load ui_i18n %}
+{% load i18n %}
+{% block title %}{% trans "تفاصيل طلب المختبر" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page lab-page">
+{% trans "لم تسجل" as not_entered_yet %}
+{% trans "إدارة خدمات المختبر" as page_chip %}{% trans "تفاصيل طلب المختبر" as page_title %}{% trans "العودة" as back_label %}{% url 'laboratory:order_list' as back_url %}
+<section class="mc-hero mc-hero--page"><span class="mc-hero-chip">{{ page_chip }}</span><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><h1>{% trans "طلب المختبر #" %}{{ order.pk }}</h1><p>{{ order.patient.full_name }} · {{ order.patient.medical_number }}</p></div><div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-light" href="{% url 'laboratory:print_report' order.pk %}" target="_blank" rel="noopener">{% trans "عرض / طباعة التقرير المخبري" %}</a><a class="btn btn-primary" href="{{ back_url }}">{{ back_label }}</a></div></div></section>
+
+<section class="mc-panel"><div class="mc-panel-body">
+    <dl class="mc-dl">
+        <div><dt>{% trans "الطبيب:" %}</dt><dd>{{ order.ordered_by|default:"-" }}</dd></div>
+        <div><dt>{% trans "الأولوية:" %}</dt><dd>{{ order.get_priority_display|choice_label }}</dd></div>
+        <div><dt>{% trans "الحالة:" %}</dt><dd>{{ order.get_status_display|choice_label }}</dd></div>
+        <div><dt>{% trans "تاريخ الطلب:" %}</dt><dd>{{ order.created_at|date:"Y-m-d H:i" }}</dd></div>
+    </dl>
+    {% if order.clinical_notes %}<hr><strong>{% trans "ملاحظات سريرية:" %}</strong><p class="mb-0">{{ order.clinical_notes|linebreaksbr }}</p>{% endif %}
+</div></section>
+
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "التحاليل والنتائج" %}</h2></div>
+    {% if order.items.all %}
+    <div class="table-responsive-mc"><table class="table align-middle mc-table-stack">
+        <thead><tr><th>{% trans "التحليل" %}</th><th>{% trans "العينة" %}</th><th>{% trans "النتيجة" %}</th><th>{% trans "المجال المرجعي" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "الإجراء" %}</th></tr></thead>
+        <tbody>
+        {% for item in order.items.all %}
+            <tr>
+                <td data-label="{% trans 'التحليل' %}"><strong>{{ item.test.name }}</strong> <small class="text-muted">({{ item.test.code }})</small></td>
+                <td data-label="{% trans 'العينة' %}">{{ item.test.specimen|default:"-" }}</td>
+                <td data-label="{% trans 'النتيجة' %}">{{ item.result_value|default:not_entered_yet }} {{ item.unit_snapshot }}</td>
+                <td data-label="{% trans 'المجال المرجعي' %}">{{ item.reference_range_snapshot|default:"-" }}</td>
+                <td data-label="{% trans 'الحالة' %}">{% include "includes/status_badge.html" with tone="info" label=item.get_status_display|choice_label %}</td>
+                <td data-label="{% trans 'الإجراء' %}">
+                    {% if request.user.role == "LAB_TECHNICIAN" or request.user.role == "ADMIN" %}{% if item.status != "VERIFIED" %}<a class="btn btn-sm btn-outline-primary" href="{% url 'laboratory:enter_result' order.pk item.pk %}">{% trans "إدخال النتيجة" %}</a>{% endif %}{% endif %}
+                    {% if item.status == "RESULTED" and request.user.role == "ADMIN" or item.status == "RESULTED" and request.user.role == "DOCTOR" %}<form class="d-inline" method="post" action="{% url 'laboratory:verify_result' order.pk item.pk %}">{% csrf_token %}<button class="btn btn-sm btn-success" type="submit">{% trans "اعتماد النتيجة" %}</button></form>{% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    {% else %}
+    {% trans "لا توجد تحاليل في هذا الطلب." as msg %}{% include "includes/empty_state.html" with icon="flask" text=msg %}
+    {% endif %}
+</section>
+
+{% if request.user.role == "LAB_TECHNICIAN" or request.user.role == "ADMIN" %}{% if not order.collected_at and order.status == "ORDERED" %}<form method="post" action="{% url 'laboratory:collect_sample' order.pk %}" class="mb-4">{% csrf_token %}<button class="btn btn-primary" type="submit">{% trans "تأكيد سحب العينة" %}</button></form>{% endif %}{% endif %}
+{% if request.user.role == "ADMIN" and order.status == "ORDERED" and not order.collected_at %}
+<section class="mc-panel"><div class="mc-panel-body">
+    <form method="post" action="{% url 'laboratory:cancel_order' order.pk %}" data-confirm="{% trans 'هل أنت متأكد من إلغاء طلب المختبر؟' %}">{% csrf_token %}
+        <div class="mc-field"><label for="cancel-reason">{% trans "سبب الإلغاء (إلزامي)" %}</label><textarea class="form-control" id="cancel-reason" name="reason" rows="2" required maxlength="1000"></textarea><div class="mc-field-help">{% trans "لا يمكن الإلغاء إذا بدأ سحب العينة أو وُجدت دفعة مالية فعالة." %}</div></div>
+        <button class="btn btn-outline-danger" type="submit">{% trans "إلغاء طلب المختبر" %}</button>
+    </form>
+</div></section>
+{% endif %}
+</div>
+{% endblock %}

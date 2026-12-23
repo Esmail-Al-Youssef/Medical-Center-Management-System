@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "لوحة مالك المنصة" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "مالك المنصة" as page_chip %}{% trans "المستشفيات والاشتراكات" as page_title %}{% trans "إضافة مستشفى" as add_label %}{% url 'platform_console:wizard' 1 as add_url %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title action_url=add_url action_label=add_label %}
+{% if pending_total %}<div class="alert alert-warning" role="alert">{% blocktrans %}دفعات بانتظار التأكيد: {{ pending_total }}{% endblocktrans %}</div>{% endif %}
+{% if not owner_hospital_ctx %}<div class="alert alert-info" role="status">{% trans "لفتح بقية الواجهات (المرضى، المواعيد، الفواتير، الأطباء…) اضغط «إدارة المستشفى» في صف المستشفى المطلوب؛ بعدها تملك صلاحيات كاملة داخله." %}</div>{% endif %}
+<div class="mc-role-kpi-grid">
+<div class="mc-admin-kpi">{% trans "المستشفيات" as l1 %}{% include "includes/stat_card.html" with value=totals.hospitals label=l1 icon="hospital" tone="info" %}</div>
+<div class="mc-admin-kpi">{% trans "الفروع" as l2 %}{% include "includes/stat_card.html" with value=totals.branches label=l2 icon="building" tone="info" %}</div>
+<div class="mc-admin-kpi">{% trans "الموظفون" as l3 %}{% include "includes/stat_card.html" with value=totals.staff label=l3 icon="users" tone="info" %}</div>
+<div class="mc-admin-kpi">{% trans "المرضى" as l4 %}{% include "includes/stat_card.html" with value=totals.patients label=l4 icon="user" tone="info" %}</div>
+<div class="mc-admin-kpi">{% trans "الأطباء" as l5 %}{% include "includes/stat_card.html" with value=totals.doctors label=l5 icon="steth" tone="info" %}</div>
+<div class="mc-admin-kpi">{% trans "المواعيد" as l6 %}{% include "includes/stat_card.html" with value=totals.appointments label=l6 icon="calendar" tone="info" %}</div>
+<div class="mc-admin-kpi">{% trans "اشتراكات فعّالة" as l7 %}{% include "includes/stat_card.html" with value=totals.active_subs label=l7 icon="check" tone="success" %}</div>
+<div class="mc-admin-kpi">{% trans "اشتراكات موقوفة (قراءة فقط)" as l8 %}{% include "includes/stat_card.html" with value=totals.suspended_subs label=l8 icon="clock" tone="danger" %}</div>
+<div class="mc-admin-kpi">{% trans "إجمالي الإيرادات" as l9 %}{% include "includes/stat_card.html" with value=totals.revenue label=l9 icon="wallet" tone="success" %}</div>
+<div class="mc-admin-kpi">{% trans "طلبات المختبر" as l10 %}{% include "includes/stat_card.html" with value=totals.lab_orders label=l10 icon="flask" tone="info" %}</div>
+<div class="mc-admin-kpi">{% trans "طلبات الأشعة" as l11 %}{% include "includes/stat_card.html" with value=totals.radiology_orders label=l11 icon="scan" tone="info" %}</div>
+<div class="mc-admin-kpi">{% trans "وصفات الصيدلية" as l12 %}{% include "includes/stat_card.html" with value=totals.prescriptions label=l12 icon="pill" tone="info" %}</div>
+</div>
+<p><a href="{% url 'platform_console:plan_list' %}">{% trans "إدارة الباقات والأسعار" %}</a></p>
+<section class="mc-panel"><div class="table-responsive-mc"><table class="table table-hover align-middle mc-table-stack">
+<thead><tr><th>{% trans "المستشفى" %}</th><th>{% trans "المحافظة" %}</th><th>{% trans "المدير الأساسي" %}</th><th>{% trans "الفروع" %}</th><th>{% trans "الموظفون" %}</th><th>{% trans "المرضى" %}</th><th>{% trans "الاشتراك" %}</th><th>{% trans "مدفوع حتى" %}</th><th>{% trans "دفعات معلّقة" %}</th><th></th></tr></thead>
+<tbody>{% for r in rows %}<tr>
+<td data-label="{% trans 'المستشفى' %}"><strong>{{ r.hospital.name }}</strong></td>
+<td data-label="{% trans 'المحافظة' %}">{{ r.hospital.get_governorate_display|choice_label }}</td>
+<td data-label="{% trans 'المدير الأساسي' %}">{% if r.primary %}{{ r.primary.get_full_name|default:r.primary.username }}{% else %}<span class="text-muted">{% trans "بلا مدير بعد" %}</span>{% endif %}</td>
+<td data-label="{% trans 'الفروع' %}">{{ r.branches }}</td>
+<td data-label="{% trans 'الموظفون' %}">{{ r.staff }}</td>
+<td data-label="{% trans 'المرضى' %}">{{ r.patients }}</td>
+<td data-label="{% trans 'الاشتراك' %}">{% if r.state == "ACTIVE" %}<span class="mc-badge mc-badge-success">{% trans "فعّال" %}</span>{% elif r.state == "TRIAL" %}<span class="mc-badge mc-badge-info">{% trans "تجربة مجانية" %}</span>{% elif r.state == "GRACE" %}<span class="mc-badge mc-badge-warning">{% trans "فترة سماح" %}</span>{% else %}<span class="mc-badge mc-badge-danger">{% trans "قراءة فقط" %}</span>{% endif %}</td>
+<td data-label="{% trans 'مدفوع حتى' %}">{{ r.sub.paid_until|date:"Y-m-d"|default:"—" }}</td>
+<td data-label="{% trans 'دفعات معلّقة' %}">{{ r.pending }}</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'platform_console:hospital_detail' r.hospital.pk %}">{% trans "التفاصيل" %}</a>
+{% if r.hospital.is_active %}<form method="post" action="{% url 'platform_console:switch' r.hospital.pk %}" class="d-inline">{% csrf_token %}<button type="submit" class="btn btn-sm btn-primary">{% trans "إدارة المستشفى" %}</button></form>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="10" class="text-muted">{% trans "لا توجد مستشفيات بعد." %}</td></tr>{% endfor %}</tbody></table></div></section>
+{% if recent_activity %}<section class="mc-panel mt-3"><h2 class="h6 p-3 mb-0">{% trans "آخر نشاط للمالك" %}</h2><div class="table-responsive-mc"><table class="table table-sm mc-table-stack"><tbody>{% for a in recent_activity %}<tr><td>{{ a.created_at|date:"Y-m-d H:i" }}</td><td>{{ a.hospital.name|default:"—" }}</td><td>{{ a.details }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+</div>
+{% endblock %}

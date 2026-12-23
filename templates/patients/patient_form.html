@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% if object %}{% trans "تعديل بيانات مريض" %}{% else %}{% trans "تسجيل مريض جديد" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% if object %}{% trans "تعديل بيانات مريض" as page_title %}{% else %}{% trans "تسجيل مريض جديد" as page_title %}{% endif %}{% trans "إدارة ملفات المرضى" as page_chip %}{% trans "أدخل البيانات المطلوبة واحفظها ضمن السجل المعتمد للمريض" as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% if object %}{% trans "بيانات المريض" %}{% else %}{% trans "معلومات التسجيل" %}{% endif %}</h2></div>
+    <div class="mc-panel-body">
+        {# تحذير التكرار المحتمل القادم من PatientCreateView.form_valid() (possible_duplicates). #}
+        {% if possible_duplicates %}
+        <div class="alert alert-warning" role="alert">
+            <strong>{% trans "تنبيه:" %}</strong> {% trans "وجدنا مريضاً/مرضى بنفس الاسم وتاريخ الميلاد مسجَّلين مسبقاً:" %}
+            <ul class="mb-2 mt-2">
+                {% for dup in possible_duplicates %}<li><a href="{% url 'patients:patient_detail' dup.pk %}" target="_blank" rel="noopener">{{ dup.full_name }} — {{ dup.medical_number }}</a></li>{% endfor %}
+            </ul>
+            {% trans 'إذا كنت متأكداً أن هذا مريض مختلف فعلاً، اضغط "تسجيل رغم ذلك" أدناه.' %}
+        </div>
+        {% endif %}
+
+        <form method="post" novalidate>{% csrf_token %}
+            {% include "includes/form_errors.html" %}
+            <div class="mc-form-grid">
+                {% for field in form %}<div{% if field.name == "address" or field.name == "allergies" or field.name == "chronic_conditions" %} class="mc-form-span"{% endif %}>{% include "includes/form_field.html" %}</div>{% endfor %}
+            </div>
+            <div class="mc-form-foot">
+                {% if possible_duplicates %}<input type="hidden" name="confirm_despite_duplicates" value="1"><button type="submit" class="btn btn-warning px-4">{% trans "تسجيل رغم ذلك" %}</button>{% else %}<button type="submit" class="btn btn-primary px-4">{% trans "حفظ البيانات" %}</button>{% endif %}
+                <a href="{% url 'patients:patient_list' %}" class="btn btn-outline-secondary">{% trans "إلغاء" %}</a>
+            </div>
+        </form>
+    </div>
+</section>
+</div>
+{% endblock %}

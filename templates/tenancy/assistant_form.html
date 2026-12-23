@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "مدير مساعد" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "المديرون المساعدون" as page_chip %}{% trans "بيانات المدير المساعد" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow"><form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+{% include "includes/form_errors.html" %}
+<div class="mc-form-grid">{% for field in form %}<div class="{% if field.name == 'branches' or field.name == 'features' %}mc-form-span{% endif %}">{% include "includes/form_field.html" with field=field %}</div>{% endfor %}</div>
+{% url 'tenancy:assistant_list' as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url %}
+</form></section>
+</div>
+{% endblock %}

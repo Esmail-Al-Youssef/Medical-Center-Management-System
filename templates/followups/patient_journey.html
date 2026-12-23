@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load ui_i18n %}
+{% block title %}{% with i18n_patient=patient.full_name %}{% blocktrans with patient=i18n_patient %}رحلة المريض | {{ patient }}{% endblocktrans %}{% endwith %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "رحلة المريض" as page_title %}{% trans "سجل المتابعة والنتائج المخبرية المرتبطة بالملف الطبي" as page_sub %}{% trans "العودة إلى ملف المريض" as back_label %}{% url 'patients:patient_detail' patient.pk as back_url %}
+{% include "includes/page_header.html" with chip=patient.full_name title=page_title subtitle=page_sub action_url=back_url action_label=back_label %}
+<div class="mc-journey">
+  <aside class="mc-journey-card">
+    <div class="mc-journey-avatar" aria-hidden="true"><svg class="mc-i"><use href="#i-user"/></svg></div>
+    <h2 class="h5 fw-bold">{{ patient.full_name }}</h2>
+    <div class="text-muted small mb-2">{% trans "رقم الملف الطبي" %}</div>
+    <div class="fw-bold mb-3">{{ patient.medical_number }}</div>
+    <span class="badge bg-success-subtle text-success-emphasis">{% trans "متابعة مستمرة" %}</span>
+  </aside>
+  <div>
+    <section class="mc-journey-panel">
+      <h2 class="h5 fw-bold mb-3">{% trans "السجل الزمني للمتابعة" %}</h2>
+      {% if followups %}
+      <ol class="mc-timeline">
+        {% for item in followups %}
+        <li class="{% if item.status == 'DONE' %}done{% elif item.is_overdue or item.status == 'LATE' or item.status == 'MISSED' %}late{% else %}pending{% endif %}">
+          <div class="d-flex justify-content-between flex-wrap gap-2">
+            <strong>{{ item.scheduled_date }}</strong>
+            {% if item.is_overdue %}<span class="badge text-bg-danger">{% trans "متأخرة" %}</span>
+            {% elif item.status == "DONE" %}<span class="badge text-bg-success">{{ item.get_status_display|choice_label }}</span>
+            {% elif item.status == "MISSED" or item.status == "LATE" %}<span class="badge text-bg-danger">{{ item.get_status_display|choice_label }}</span>
+            {% else %}<span class="badge text-bg-warning">{{ item.get_status_display|choice_label }}</span>{% endif %}
+          </div>
+          {% if item.outcome %}<p class="mb-1 mt-2">{{ item.outcome }}</p>{% endif %}
+          {% if item.adherence_note %}<p class="small text-muted mb-0">{% with i18n_note=item.adherence_note %}{% blocktrans with note=i18n_note %}ملاحظة الالتزام: {{ note }}{% endblocktrans %}{% endwith %}</p>{% endif %}
+          {% if item.visit %}<div class="small text-muted mt-1">{% with i18n_visit_id=item.visit.pk %}{% blocktrans with visit_id=i18n_visit_id %}الزيارة المرتبطة: #{{ visit_id }}{% endblocktrans %}{% endwith %}</div>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}<div class="mc-empty-state"><svg class="mc-i" aria-hidden="true"><use href="#i-followup"/></svg><strong>{% trans "لا توجد سجلات متابعة مسجلة لهذا المريض." %}</strong><span>{% trans "ستظهر سجلات المتابعة هنا عند تسجيلها." %}</span></div>{% endif %}
+    </section>
+    <section class="mc-journey-panel">
+      <h2 class="h5 fw-bold mb-3">{% trans "ملاحظات الطبيب" %}</h2>
+      {% if latest_note %}
+        {% if latest_note.outcome %}<p class="mb-2">{{ latest_note.outcome }}</p>{% endif %}
+        {% if latest_note.adherence_note %}<p class="text-muted mb-1">{% with i18n_note=latest_note.adherence_note %}{% blocktrans with note=i18n_note %}ملاحظة الالتزام: {{ note }}{% endblocktrans %}{% endwith %}</p>{% endif %}
+        <small class="text-muted">{% with i18n_scheduled_date=latest_note.scheduled_date %}{% blocktrans with scheduled_date=i18n_scheduled_date %}تاريخ المتابعة: {{ scheduled_date }}{% endblocktrans %}{% endwith %}</small>
+      {% else %}<div class="mc-empty-state"><svg class="mc-i" aria-hidden="true"><use href="#i-record"/></svg><strong>{% trans "لا توجد ملاحظات فعلية مسجلة في المتابعات." %}</strong></div>{% endif %}
+    </section>
+    <section class="mc-journey-panel">
+      <h2 class="h5 fw-bold mb-3">{% trans "التحاليل الأخيرة" %}</h2>
+      {% if lab_orders %}
+        <div class="table-responsive-mc"><table class="table align-middle mb-0 mc-table-stack">
+          <thead><tr><th>{% trans "رقم الطلب" %}</th><th>{% trans "التاريخ" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "النتائج" %}</th><th>{% trans "التقرير" %}</th></tr></thead>
+          <tbody>{% for order in lab_orders %}
+            <tr><td data-label="{% trans 'رقم الطلب' %}">#{{ order.pk }}</td><td data-label="{% trans 'التاريخ' %}">{{ order.created_at|date:"Y-m-d" }}</td><td data-label="{% trans 'الحالة' %}">{{ order.get_status_display|choice_label }}</td>
+              <td data-label="{% trans 'النتائج' %}">{% for result in order.items.all %}<div class="small">{{ result.test.name }}: {% trans "بانتظار النتيجة" as translated_default_262 %}{{ result.result_value|default:translated_default_262  }} ({{ result.get_status_display|choice_label }})</div>{% empty %}<span class="text-muted">{% trans "لا توجد عناصر" %}</span>{% endfor %}</td>
+              <td data-label="{% trans 'التقرير' %}"><a class="btn btn-sm btn-outline-primary" href="{% url 'laboratory:print_report' order.pk %}" target="_blank" rel="noopener">{% trans "عرض التقرير" %}</a></td>
+            </tr>
+          {% endfor %}</tbody>
+        </table></div>
+      {% else %}<div class="mc-empty-state"><svg class="mc-i" aria-hidden="true"><use href="#i-flask"/></svg><strong>{% trans "لا توجد طلبات تحاليل مرتبطة بهذا المريض ضمن صلاحيات حسابك." %}</strong></div>{% endif %}
+    </section>
+  </div>
+</div>
+</div>
+{% endblock %}

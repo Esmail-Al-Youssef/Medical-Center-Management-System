@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "إضافة مستشفى" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "إضافة مستشفى" as page_title %}{% trans "الخطوة" as step_word %}
+{% include "includes/page_header.html" with chip=step_word title=page_title subtitle=step %}
+<p class="text-muted">{% trans "الخطوة" %} {{ step }} / 5</p>
+<section class="mc-panel mc-form-panel mc-form-panel--narrow"><form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+{% include "includes/form_errors.html" %}
+<div class="mc-form-grid">{% for field in form %}<div>{% include "includes/form_field.html" with field=field %}</div>{% endfor %}</div>
+{% url 'platform_console:overview' as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=_("التالي") %}
+</form></section>
+</div>
+{% endblock %}

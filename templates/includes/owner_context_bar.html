@@ -1,0 +1,11 @@
+{% load i18n %}{% if owner_hospital_ctx %}
+<div class="mc-owner-bar" role="region" aria-label="{% trans 'سياق مالك المنصة' %}">
+    <span class="mc-owner-bar-item"><b>{% trans "المستشفى" %}:</b> {{ owner_hospital_ctx.name }}</span>
+    <span class="mc-owner-bar-item"><b>{% trans "الفرع" %}:</b> {% if active_branch %}{{ active_branch }}{% else %}{% trans "كل الفروع" %}{% endif %}</span>
+    <span class="mc-owner-bar-item"><b>{% trans "نوع الحساب" %}:</b> {% trans "مالك المنصة" %}</span>
+    <span class="mc-owner-bar-actions">
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'platform_console:overview' %}">{% trans "اختيار مستشفى آخر" %}</a>
+        <form method="post" action="{% url 'platform_console:leave' %}" class="d-inline">{% csrf_token %}<button type="submit" class="btn btn-sm btn-primary">{% trans "العودة إلى لوحة المنصة" %}</button></form>
+    </span>
+</div>
+{% endif %}

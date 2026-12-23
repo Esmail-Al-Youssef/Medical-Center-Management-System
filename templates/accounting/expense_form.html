@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}{% block title %}{% trans "تسجيل مصروف صندوق" %}{% endblock %}{% block content %}
+<div class="accounting-page">
+  <section class="mc-hero mc-hero--page mb-4"><span class="mc-hero-chip">{% trans "المحاسبة والصندوق" %}</span><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><h1>{% trans "تسجيل مصروف من الصندوق" %}</h1><p>{% trans "متابعة منظمة وآمنة للحركات والأرصدة المالية" %}</p></div></div></section>
+
+
+<div class="mc-panel mc-form-panel"><div class="mc-panel-body"><h2 class="h5 mb-3">{% trans "تسجيل مصروف من الصندوق" %}</h2><p class="text-muted">{% trans "الرصيد المتوقع المتاح: " %}<strong dir="ltr">{{ expected_balance }}</strong></p><form method="post">{% csrf_token %}{% include "includes/form_errors.html" %}<div class="mc-form-grid">{% for field in form %}<div>{% include "includes/form_field.html" %}</div>{% endfor %}</div>
+<div class="mc-form-foot"><button class="btn btn-primary accounting-primary-btn" type="submit">{% trans "حفظ المصروف" %}</button> <a class="btn btn-outline-secondary" href="{% url 'accounting:session_detail' session.pk %}">{% trans "إلغاء" %}</a></div>
+</form></div></div>  </div>
+{% endblock %}

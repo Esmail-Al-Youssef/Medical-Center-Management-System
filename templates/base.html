@@ -1,0 +1,65 @@
+{% load static i18n ui_i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="{% url 'manifest' %}">
+    <meta name="theme-color" content="#0B1F33">
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/logo-mark.svg' %}">
+    <link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}">
+    <script src="{% static 'js/mc-motion.js' %}"></script>
+    <script type="module" src="{% static 'js/mc-theme-init.js' %}" defer></script>
+    <title>{% block title %}{% trans "نظام إدارة المركز الطبي" %}{% endblock %}</title>
+    {% if LANGUAGE_BIDI %}
+    <link rel="stylesheet" href="{% static 'css/bootstrap-rtl-layer.css' %}">
+    {% else %}
+    <link rel="stylesheet" href="{% static 'css/bootstrap-ltr-layer.css' %}">
+    {% endif %}
+    <link rel="stylesheet" href="{% static 'css/mc-fonts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mc-tokens.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mc-core.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mc-forms.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mc-dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mc-components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mc-modules.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mc-bootstrap-bridge.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mc-system.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+{% include "includes/icons.html" %}
+{% if user.is_authenticated %}
+<div class="mc-app-layout">
+    {% include "includes/sidebar.html" %}
+
+    <div class="mc-content-area">
+        {% include "includes/topbar.html" %}
+        {% include "includes/owner_context_bar.html" %}
+{% else %}
+<div class="mc-anonymous-content">
+    <div class="mc-anon-controls" aria-label="{% trans 'إعدادات العرض' %}">
+        {% include "includes/display_controls.html" %}
+    </div>
+{% endif %}
+<main class="container-fluid px-3 px-md-4 py-3">
+    {% if user.is_authenticated %}{% include "includes/breadcrumbs.html" %}{% endif %}
+    {% include "includes/messages.html" %}
+    {% if request.subscription_state == "READ_ONLY" %}<div class="alert alert-danger mx-3" role="alert">{% trans "انتهى اشتراك المستشفى: النظام بوضع القراءة فقط. بياناتكم محفوظة؛ تواصلوا مع إدارة المنصة لتجديد الاشتراك." %}</div>{% elif request.subscription_state == "GRACE" %}<div class="alert alert-warning mx-3" role="alert">{% trans "انتهى الاشتراك وأنتم الآن في فترة السماح (7 أيام) قبل التحويل إلى القراءة فقط." %}</div>{% endif %}
+    {% block content %}{% endblock %}
+</main>
+{% if user.is_authenticated %}
+        <footer class="mc-footer">
+            <span>{{ clinic.display_name }} © {% now "Y" %} — {% trans "جميع الحقوق محفوظة" %}</span>
+            {% if user.last_login %}<span>{% trans "آخر تسجيل دخول:" %} {{ user.last_login|date:"Y-m-d H:i" }}</span>{% endif %}
+        </footer>
+    </div>
+</div>
+{% else %}</div>{% endif %}
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/mc-ui.js' %}" defer></script>
+<script src="{% static 'js/mc-date.js' %}" defer></script>
+<script type="module" src="{% static 'js/mc-app.js' %}" defer></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load ui_i18n %}
+{% block title %}{% trans "المتابعات" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "الرعاية المستمرة" as page_chip %}{% trans "المتابعات الطبية" as page_title %}{% trans "متابعة مواعيد المرضى والاطمئنان على استكمال الرعاية" as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<nav class="mc-segmented mb-4" aria-label="{% trans 'تصفية المتابعات' %}">
+    <a href="?"{% if not request.GET.overdue %} aria-current="page"{% endif %}>{% trans "الكل" %}</a>
+    <a href="?overdue=1"{% if request.GET.overdue == '1' %} aria-current="page"{% endif %}>{% trans "المتأخرة فقط" %}</a>
+</nav>
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "سجل المتابعات" %}</h2><span class="text-muted small">{% trans "عرض المواعيد المجدولة وحالاتها" %}</span></div>
+    {% if followups %}
+    <div class="table-responsive-mc">
+        <table class="table table-hover align-middle mc-table-stack">
+            <thead><tr><th>{% trans "المريض" %}</th><th>{% trans "تاريخ المتابعة" %}</th><th>{% trans "الحالة" %}</th><th class="text-end"><span class="visually-hidden">{% trans "الإجراء" %}</span></th></tr></thead>
+            <tbody>
+            {% for followup in followups %}
+                <tr>
+                    <td data-label="{% trans 'المريض' %}"><strong>{{ followup.patient.full_name }}</strong></td>
+                    <td data-label="{% trans 'تاريخ المتابعة' %}">{{ followup.scheduled_date }}</td>
+                    <td data-label="{% trans 'الحالة' %}">{% if followup.is_overdue %}{% trans "متأخرة" as lbl %}{% include "includes/status_badge.html" with tone="danger" label=lbl %}{% else %}{% include "includes/status_badge.html" with tone="info" label=followup.get_status_display|choice_label %}{% endif %}</td>
+                    <td data-label="{% trans 'الإجراء' %}" class="text-end">{% if followup.status == "PENDING" %}<a href="{% url 'followups:followup_outcome' followup.pk %}" class="btn btn-sm btn-outline-primary">{% trans "تسجيل نتيجة" %}</a>{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    {% trans "لا توجد متابعات حالياً" as empty_title %}{% trans "لا توجد متابعات تطابق طريقة العرض المحددة." as empty_text %}{% include "includes/empty_state.html" with icon="followup" title=empty_title text=empty_text %}
+    {% endif %}
+</section>
+</div>
+{% endblock %}

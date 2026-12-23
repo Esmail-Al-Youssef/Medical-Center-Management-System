@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "تسجيل وصول مريض" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page checkin-page">
+{% trans "مركزنا الطبي · الاستقبال" as page_chip %}{% trans "تسجيل وصول مريض" as page_title %}{% trans "أدخل بيانات الوصول لضم المريض إلى قائمة الانتظار." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات تسجيل الوصول" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">
+            {% for field in form %}<div{% if field.name == "chief_complaint" %} class="mc-form-span"{% endif %}>{% include "includes/form_field.html" %}</div>{% endfor %}
+        </div>
+        <div class="mc-form-foot"><button type="submit" class="btn btn-primary px-4">{% trans "تسجيل الوصول" %}</button><a class="btn btn-outline-secondary" href="{% url 'reception:queue' %}">{% trans "إلغاء والعودة" %}</a></div>
+    </form>
+</section>
+</div>
+{% endblock %}

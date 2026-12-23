@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load ui_i18n %}
+{% block title %}{% trans "الإشعارات" %}{% endblock %}
+{% block extra_css %}
+{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "مركز الإشعارات" as page_title %}{% trans "تابع آخر التنبيهات والتحديثات المرتبطة بحسابك." as page_sub %}{% trans "الإشعارات" as page_chip %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel" aria-label="{% trans 'قائمة الإشعارات' %}">
+    <div class="mc-panel-head"><h2>{% trans "إشعاراتي" %}</h2>{% if notifications %}<span class="mc-badge mc-badge-info">{% with i18n_count=notifications|length %}{% blocktrans with count=i18n_count %}إشعار في هذه الصفحة: {{ count }}{% endblocktrans %}{% endwith %}</span>{% else %}<span class="text-muted small">{% trans "الأحدث أولاً" %}</span>{% endif %}</div>
+    {% if notifications %}
+    <div class="mc-row-list">
+    {% for notification in notifications %}
+        <article class="mc-notice{% if not notification.is_read %} mc-notice--unread{% endif %}">
+            <div class="mc-notice-symbol" aria-hidden="true"><svg class="mc-i"><use href="{% if not notification.is_read %}#i-bell{% else %}#i-check{% endif %}"/></svg></div>
+            <div class="mc-notice-copy">
+                <div class="mc-notice-meta"><strong>{{ notification.get_notification_type_display|choice_label }}</strong><span aria-hidden="true">•</span><time datetime="{{ notification.created_at|date:'c' }}">{{ notification.created_at|date:"Y-m-d H:i" }}</time>{% if not notification.is_read %}{% trans "جديد" as lbl %}{% include "includes/status_badge.html" with tone="info" label=lbl %}{% else %}{% trans "مقروء" as lbl %}{% include "includes/status_badge.html" with tone="muted" label=lbl %}{% endif %}</div>
+                <p class="mc-notice-message">{{ notification.message }}</p>
+            </div>
+            {% if not notification.is_read %}<form method="post" action="{% url 'notifications:mark_as_read' notification.pk %}">{% csrf_token %}<button type="submit" class="btn btn-sm btn-outline-primary">{% trans "تعليم كمقروء" %}</button></form>{% endif %}
+        </article>
+    {% endfor %}
+    </div>
+    {% if is_paginated %}
+    <div class="mc-panel-body border-top"><nav aria-label="{% trans 'تصفح الصفحات' %}"><ul class="pagination justify-content-center mb-0">
+        {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a></li>{% endif %}
+        <li class="page-item disabled"><span class="page-link">{% with i18n_current=page_obj.number i18n_total=page_obj.paginator.num_pages %}{% blocktrans with current=i18n_current total=i18n_total %}صفحة {{ current }} من {{ total }}{% endblocktrans %}{% endwith %}</span></li>
+        {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a></li>{% endif %}
+    </ul></nav></div>
+    {% endif %}
+    {% else %}
+    {% trans "لا توجد إشعارات حالياً" as empty_title %}{% trans "ستظهر هنا التنبيهات والتحديثات الجديدة عند وصولها." as empty_text %}{% include "includes/empty_state.html" with icon="bell" title=empty_title text=empty_text %}
+    {% endif %}
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% load i18n %}
+{# أزرار نموذج موحّدة. المعاملات: cancel_url، save_label (اختياري). #}
+<div class="mc-form-foot"><button type="submit" class="btn btn-primary px-4" data-busy-text="{% trans 'جارٍ الحفظ…' %}">{{ save_label|default:_("حفظ") }}</button><a href="{{ cancel_url }}" class="btn btn-outline-secondary">{% trans "إلغاء" %}</a></div>

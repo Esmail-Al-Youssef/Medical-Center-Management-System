@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "سلة المحذوفات | المركز الطبي" %}{% endblock %}
+{% block content %}
+<div class="staff-page">
+  <section class="staff-hero mb-4">
+    <div class="staff-hero-content d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <div class="staff-kicker">{% trans "الإدارة والتحكم بالوصول" %}</div>
+        <h1>{% trans "سلة المحذوفات" %}</h1>
+        <p>{% trans "الحسابات المنقولة للسلة معطّلة ولا يمكنها الدخول. يمكنك استعادتها في أي وقت." %}{% if can_purge %} {% trans "الحذف النهائي لمالك المنصة فقط، ولا يتم إلا لحساب بلا سجلات مرتبطة." %}{% endif %}</p>
+      </div>
+      <a class="btn btn-outline-secondary" href="{% url 'accounts:staff_list' %}">{% trans "العودة إلى المستخدمين" %}</a>
+    </div>
+  </section>
+
+  <section class="staff-panel" aria-labelledby="trash-table-title">
+    <div class="staff-panel-head">
+      <div><h2 id="trash-table-title">{% trans "الحسابات المحذوفة" %}</h2></div>
+    </div>
+    <div class="table-responsive">
+      <table class="table staff-table align-middle">
+        <thead><tr><th scope="col">{% trans "اسم المستخدم" %}</th><th scope="col">{% trans "الاسم الكامل" %}</th><th scope="col">{% trans "الدور الوظيفي" %}</th><th scope="col">{% trans "تاريخ النقل للسلة" %}</th><th scope="col">{% trans "نُقل بواسطة" %}</th><th scope="col">{% trans "الإجراءات" %}</th></tr></thead>
+        <tbody>
+        {% for member in trashed %}
+          <tr>
+            <td><span class="staff-username">{{ member.username }}</span></td>
+            <td>{{ member.get_full_name|default:"-" }}</td>
+            <td><span class="staff-role">{{ member.get_role_display|choice_label }}</span></td>
+            <td>{{ member.deleted_at|date:"Y-m-d H:i" }}</td>
+            <td>{{ member.deleted_by.username|default:"-" }}</td>
+            <td><div class="d-flex gap-2 align-items-center">
+              <form method="post" action="{% url 'accounts:staff_restore' member.pk %}" data-confirm="{% trans 'سيُستعاد هذا الحساب ويُفعَّل. هل أنت متأكد؟' %}">
+                {% csrf_token %}<button class="btn btn-sm btn-outline-success" type="submit">{% trans "استعادة" %}</button>
+              </form>
+              {% if can_purge %}
+              <form method="post" action="{% url 'accounts:staff_purge' member.pk %}" data-confirm="{% trans 'حذف نهائي لا رجعة فيه. هل أنت متأكد؟' %}">
+                {% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">{% trans "حذف نهائي" %}</button>
+              </form>
+              {% endif %}
+            </div></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="staff-empty"><strong class="d-block mb-1">{% trans "السلة فارغة" %}</strong></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if is_paginated %}
+    <nav class="staff-pagination" aria-label="{% trans 'صفحات المستخدمين' %}">
+      <ul class="pagination justify-content-center flex-wrap">
+        {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a></li>{% endif %}
+        {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a></li>{% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

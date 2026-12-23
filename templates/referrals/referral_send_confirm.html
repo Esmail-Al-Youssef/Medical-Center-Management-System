@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "تأكيد إرسال التحويل" %}{% endblock %}
+{% block content %}
+<div class="referrals-page mc-module-page">
+{% trans "التحويلات الطبية" as page_chip %}{% trans "تأكيد إرسال التحويل" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow">
+    <div class="mc-panel-body">
+        <p>{% with i18n_patient=referral.patient.full_name i18n_specialty=referral.target_specialty %}{% blocktrans with patient=i18n_patient specialty=i18n_specialty %}هل أنت متأكد من إرسال هذا التحويل للمريض <strong>{{ patient }}</strong> إلى تخصص <strong>{{ specialty }}</strong>؟{% endblocktrans %}{% endwith %}</p>
+        <div class="alert alert-info" role="note">{% trans "بعد الإرسال، لن يمكن تعديل بيانات التحويل مباشرة إلا عبر طلب الطبيب المستقبِل معلومات إضافية." %}</div>
+        <form method="post">{% csrf_token %}
+            <div class="mc-form-foot"><button type="submit" class="btn btn-primary px-4">{% trans "تأكيد الإرسال" %}</button><a href="{% url 'referrals:referral_detail' referral.pk %}" class="btn btn-outline-secondary">{% trans "تراجع" %}</a></div>
+        </form>
+    </div>
+</section>
+</div>
+{% endblock %}

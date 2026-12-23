@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0B1F33" />
+  <meta name="description" content="تسجيل دخول الكوادر الطبية والإدارية إلى نظام إدارة المركز الطبي." />
+  <title>مركزنا الطبي | تسجيل الدخول</title>
+  <script src="{% static 'js/mc-motion.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/mc-tokens.css' %}" />
+  <script src="{% static 'js/login-bridge.js' %}?reset={% url 'accounts:password_reset' %}"></script>
+  <script src="{% static 'js/login-ready.js' %}" defer></script>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/logo-mark.svg' %}" />
+  <link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}" />
+  <link rel="stylesheet" href="{% static 'css/mc-fonts.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/login-page.css' %}" />
+</head>
+<body>
+  <a class="skip-link" href="#username" data-i18n="skip">انتقل إلى نموذج الدخول</a>
+  <noscript><p class="noscript-note">يعمل هذا النموذج بشكل أفضل عند تفعيل JavaScript. / This form works best with JavaScript enabled.</p></noscript>
+
+  <div class="auth-shell">
+    <aside class="auth-brand" aria-label="Medical Center">
+      <div class="brand-header">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0E6B78"/><g fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 17v15M32 32 18.5 45.5M32 32l13.5 13.5"/></g><g fill="#fff"><circle cx="32" cy="16" r="5.2"/><circle cx="17.5" cy="46.5" r="5.2"/><circle cx="46.5" cy="46.5" r="5.2"/></g><circle cx="32" cy="32" r="6.6" fill="#0E6B78" stroke="#fff" stroke-width="3.4"/></svg>
+        <div class="brand-name">
+          <strong data-i18n="brandName">مركزنا الطبي</strong>
+          <span data-i18n="brandSub">نظام إدارة المركز الطبي</span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="hero-kicker" data-i18n="kicker">بوابة الكوادر الطبية والإدارية</p>
+        <h1 class="hero-title" id="heroTitle" data-i18n="heroTitle">دقة سريرية. رعاية إنسانية.</h1>
+        <p class="hero-description" data-i18n="heroDescription">منصة واحدة تربط المواعيد والسجلات الطبية والمختبر والصيدلية والمحاسبة، بصلاحيات منظّمة وخصوصية محفوظة لكل مستشفى.</p>
+        <ul class="feature-list" aria-label="مزايا النظام">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong data-i18n="featureOneTitle">خصوصية بالتصميم</strong><small data-i18n="featureOneText">عزل بيانات كل مستشفى ووصول حسب الدور</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4v4.2M12 11.6 6.2 17M12 11.6 17.8 17"/></svg><span><strong data-i18n="featureTwoTitle">سجل مترابط</strong><small data-i18n="featureTwoText">من الاستقبال إلى المختبر والصيدلية</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><strong data-i18n="featureThreeTitle">وصول موثّق</strong><small data-i18n="featureThreeText">تسجيل كل عملية وحماية بخطوتين</small></span></li>
+        </ul>
+      </div>
+
+      <svg class="auth-pulse" viewBox="0 0 640 200" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path class="pulse-base" d="M0 110h150l22-52 30 104 28-80 18 28h86l24-44 28 92 24-48h230"/>
+        <path class="pulse-live" d="M0 110h150l22-52 30 104 28-80 18 28h86l24-44 28 92 24-48h230"/>
+      </svg>
+    </aside>
+
+    <main class="auth-main">
+      <nav class="top-controls" aria-label="إعدادات العرض">
+        <button class="control-pill language-toggle" id="languageToggle" type="button" aria-label="Switch language">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.8 9h18.4M2.8 15h18.4M12 2.5c2.6 2.7 3.8 5.9 3.8 9.5s-1.2 6.8-3.8 9.5C9.4 18.8 8.2 15.6 8.2 12S9.4 5.2 12 2.5Z"/></svg>
+          <span id="langEn">EN</span><span class="control-separator" aria-hidden="true">|</span><span id="langAr" class="active">AR</span>
+        </button>
+        <button class="control-pill theme-toggle" id="themeToggle" type="button" aria-label="تبديل المظهر" aria-pressed="false">
+          <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5 8.9 8.9 0 1 0 20.5 14.2Z"/></svg>
+        </button>
+      </nav>
+
+      <section class="auth-wrap" aria-labelledby="loginTitle">
+        <div class="auth-card" id="authCard">
+          <div class="card-content">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title" id="loginTitle" data-i18n="welcome">تسجيل الدخول</h2>
+                <p class="card-subtitle" id="loginSubtitle" data-i18n="loginIntro">أدخل بيانات حسابك للمتابعة إلى نظام المركز الطبي</p>
+              </div>
+            </div>
+
+            <form id="loginForm" method="post" action="{% url 'accounts:login' %}" novalidate>
+              {% csrf_token %}
+              {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+              <div class="form-alert{% if form.non_field_errors %} visible{% endif %}" id="formAlert" role="alert">{% if form.non_field_errors %}{{ form.non_field_errors.0 }}{% endif %}</div>
+              <div class="form-field">
+                <label class="field-label" for="username" data-i18n="usernameLabel">اسم المستخدم</label>
+                <div class="field-shell">
+                  <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></span>
+                  <input class="field-input" id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="{{ form.username.value|default_if_none:'' }}" required />
+                </div>
+                <p class="field-error" id="usernameError" role="alert" data-i18n="usernameError">أدخل اسم المستخدم للمتابعة.</p>
+              </div>
+
+              <div class="form-field">
+                <label class="field-label" for="password" data-i18n="passwordLabel">كلمة المرور</label>
+                <div class="field-shell">
+                  <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+                  <input class="field-input" id="password" name="password" type="password" autocomplete="current-password" required />
+                  <button class="field-action" id="togglePassword" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">
+                    <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="m3 3 18 18"/></svg>
+                  </button>
+                </div>
+                <p class="field-error" id="passwordError" role="alert" data-i18n="passwordError">أدخل كلمة المرور للمتابعة.</p>
+                <p class="field-error caps" id="capsWarning" role="status" data-i18n="capsOn">مفتاح Caps Lock مفعّل.</p>
+              </div>
+
+              <div class="form-meta">
+                <label class="remember"><input id="rememberMe" type="checkbox" name="remember_me" value="1" /><span data-i18n="remember">تذكرني</span></label>
+                <button class="forgot-link" id="forgotPassword" type="button" data-i18n="forgot">نسيت كلمة المرور؟</button>
+              </div>
+
+              <button class="login-button" id="loginButton" type="submit" data-idle="loginButton" data-busy="signingIn">
+                <span class="spinner" aria-hidden="true"></span>
+                <span data-i18n="loginButton">تسجيل الدخول</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </form>
+
+            <p class="twofa-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="twofaNote">إذا كان حسابك مفعّلاً بالتحقق بخطوتين، سيُطلب منك رمز التحقق في الخطوة التالية.</span></p>
+            <p class="access-policy" data-i18n="accessPolicy">الحسابات تُنشأ وتُدار من قبل إدارة المركز. هذه البوابة مخصّصة للكوادر المخوّلة فقط.</p>
+            <p class="patient-portal-link"><a href="/portal/login/" data-i18n="portalLink">هل أنت مريض؟ انتقل إلى بوابة المريض</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{% static 'js/login-page.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "التقارير" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "تحليلات" as page_chip %}{% trans "التقارير والمقارنات" as page_title %}{% trans "مقارنة الشهر الحالي بالسابق، والأطباء الأكثر ازدحاماً وساعات الذروة." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "تقرير للطباعة" %}</h2></div>
+<div class="mc-panel-body"><form method="get" action="{% url 'dashboard:report_print' %}" target="_blank" class="mc-filter-bar">
+  <div><label for="rp-date">{% trans "تقرير يومي" %}</label><input type="date" id="rp-date" name="date" value="{{ today|date:'Y-m-d' }}" class="form-control"></div>
+  <div class="mc-filter-actions"><button class="btn btn-primary" type="submit">{% trans "عرض اليومي" %}</button></div>
+</form>
+<form method="get" action="{% url 'dashboard:report_print' %}" target="_blank" class="mc-filter-bar mt-3">
+  <div><label for="rp-month">{% trans "تقرير شهري" %}</label><input type="month" id="rp-month" name="month" value="{{ month_value }}" class="form-control"></div>
+  <div class="mc-filter-actions"><button class="btn btn-primary" type="submit">{% trans "عرض الشهري" %}</button></div>
+</form></div></section>
+
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "الشهر الحالي مقابل السابق" %}</h2></div>
+<div class="table-responsive-mc"><table class="table align-middle mc-table-stack"><thead><tr><th>{% trans "المؤشر" %}</th><th>{% trans "الشهر الحالي" %}</th><th>{% trans "الشهر السابق" %}</th><th>{% trans "التغيّر" %}</th></tr></thead><tbody>
+{% for row in comparison %}<tr><td data-label="{% trans 'المؤشر' %}">{{ row.label }}</td><td data-label="{% trans 'الشهر الحالي' %}"><strong>{{ row.current }}</strong></td><td data-label="{% trans 'الشهر السابق' %}">{{ row.previous }}</td><td data-label="{% trans 'التغيّر' %}" dir="ltr" class="text-end">{% if row.change is None %}—{% else %}{% if row.change > 0 %}+{% endif %}{{ row.change }}%{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "رضا المرضى (آخر 90 يوماً)" %}</h2></div><div class="mc-panel-body">{% if satisfaction.avg %}<strong style="font-size:1.6rem">{{ satisfaction.avg }}/5</strong> <span class="text-muted">— {{ satisfaction.count }} {% trans "تقييم" %}</span>{% else %}<span class="text-muted">{% trans "لا توجد تقييمات بعد." %}</span>{% endif %}</div></section>
+<div class="row g-4">
+<div class="col-12 col-lg-6"><section class="mc-panel h-100"><div class="mc-panel-head"><h2>{% trans "الأطباء الأكثر ازدحاماً (30 يوماً)" %}</h2></div>
+{% if busiest %}<ol class="list-group list-group-flush list-group-numbered">{% for d in busiest %}<li class="list-group-item d-flex justify-content-between"><span>{% if d.doctor__user__first_name %}{{ d.doctor__user__first_name }} {{ d.doctor__user__last_name }}{% else %}{{ d.doctor__user__username }}{% endif %}</span><span class="mc-badge mc-badge-info">{{ d.total }}</span></li>{% endfor %}</ol>
+{% else %}{% trans "لا توجد بيانات كافية." as x %}{% include "includes/empty_state.html" with icon="chart" text=x %}{% endif %}</section></div>
+<div class="col-12 col-lg-6"><section class="mc-panel h-100"><div class="mc-panel-head"><h2>{% trans "ساعات الذروة (30 يوماً)" %}</h2></div>
+{% if peak_hours %}<div class="mc-panel-body">{% for h in peak_hours %}<div class="d-flex align-items-center gap-2 mb-2"><span dir="ltr" style="min-width:4rem">{{ h.hour }}</span><div class="progress flex-grow-1" role="progressbar" aria-valuenow="{{ h.pct }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:{{ h.pct }}%"></div></div><span>{{ h.count }}</span></div>{% endfor %}</div>
+{% else %}{% trans "لا توجد بيانات كافية." as x %}{% include "includes/empty_state.html" with icon="chart" text=x %}{% endif %}</section></div>
+</div>
+</div>
+{% endblock %}

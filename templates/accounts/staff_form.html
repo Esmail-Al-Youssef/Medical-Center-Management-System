@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% if object %}{% trans "تعديل المستخدم" %}{% else %}{% trans "إضافة مستخدم جديد" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-9 col-lg-7">
+        <h1 class="h4 mb-3">{% if object %}{% trans "تعديل بيانات المستخدم" %}{% else %}{% trans "إضافة مستخدم جديد" %}{% endif %}</h1>
+        {% if not object %}<p class="text-muted">
+            {% trans "لإنشاء ملف طبيب فعلي بعد إنشاء الحساب هنا، استخدم" %}
+            <a href="{% url 'departments:doctor_add' %}">{% trans "إضافة طبيب" %}</a> {% trans "من قائمة الأطباء." %}
+        </p>{% endif %}
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+            </div>
+            {% endif %}
+
+            {% for field in form %}
+            <div class="mb-3">
+                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="text-danger small mt-1">{{ field.errors.0 }}</div>
+                {% endif %}
+                {% if field.help_text %}
+                    <div class="form-text">{{ field.help_text }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">{% if object %}{% trans "حفظ التعديلات" %}{% else %}{% trans "إنشاء المستخدم" %}{% endif %}</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}{% if form.fields.hospital %}<script src="{% static 'js/mc-hospital-picker.js' %}" defer></script>{% endif %}{% endblock %}

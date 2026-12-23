@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "إضافة تحليل مخبري" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page lab-page">
+{% trans "إدارة خدمات المختبر" as page_chip %}{% trans "إضافة تحليل إلى دليل المختبر" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات التحليل" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">{% for field in form %}<div>{% include "includes/form_field.html" %}</div>{% endfor %}</div>
+        {% url 'laboratory:test_catalog' as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=_("حفظ التحليل") %}
+    </form>
+</section>
+</div>
+{% endblock %}

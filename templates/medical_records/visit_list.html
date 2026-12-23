@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "زيارات المريض" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "السجل الطبي للمريض" as page_chip %}{% trans "زيارات المريض" as page_title %}{% trans "تسجيل زيارة جديدة" as add_label %}{% url 'medical_records:visit_add' patient.pk as add_url %}
+{% if request.user.role == "DOCTOR" %}{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=patient.full_name action_url=add_url action_label=add_label %}{% else %}{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=patient.full_name %}{% endif %}
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "السجل الزمني للزيارات" %}</h2><a class="btn btn-sm btn-outline-primary" href="{% url 'patients:patient_detail' patient.pk %}">{% trans "ملف المريض" %}</a></div>
+    {% if visits %}
+    <div class="mc-row-list">{% for visit in visits %}
+        <a href="{% url 'medical_records:visit_detail' visit.pk %}" class="mc-row-link">
+            <span class="mc-row-link-top"><strong>{{ visit.doctor }}</strong><span class="mc-badge mc-badge-info">{{ visit.created_at|date:"Y-m-d H:i" }}</span></span>
+            <span class="mc-row-link-text">{{ visit.chief_complaint }}</span>
+        </a>{% endfor %}
+    </div>
+    {% else %}
+    {% trans "لا توجد زيارات مسجَّلة لهذا المريض بعد" as empty_title %}{% trans "ستظهر الزيارات هنا بعد تسجيلها." as empty_text %}{% include "includes/empty_state.html" with icon="record" title=empty_title text=empty_text %}
+    {% endif %}
+</section>
+</div>
+{% endblock %}

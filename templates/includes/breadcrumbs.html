@@ -1,0 +1,14 @@
+{% load i18n %}
+{% if nav_current_label %}
+<nav class="mc-breadcrumbs" aria-label="{% trans 'مسار التنقل' %}">
+    <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a href="{% url 'dashboard:home' %}">{% trans "الرئيسية" %}</a></li>
+        {% if nav_app_name != "dashboard" %}
+            {% if nav_is_root %}<li class="breadcrumb-item active" aria-current="page">{{ nav_root_label }}</li>
+            {% else %}<li class="breadcrumb-item"><a href="{{ nav_root_url }}">{{ nav_root_label }}</a></li><li class="breadcrumb-item active" aria-current="page">{{ nav_current_label }}</li>{% endif %}
+        {% elif not nav_is_root %}
+            <li class="breadcrumb-item active" aria-current="page">{{ nav_current_label }}</li>
+        {% endif %}
+    </ol>
+</nav>
+{% endif %}

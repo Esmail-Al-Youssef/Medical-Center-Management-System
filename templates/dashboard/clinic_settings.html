@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "هوية المركز" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "الإعدادات" as page_chip %}{% trans "هوية المركز" as page_title %}{% trans "الاسم والشعار وبيانات التواصل تظهر في الواجهة والمطبوعات." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow">
+  <form method="post" enctype="multipart/form-data" novalidate class="mc-panel-body">{% csrf_token %}
+    {% include "includes/form_errors.html" %}
+    {% if identity_branch %}<p class="text-muted">{% trans "الفرع" %}: <strong>{{ identity_branch }}</strong></p>{% endif %}
+    {% if clinic.has_logo %}<p><img src="{% url 'clinic_logo' %}?b={{ clinic.branch_id }}" alt="{% trans 'الشعار الحالي' %}" style="max-height:64px;max-width:200px"></p>{% endif %}
+    <div class="mc-form-grid">
+      {% include "includes/form_field.html" with field=form.name %}
+      {% include "includes/form_field.html" with field=form.name_en %}
+      {% include "includes/form_field.html" with field=form.phone %}
+      {% include "includes/form_field.html" with field=form.address %}
+      {% include "includes/form_field.html" with field=form.footer_note %}
+      {% include "includes/form_field.html" with field=form.logo %}
+      {% include "includes/form_field.html" with field=form.remove_logo %}
+    </div>
+    {% url 'dashboard:home' as cancel_url %}{% trans "حفظ" as save_text %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=save_text %}
+  </form>
+</section>
+</div>
+{% endblock %}

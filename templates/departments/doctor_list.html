@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "الأطباء" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<div class="department-page">
+{% trans "الأطباء" as page_title %}{% trans "الأطباء" as page_chip %}{% trans "ملفات الأطباء وتخصصاتهم والعيادات المسندة إليهم" as page_sub %}{% trans "إضافة طبيب" as add_label %}{% url 'departments:doctor_add' as add_url %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub action_url=add_url action_label=add_label %}
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "سجل الأطباء" %}</h2></div>
+    {% if doctors %}
+    <div class="table-responsive-mc">
+        <table class="table table-hover align-middle mc-table-stack">
+            <thead><tr><th>{% trans "الاسم" %}</th><th>{% trans "رقم الترخيص" %}</th><th>{% trans "التخصصات" %}</th><th>{% trans "العيادات" %}</th><th class="text-end"><span class="visually-hidden">{% trans "الإجراء" %}</span></th></tr></thead>
+            <tbody>
+                {% for doctor in doctors %}<tr>
+                    <td data-label="{% trans 'الاسم' %}"><strong>{{ doctor }}</strong></td>
+                    <td data-label="{% trans 'رقم الترخيص' %}" dir="ltr" class="text-end">{{ doctor.license_number }}</td>
+                    <td data-label="{% trans 'التخصصات' %}">{% for x in doctor.specialties.all %}<span class="mc-badge mc-badge-info">{{ x.name }}</span> {% empty %}<span class="text-muted">—</span>{% endfor %}</td>
+                    <td data-label="{% trans 'العيادات' %}">{% for x in doctor.clinics.all %}<span class="mc-badge mc-badge-info">{{ x.name }}</span> {% empty %}<span class="text-muted">—</span>{% endfor %}</td>
+                    <td data-label="{% trans 'الإجراء' %}" class="text-end"><a href="{% url 'departments:doctor_edit' doctor.pk %}" class="btn btn-sm btn-outline-primary">{% trans "تعديل" %}</a> <a href="{% url 'departments:workschedule_add' %}" class="btn btn-sm btn-outline-secondary">{% trans "إضافة جدول عمل" %}</a></td>
+                </tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "includes/pagination.html" %}
+    {% else %}
+    {% trans "لا يوجد أطباء مسجَّلون بعد." as msg %}{% include "includes/empty_state.html" with icon="gear" text=msg %}
+    {% endif %}
+</section>
+</div>
+</div>
+{% endblock %}

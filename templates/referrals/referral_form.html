@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "إنشاء تحويل جديد" %}{% endblock %}
+{% block content %}
+<div class="referrals-page mc-module-page">
+{% trans "التحويلات الطبية" as page_chip %}{% with i18n_patient=patient.full_name %}{% blocktrans with patient=i18n_patient asvar page_title %}إنشاء تحويل جديد — {{ patient }}{% endblocktrans %}{% endwith %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات التحويل" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">{% for field in form %}<div>{% include "includes/form_field.html" %}</div>{% endfor %}</div>
+        <div class="mc-form-foot"><button type="submit" class="btn btn-primary px-4">{% trans "إنشاء كمسوَّدة" %}</button><a href="{% url 'patients:patient_detail' patient.pk %}" class="btn btn-outline-secondary">{% trans "إلغاء" %}</a></div>
+    </form>
+</section>
+</div>
+{% endblock %}

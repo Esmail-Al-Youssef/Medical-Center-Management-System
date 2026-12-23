@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% if object %}{% trans "تعديل موعد" %}{% else %}{% trans "حجز موعد جديد" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% if object %}{% trans "تعديل موعد" as page_title %}{% else %}{% trans "حجز موعد جديد" as page_title %}{% endif %}{% trans "تنظيم الزيارات الطبية" as page_chip %}{% trans "أدخل بيانات الموعد المطلوبة، وستظهر أخطاء التحقق بجانب الحقول المعنية." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات الموعد" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">
+            {% for field in form %}<div>{% include "includes/form_field.html" %}</div>{% endfor %}
+        </div>
+        {% url 'appointments:appointment_list' as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url %}
+    </form>
+</section>
+</div>
+{% endblock %}

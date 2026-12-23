@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/login.css' %}">{% endblock %}
+{% block title %}{% trans "تفعيل الحساب برسالة نصية" %}{% endblock %}
+{% block content %}
+<section class="mc-login-page" aria-label="{% trans 'تفعيل الحساب برسالة نصية' %}">
+    <div class="mc-login-bg" aria-hidden="true"></div>
+    <div class="mc-login-shell"><div class="mc-login-panel"><div class="mc-login-card">
+        <svg class="mc-login-symbol" aria-hidden="true"><use href="#i-logo"/></svg>
+        <div class="mc-login-title">{% trans "تفعيل الحساب برسالة نصية" %}</div>
+        {% if not enabled %}
+            <div class="mc-login-alert" role="alert">{% trans "التفعيل برسالة نصية غير متاح حالياً. راجع الاستقبال للحصول على رمز مطبوع." %}</div>
+        {% else %}
+        <div class="mc-login-system">{% trans "سنرسل الرمز إلى رقم الهاتف المسجّل في ملفك بالمركز" %}</div>
+        <form method="post" class="mc-login-form" novalidate>{% csrf_token %}
+            {% if error %}<div class="mc-login-alert" role="alert">{{ error }}</div>{% endif %}
+            <div class="mc-field-group"><label for="ps-id">{% trans "الرقم الوطني أو الرقم الطبي" %}</label>
+                <div class="mc-input-wrap"><input id="ps-id" name="identifier" value="{{ identifier }}" class="form-control" dir="ltr" required></div></div>
+            <button type="submit" class="mc-login-submit"><span>{% trans "إرسال الرمز" %}</span></button>
+        </form>
+        {% endif %}
+        <p class="mc-login-note"><a href="{% url 'portal:activate' %}">{% trans "عندي رمز بالفعل" %}</a></p>
+    </div></div></div>
+</section>
+{% endblock %}

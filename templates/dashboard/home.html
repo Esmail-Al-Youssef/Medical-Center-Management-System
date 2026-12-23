@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{{ dashboard_title }}{% endblock %}
+{% block content %}
+{% trans "٪" as percentage_suffix %}
+{% if request.user.role == "ADMIN" %}
+  {% include "dashboard/includes/admin_dashboard.html" %}
+{% else %}
+  {% trans "تعمل هذه اللوحة على عرض المؤشرات المتاحة لحسابك فقط." as role_dashboard_description %}
+  {% trans "فواتير غير مسدَّدة" as unpaid_label %}
+  {% trans "إجمالي المرضى" as total_patients_label %}
+  {% trans "مواعيد اليوم" as todays_appointments_label %}
+  {% trans "متابعات متأخرة" as overdue_followups_label %}
+  {% trans "متابعات اليوم" as todays_followups_label %}
+  {% trans "طلبات المختبر قيد العمل" as lab_pending_label %}
+  {% trans "طلبات تنتظر اعتماد النتائج" as lab_results_label %}
+  {% trans "نسبة إتمام المواعيد خلال آخر 30 يوماً" as reception_rate_label %}
+  {% trans "مواعيد الأسبوع" as reception_week_label %}
+  {% trans "نسبة التحصيل من إجمالي الفواتير" as accountant_rate_label %}
+  {% trans "الفواتير المسددة" as accountant_paid_label %}
+  {% trans "نسبة إنجاز المتابعات خلال آخر 30 يوماً" as followup_rate_label %}
+  {% trans "نسبة إكمال طلبات المختبر خلال آخر 30 يوماً" as lab_rate_label %}
+  {% include "includes/role_hero.html" with hero_text=role_dashboard_description %}
+
+  {% if request.user.role == "RECEPTIONIST" %}
+    <div class="mc-role-dashboard mc-role-dashboard--reception">
+      <nav class="mc-quick mc-admin-quick" aria-label="{% trans 'إجراءات سريعة' %}">
+        <a href="{% url 'patients:patient_list' %}"><svg class="mc-i"><use href="#i-users"/></svg>{% trans "المرضى" %}</a>
+        <a href="{% url 'appointments:appointment_list' %}"><svg class="mc-i"><use href="#i-calendar"/></svg>{% trans "المواعيد" %}</a>
+        <a href="{% url 'reception:queue' %}"><svg class="mc-i"><use href="#i-queue"/></svg>{% trans "الاستقبال والانتظار" %}</a>
+      </nav>
+      <section class="mc-role-kpis">
+        {% if todays_appointments is not None %}{% include "includes/stat_card.html" with value=todays_appointments label=todays_appointments_label icon="calendar" tone="teal" only %}{% endif %}
+        {% if total_patients is not None %}{% include "includes/stat_card.html" with value=total_patients label=total_patients_label icon="users" tone="purple" only %}{% endif %}
+        {% include "includes/stat_card.html" with value=reception_completion_rate label=reception_rate_label icon="pulse" tone="green" suffix=percentage_suffix only %}
+        {% include "includes/stat_card.html" with value=reception_week_appointments label=reception_week_label icon="calendar" tone="blue" only %}
+      </section>
+      <section class="mc-panel mc-admin-panel mc-admin-span-12 mc-role-workspace">
+        <div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-queue"/></svg>{% trans "إدارة الاستقبال" %}</h2></div>
+        <div class="mc-panel-body mc-role-actions">
+          <a class="mc-role-action" href="{% url 'appointments:appointment_list' %}"><span class="mc-role-action-icon"><svg class="mc-i"><use href="#i-calendar"/></svg></span><span><strong>{% trans "متابعة الحجوزات" %}</strong><small>{% trans "مواعيد اليوم" %}</small></span></a>
+          <a class="mc-role-action" href="{% url 'patients:patient_list' %}"><span class="mc-role-action-icon"><svg class="mc-i"><use href="#i-users"/></svg></span><span><strong>{% trans "ملفات المرضى" %}</strong><small>{% trans "إجمالي المرضى" %}</small></span></a>
+          <a class="mc-role-action" href="{% url 'reception:queue' %}"><span class="mc-role-action-icon"><svg class="mc-i"><use href="#i-queue"/></svg></span><span><strong>{% trans "قائمة الانتظار" %}</strong><small>{% trans "الاستقبال والانتظار" %}</small></span></a>
+        </div>
+      </section>
+      {% include "dashboard/includes/role_analytics.html" %}
+    </div>
+
+  {% elif request.user.role == "ACCOUNTANT" %}
+    <div class="mc-role-dashboard mc-role-dashboard--accountant">
+      <nav class="mc-quick mc-admin-quick" aria-label="{% trans 'إجراءات سريعة' %}">
+        <a href="{% url 'billing:invoice_list' %}"><svg class="mc-i"><use href="#i-invoice"/></svg>{% trans "فواتير المرضى" %}</a>
+        <a href="{% url 'billing:financial_report' %}"><svg class="mc-i"><use href="#i-chart"/></svg>{% trans "التقارير المالية" %}</a>
+        <a href="{% url 'accounting:session_list' %}"><svg class="mc-i"><use href="#i-wallet"/></svg>{% trans "المحاسبة والصندوق" %}</a>
+      </nav>
+      <section class="mc-role-kpis">
+        {% if unpaid_invoices_count is not None %}{% include "includes/stat_card.html" with value=unpaid_invoices_count label=unpaid_label icon="invoice" tone="orange" only %}{% endif %}
+        {% include "includes/stat_card.html" with value=accountant_paid_invoices_count label=accountant_paid_label icon="check" tone="green" only %}
+        {% include "includes/stat_card.html" with value=accountant_collection_rate label=accountant_rate_label icon="wallet" tone="teal" suffix=percentage_suffix only %}
+      </section>
+      <section class="mc-panel mc-admin-panel mc-admin-span-12 mc-role-workspace">
+        <div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-wallet"/></svg>{% trans "مساحة المحاسبة" %}</h2></div>
+        <div class="mc-panel-body">
+          <div class="mc-accounting-summary" role="group" aria-label="{% trans 'الملخص المالي' %}">
+            <div class="mc-accounting-summary-item"><span>{% trans "إجمالي الفواتير" %}</span><strong>{{ accountant_billed_total|floatformat:2 }}</strong></div>
+            <div class="mc-accounting-summary-item"><span>{% trans "إجمالي التحصيل" %}</span><strong>{{ accountant_collected_total|floatformat:2 }}</strong></div>
+            <div class="mc-accounting-summary-item"><span>{% trans "الرصيد المتبقي" %}</span><strong>{{ accountant_outstanding_balance|floatformat:2 }}</strong></div>
+          </div>
+          <div class="mc-role-actions">
+          <a class="mc-role-action" href="{% url 'billing:invoice_list' %}"><span class="mc-role-action-icon"><svg class="mc-i"><use href="#i-invoice"/></svg></span><span><strong>{% trans "فواتير المرضى" %}</strong><small>{{ unpaid_invoices_count }} · {{ unpaid_label }}</small></span></a>
+          <a class="mc-role-action" href="{% url 'accounting:session_list' %}"><span class="mc-role-action-icon"><svg class="mc-i"><use href="#i-wallet"/></svg></span><span><strong>{% trans "المحاسبة والصندوق" %}</strong><small>{% trans "إدارة الورديات ومراجعة حركات القبض والصرف" %}</small></span></a>
+          </div>
+        </div>
+      </section>
+      {% include "dashboard/includes/role_analytics.html" %}
+    </div>
+
+  {% elif request.user.role == "FOLLOWUP_STAFF" %}
+    <div class="mc-role-dashboard mc-role-dashboard--followup">
+      <nav class="mc-quick mc-admin-quick" aria-label="{% trans 'إجراءات سريعة' %}">
+        <a href="{% url 'followups:followup_list' %}"><svg class="mc-i"><use href="#i-followup"/></svg>{% trans "قائمة المتابعات" %}</a>
+      </nav>
+      <section class="mc-role-kpis">
+        {% if overdue_followups is not None %}{% include "includes/stat_card.html" with value=overdue_followups label=overdue_followups_label icon="followup" tone="red" only %}{% endif %}
+        {% if todays_followups is not None %}{% include "includes/stat_card.html" with value=todays_followups label=todays_followups_label icon="calendar" tone="teal" only %}{% endif %}
+        {% include "includes/stat_card.html" with value=followup_completion_rate label=followup_rate_label icon="pulse" tone="green" suffix=percentage_suffix only %}
+      </section>
+      <section class="mc-panel mc-admin-panel mc-admin-span-12 mc-role-workspace">
+        <div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-followup"/></svg>{% trans "إدارة المتابعات" %}</h2><a class="btn btn-sm btn-outline-primary" href="{% url 'followups:followup_list' %}">{% trans "عرض الكل" %}</a></div>
+        <div class="mc-panel-body">
+          {% if overdue_followups or todays_followups %}
+            <div class="mc-role-summary"><strong>{% trans "متابعات تتطلب الانتباه" %}</strong><p>{% trans "راجع قائمة المتابعات لمتابعة الحالات المستحقة والمتأخرة ضمن صلاحيات حسابك." %}</p><a class="btn btn-primary" href="{% url 'followups:followup_list' %}">{% trans "فتح قائمة المتابعات" %}</a></div>
+          {% else %}
+            <div class="mc-empty-state"><svg class="mc-i"><use href="#i-check"/></svg><strong>{% trans "لا توجد متابعات مستحقة اليوم." %}</strong><span>{% trans "ستظهر هنا المتابعات الجديدة عند جدولتها." %}</span></div>
+          {% endif %}
+        </div>
+      </section>
+      {% include "dashboard/includes/role_analytics.html" %}
+    </div>
+
+  {% elif request.user.role == "LAB_TECHNICIAN" %}
+    <div class="mc-role-dashboard mc-role-dashboard--laboratory">
+      <nav class="mc-quick mc-admin-quick" aria-label="{% trans 'إجراءات سريعة' %}">
+        <a href="{% url 'laboratory:order_list' %}"><svg class="mc-i"><use href="#i-flask"/></svg>{% trans "فتح طلبات المختبر" %}</a>
+      </nav>
+      <section class="mc-role-kpis">
+        {% if lab_pending_orders is not None %}{% include "includes/stat_card.html" with value=lab_pending_orders label=lab_pending_label icon="flask" tone="teal" only %}{% endif %}
+        {% if lab_unverified_results is not None %}{% include "includes/stat_card.html" with value=lab_unverified_results label=lab_results_label icon="shield" tone="purple" only %}{% endif %}
+        {% include "includes/stat_card.html" with value=lab_completion_rate label=lab_rate_label icon="pulse" tone="green" suffix=percentage_suffix only %}
+      </section>
+      <section class="mc-panel mc-admin-panel mc-admin-span-12 mc-role-workspace">
+        <div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-flask"/></svg>{% trans "مساحة المختبر" %}</h2><a class="btn btn-sm btn-outline-primary" href="{% url 'laboratory:order_list' %}">{% trans "عرض الطلبات" %}</a></div>
+        <div class="mc-panel-body mc-role-actions">
+          <a class="mc-role-action" href="{% url 'laboratory:order_list' %}"><span class="mc-role-action-icon"><svg class="mc-i"><use href="#i-flask"/></svg></span><span><strong>{% trans "طلبات المختبر قيد العمل" %}</strong><small>{{ lab_pending_orders }}</small></span></a>
+          <a class="mc-role-action" href="{% url 'laboratory:order_list' %}"><span class="mc-role-action-icon"><svg class="mc-i"><use href="#i-shield"/></svg></span><span><strong>{% trans "طلبات تنتظر اعتماد النتائج" %}</strong><small>{{ lab_unverified_results }}</small></span></a>
+        </div>
+      </section>
+      {% include "dashboard/includes/role_analytics.html" %}
+    </div>
+
+  {% elif request.user.role == "PATIENT" %}
+    <div class="mc-role-dashboard mc-role-dashboard--patient">
+      <section class="mc-panel mc-admin-panel mc-admin-span-12 mc-role-workspace">
+        <div class="mc-panel-body mc-patient-welcome">
+          <span class="mc-role-action-icon"><svg class="mc-i mc-i-lg"><use href="#i-shield"/></svg></span>
+          <div><h2>{% trans "الملف الشخصي الداخلي" %}</h2><p>{% trans "هذا حساب داخلي ضمن نظام المركز الطبي، ولا يمثل بوابة مرضى عامة." %}</p><p class="text-muted mb-0">{% trans "تُعرض فقط المعلومات والخدمات المسموح بها لهذا الحساب." %}</p></div>
+          <div class="mc-patient-entry-points">
+            <a class="btn btn-outline-primary" href="{% url 'notifications:notification_list' %}"><svg class="mc-i"><use href="#i-bell"/></svg>{% trans "الإشعارات" %}</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  {% else %}
+    <section class="mc-panel" role="alert"><div class="mc-panel-body"><div class="mc-empty-state"><svg class="mc-i"><use href="#i-shield"/></svg><strong>{% trans "لا توجد إحصاءات متاحة لعرضها لدورك الحالي." %}</strong></div></div></section>
+  {% endif %}
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+{% if request.user.role == "ADMIN" %}<script type="module" src="{% static 'js/mc-dashboard.js' %}" defer></script>{% endif %}
+{% endblock %}

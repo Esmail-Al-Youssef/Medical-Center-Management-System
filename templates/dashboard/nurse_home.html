@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "لوحة التمريض" %}{% endblock %}
+{% block content %}
+{% trans "٪" as percentage_suffix %}
+<div class="mc-role-dashboard mc-role-dashboard--nurse">
+{% trans "لوحة التمريض" as translated_include_1 %}
+{% trans "لوحة متابعة المواعيد ضمن العيادات المسندة إلى حسابك." as translated_include_2 %}
+{% trans "مواعيد اليوم في عياداتك" as translated_include_3 %}
+{% trans "مرضى لديهم موعد اليوم" as translated_include_4 %}
+{% trans "العيادات المرتبط بها حسابك" as translated_include_5 %}
+{% trans "نسبة إتمام المواعيد خلال آخر 30 يوماً" as translated_include_6 %}
+{% include "includes/role_hero.html" with hero_chip=translated_include_1 hero_text=translated_include_2 %}
+{% if nurse_profile_missing %}<div class="alert alert-warning">{% trans "حسابك مصنف كممرض، لكن لم يُنشأ له ملف تمريض أو لم يُربط بعيادة. راجع مدير النظام لإكمال الإعداد." %}</div>{% else %}
+<div class="mc-role-kpi-grid">
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=todays_appointments label=translated_include_3 icon="calendar" tone="green" %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=patients_today label=translated_include_4 icon="users" tone="purple" %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=clinic_count label=translated_include_5 icon="building" tone="blue" %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=nurse_completion_rate label=translated_include_6 icon="pulse" tone="teal" suffix=percentage_suffix only %}</div>
+</div>
+<section class="mc-panel mc-admin-panel mc-admin-span-12"><div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-calendar"/></svg>{% trans "مواعيد العيادات القادمة" %}</h2></div><div class="table-responsive"><table class="table table-hover align-middle mb-0 mc-table-stack"><thead><tr><th>{% trans "التاريخ" %}</th><th>{% trans "الوقت" %}</th><th>{% trans "المريض" %}</th><th>{% trans "الطبيب" %}</th><th>{% trans "العيادة" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "الإجراء" %}</th></tr></thead><tbody>{% for appointment in upcoming_appointments %}<tr><td data-label="{% trans 'التاريخ' %}">{{ appointment.date|date:"Y-m-d" }}</td><td data-label="{% trans 'الوقت' %}">{{ appointment.start_time|time:"H:i" }}</td><td data-label="{% trans 'المريض' %}">{{ appointment.patient.full_name }}</td><td data-label="{% trans 'الطبيب' %}">{{ appointment.doctor }}</td><td data-label="{% trans 'العيادة' %}">{{ appointment.clinic.name }}</td><td data-label="{% trans 'الحالة' %}">{% include "includes/appt_status_badge.html" %}</td><td data-label="{% trans 'الإجراء' %}">{% if appointment.visit %}<a class="btn btn-sm btn-outline-primary" href="{% url 'medical_records:vital_signs_add' appointment.visit.pk %}">{% trans "تسجيل العلامات الحيوية" %}</a>{% else %}<span class="text-muted small">{% trans "بانتظار إنشاء الزيارة" %}</span>{% endif %}</td></tr>{% empty %}<tr><td colspan="7"><div class="mc-empty-state"><svg class="mc-i"><use href="#i-calendar"/></svg><strong>{% trans "لا توجد مواعيد قادمة في العيادات المسندة إليك." %}</strong></div></td></tr>{% endfor %}</tbody></table></div></section>
+{% include "dashboard/includes/role_analytics.html" %}
+{% endif %}
+{% endblock %}

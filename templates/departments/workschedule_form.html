@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "إضافة جدول عمل" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<div class="department-page">
+{% trans "إضافة جدول عمل" as page_title %}{% trans "الأطباء" as page_chip %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات جدول العمل" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">
+            <div>{% include "includes/form_field.html" with field=form.doctor %}</div>
+            <div>{% include "includes/form_field.html" with field=form.clinic %}</div>
+            <div>{% include "includes/form_field.html" with field=form.weekday %}</div>
+            <div>{% include "includes/form_field.html" with field=form.start_time %}</div>
+            <div>{% include "includes/form_field.html" with field=form.end_time %}</div>
+        </div>
+        {% url 'departments:doctor_list' as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url %}
+    </form>
+</section>
+</div>
+</div>
+{% endblock %}

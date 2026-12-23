@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "احجز موعداً" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "بوابة المريض" as page_chip %}{% trans "احجز موعداً" as page_title %}{% trans "اختر الطبيب ثم اليوم والوقت المناسب لك." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+{% include "portal/_nav.html" %}
+{% if not patient %}
+{% trans "حسابك غير مرتبط بملف مريض بعد" as t %}{% trans "يرجى مراجعة الاستقبال لربط حسابك بملفك الطبي." as x %}{% include "includes/empty_state.html" with icon="users" title=t text=x %}
+{% else %}
+{% if need_branch %}
+<div class="row g-3">
+{% for b in branches %}<div class="col-12 col-md-6 col-xl-4"><a class="mc-panel mc-panel-body d-block text-decoration-none h-100" href="?branch={{ b.pk }}"><strong>{{ b }}</strong><div class="text-muted small">{{ b.address }}</div><span class="btn btn-primary btn-sm mt-3">{% trans "اختر هذا الفرع" %}</span></a></div>{% endfor %}
+</div>
+{% else %}
+{% if chosen_branch %}<p class="mb-3">{% trans "الفرع" %}: <strong>{{ chosen_branch }}</strong> — <a href="{% url 'portal:book' %}">{% trans "تغيير الفرع" %}</a></p>{% endif %}
+<div class="row g-3">
+{% for d in doctors %}
+<div class="col-12 col-md-6 col-xl-4"><a class="mc-panel mc-panel-body d-block text-decoration-none h-100" href="{% url 'portal:book_doctor' d.pk %}">
+  <strong>{{ d.user.get_full_name|default:d.user.username }}</strong>
+  <div class="text-muted small">{% for s in d.specialties.all %}{{ s.name }}{% if not forloop.last %}، {% endif %}{% endfor %}</div>
+  <span class="btn btn-primary btn-sm mt-3">{% trans "عرض المواعيد" %}</span>
+</a></div>
+{% empty %}{% trans "لا يوجد أطباء متاحون للحجز حالياً." as x %}{% include "includes/empty_state.html" with icon="calendar" text=x %}
+{% endfor %}
+</div>
+{% endif %}
+{% endif %}
+</div>
+{% endblock %}

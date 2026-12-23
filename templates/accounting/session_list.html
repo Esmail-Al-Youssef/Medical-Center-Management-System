@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load ui_i18n %}
+{% block title %}{% trans "ورديات الصندوق" %}{% endblock %}
+{% block content %}
+<div class="accounting-page">
+  <section class="mc-hero mc-hero--page mb-4"><span class="mc-hero-chip">{% trans "المحاسبة والصندوق" %}</span><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><h1>{% trans "إدارة الورديات والحركات المالية" %}</h1><p>{% trans "متابعة منظمة وآمنة للحركات والأرصدة المالية" %}</p></div></div></section>
+
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"><div><h1 class="h4 mb-1">{% trans "المحاسبة والصندوق" %}</h1><p class="text-muted mb-0">{% trans "إدارة الورديات ومراجعة حركات القبض والصرف" %}</p><a class="btn btn-sm btn-outline-primary mt-2" href="{% url 'accounting:supplier_bill_list' %}">{% trans "ذمم الموردين" %}</a></div>{% if not open_session %}<a class="btn btn-primary accounting-primary-btn" href="{% url 'accounting:session_open' %}">{% trans "فتح وردية صندوق" %}</a>{% else %}<a class="btn btn-primary accounting-primary-btn" href="{% url 'accounting:session_detail' open_session.pk %}">{% trans "الوردية المفتوحة #" %}{{ open_session.pk }}</a>{% endif %}</div>
+<div class="mc-panel"><div class="table-responsive-mc"><table class="table table-hover align-middle accounting-table mb-0"><thead><tr><th>{% trans "رقم الوردية" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "المسؤول" %}</th><th>{% trans "تاريخ الفتح" %}</th><th>{% trans "الرصيد الافتتاحي" %}</th><th>{% trans "الرصيد المتوقع" %}</th><th></th></tr></thead><tbody>{% for session in sessions %}<tr><td>#{{ session.pk }}</td><td>{% if session.status == 'OPEN' %}<span class="badge bg-success">{% trans "مفتوحة" %}</span>{% else %}<span class="badge bg-secondary">{% trans "مغلقة" %}</span>{% endif %}</td><td>{{ session.opened_by.get_full_name|default:session.opened_by.username }}</td><td>{{ session.opened_at|date:"Y-m-d H:i" }}</td><td dir="ltr">{{ session.opening_balance }}</td><td dir="ltr">{{ session.expected_balance }}</td><td><a class="btn btn-sm btn-outline-primary" href="{% url 'accounting:session_detail' session.pk %}">{% trans "التفاصيل" %}</a></td></tr>{% empty %}<tr><td colspan="7" class="text-center text-muted p-4">{% trans "لا توجد ورديات مسجلة." %}</td></tr>{% endfor %}</tbody></table></div></div>
+  </div>
+{% endblock %}

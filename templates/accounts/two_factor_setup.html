@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "التحقق بخطوتين | مركزنا الطبي" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "الأمان" as page_chip %}{% trans "التحقق بخطوتين" as page_title %}{% trans "طبقة حماية إضافية: رمز من تطبيق المصادقة على هاتفك عند كل تسجيل دخول." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow">
+    {% if recovery_codes %}
+    <div class="mc-panel-body"><div class="alert alert-warning">
+        <strong>{% trans "احفظ رموز الاسترداد الآن" %}</strong>
+        <p>{% trans "تُعرض مرة واحدة فقط. كل رمز يُستخدم مرة واحدة إذا فقدت هاتفك. خزّنها في مكان آمن." %}</p>
+        <ul class="mc-secret" dir="ltr">{% for c in recovery_codes %}<li>{{ c }}</li>{% endfor %}</ul>
+    </div></div>
+    {% endif %}
+    {% if enabled %}
+    <div class="mc-panel-head"><h2>{% trans "مفعّل" %}</h2><span class="mc-badge mc-badge-success">{% trans "التحقق بخطوتين يعمل" %}</span></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        <p class="text-muted">{% trans "لتعطيله أدخل كلمة مرورك والرمز الحالي من التطبيق." %}</p>
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">
+            {% include "includes/form_field.html" with field=form.password %}
+            {% include "includes/form_field.html" with field=form.code %}
+        </div>
+        {% url 'accounts:profile' as cancel_url %}{% trans "تعطيل التحقق بخطوتين" as save_text %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=save_text %}
+    </form>
+    {% else %}
+    <div class="mc-panel-head"><h2>{% trans "تفعيل التحقق بخطوتين" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        <ol class="mc-steps">
+            <li>{% trans "ثبّت تطبيق مصادقة على هاتفك (Google Authenticator أو Microsoft Authenticator أو Authy)." %}</li>
+            <li>{% trans "أضف حساباً جديداً وأدخل هذا المفتاح يدوياً (نوع: زمني/Time-based):" %}<div class="mc-secret" dir="ltr">{{ secret }}</div>
+                <small class="text-muted">{% trans "من الهاتف نفسه يمكنك أيضاً فتح التطبيق مباشرة:" %} <a href="{{ uri }}">{% trans "فتح في تطبيق المصادقة" %}</a></small></li>
+            <li>{% trans "أدخل الرمز المكوّن من 6 أرقام الذي يعرضه التطبيق لتأكيد التفعيل:" %}</li>
+        </ol>
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">{% include "includes/form_field.html" with field=form.code %}</div>
+        {% url 'accounts:profile' as cancel_url %}{% trans "تفعيل" as save_text %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=save_text %}
+    </form>
+    {% endif %}
+</section>
+</div>
+{% endblock %}

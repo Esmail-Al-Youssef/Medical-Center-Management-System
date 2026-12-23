@@ -1,0 +1,7 @@
+{% load i18n %}
+{# حقل تأكيد كلمة مرور المدير. المعاملات: uid (لمعرّف فريد)، errors (اختياري). #}
+<div class="mc-field{% if errors %} has-error{% endif %}">
+    <label for="reauth-{{ uid }}">{% trans "كلمة مرور المدير الحالية" %}<span class="mc-field-required" aria-hidden="true">*</span></label>
+    <input type="password" name="admin_password" id="reauth-{{ uid }}" class="form-control" autocomplete="current-password" required>
+    {% for error in errors %}<div class="mc-field-error" role="alert">{{ error }}</div>{% endfor %}
+</div>

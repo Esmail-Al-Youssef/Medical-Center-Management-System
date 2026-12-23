@@ -1,0 +1,9 @@
+# Core dependencies. Keep this file installable on Windows.
+Django==5.2.19
+psycopg[binary]==3.2.3
+python-dotenv==1.0.1
+waitress==3.0.2
+whitenoise==6.9.0
+
+# Retained for Linux/container deployment compatibility from the base project.
+gunicorn==23.0.0

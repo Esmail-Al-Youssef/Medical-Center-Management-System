@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "ملفات التمريض" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<div class="department-page">
+{% trans "ملفات التمريض" as page_title %}{% trans "التمريض" as page_chip %}{% trans "ملفات الممرضين والعيادات المسندة إليهم" as page_sub %}{% trans "إضافة ملف ممرض" as add_label %}{% url 'departments:nurse_add' as add_url %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub action_url=add_url action_label=add_label %}
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "سجل التمريض" %}</h2></div>
+    {% if nurses %}
+    <div class="table-responsive-mc">
+        <table class="table table-hover align-middle mc-table-stack">
+            <thead><tr><th>{% trans "الممرض" %}</th><th>{% trans "العيادات المسندة" %}</th><th class="text-end"><span class="visually-hidden">{% trans "الإجراء" %}</span></th></tr></thead>
+            <tbody>
+                {% for nurse in nurses %}<tr>
+                    <td data-label="{% trans 'الممرض' %}"><strong>{{ nurse }}</strong></td>
+                    <td data-label="{% trans 'العيادات المسندة' %}">{% for clinic in nurse.clinics.all %}<span class="mc-badge mc-badge-info">{{ clinic.name }}</span> {% empty %}<span class="text-muted">{% trans "لا توجد عيادات" %}</span>{% endfor %}</td>
+                    <td data-label="{% trans 'الإجراء' %}" class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'departments:nurse_edit' nurse.pk %}">{% trans "تعديل" %}</a></td>
+                </tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "includes/pagination.html" %}
+    {% else %}
+    {% trans "لا توجد ملفات تمريض." as msg %}{% include "includes/empty_state.html" with icon="gear" text=msg %}
+    {% endif %}
+</section>
+</div>
+</div>
+{% endblock %}

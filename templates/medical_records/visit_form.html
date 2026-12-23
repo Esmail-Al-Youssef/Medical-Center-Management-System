@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "تسجيل زيارة جديدة" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "السجل الطبي" as page_chip %}{% trans "تسجيل زيارة جديدة" as page_title %}{% with i18n_patient=patient.full_name %}{% blocktrans with patient=i18n_patient asvar page_sub %}المريض: {{ patient }}{% endblocktrans %}{% endwith %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel">
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <fieldset class="mc-form-section"><legend>{% trans "الشكوى والفحص" %}</legend>
+            {% for field in form %}{% if field.name == "chief_complaint" or field.name == "relevant_history" or field.name == "examination" %}{% include "includes/form_field.html" %}{% endif %}{% endfor %}
+        </fieldset>
+        <fieldset class="mc-form-section"><legend>{% trans "العلامات الحيوية" %} <span class="text-muted small fw-normal">{% trans "(اختياري)" %}</span></legend>
+            <div class="mc-form-grid mc-form-grid--compact">{% for field in form %}{% if field.name == "blood_pressure_systolic" or field.name == "blood_pressure_diastolic" or field.name == "heart_rate" or field.name == "temperature_celsius" or field.name == "weight_kg" or field.name == "height_cm" %}<div>{% include "includes/form_field.html" %}</div>{% endif %}{% endfor %}</div>
+        </fieldset>
+        <fieldset class="mc-form-section"><legend>{% trans "التشخيص والعلاج" %}</legend>
+            {% for field in form %}{% if field.name == "diagnosis" or field.name == "treatment_plan" or field.name == "prescription" or field.name == "notes" %}{% include "includes/form_field.html" %}{% endif %}{% endfor %}
+        </fieldset>
+        {% url 'medical_records:visit_list' patient.pk as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=_("حفظ الزيارة") %}
+    </form>
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "زيارة طبية" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "السجل الطبي · تفاصيل الزيارة" as page_chip %}{% trans "زيارة طبية" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=visit.patient.full_name %}
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'patients:patient_detail' visit.patient.pk %}">{% trans "ملف المريض" %}</a>
+    {% if request.user.role == "ADMIN" or request.user.role == "DOCTOR" %}<a class="btn btn-outline-secondary btn-sm" href="{% url 'laboratory:order_create' %}">{% trans "طلب تحاليل" %}</a><a class="btn btn-outline-secondary btn-sm" href="{% url 'radiology:order_create' %}">{% trans "طلب أشعة" %}</a>{% endif %}
+    {% if request.user.role == "DOCTOR" %}<a class="btn btn-outline-secondary btn-sm" href="{% url 'referrals:referral_add' visit.patient.pk %}">{% trans "إنشاء تحويل" %}</a>{% endif %}
+    <span class="mc-badge mc-badge-info align-self-center">{{ visit.created_at|date:"Y-m-d H:i" }}</span>
+</div>
+
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "الشكوى الرئيسية" %}</h2></div><div class="mc-panel-body">{{ visit.chief_complaint }}</div></section>
+
+{% if visit.blood_pressure_systolic or visit.heart_rate or visit.temperature_celsius %}
+<div class="row g-3 mb-4">
+    {% if visit.blood_pressure_systolic %}<div class="col-12 col-sm-6 col-lg-4">{% trans "ضغط الدم" as lbl %}{% include "includes/stat_card.html" with tone="red" icon="pulse" label=lbl value=visit.blood_pressure_systolic %}</div>{% endif %}
+    {% if visit.heart_rate %}<div class="col-12 col-sm-6 col-lg-4">{% trans "معدل النبض" as lbl %}{% include "includes/stat_card.html" with tone="teal" icon="pulse" label=lbl value=visit.heart_rate %}</div>{% endif %}
+    {% if visit.temperature_celsius %}<div class="col-12 col-sm-6 col-lg-4">{% trans "الحرارة (°م)" as lbl %}{% include "includes/stat_card.html" with tone="orange" icon="steth" label=lbl value=visit.temperature_celsius %}</div>{% endif %}
+</div>
+{% endif %}
+
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "سجل العلامات الحيوية التمريضي" %}</h2></div>
+    <div class="mc-panel-body">
+    {% for record in visit.vital_signs_records.all %}
+        <div class="mc-vital-record">
+            <div class="small text-muted">{{ record.created_at|date:"Y-m-d H:i" }} {% trans "· سجّلها:" %} {{ record.recorded_by.get_full_name|default:record.recorded_by.username }}</div>
+            <dl class="mc-dl mc-dl--compact mt-2">
+                {% if record.blood_pressure_systolic %}<div><dt>{% trans "الضغط:" %}</dt><dd dir="ltr" class="text-end">{{ record.blood_pressure_systolic }}/{{ record.blood_pressure_diastolic }}</dd></div>{% endif %}
+                {% if record.heart_rate %}<div><dt>{% trans "النبض:" %}</dt><dd>{{ record.heart_rate }}</dd></div>{% endif %}
+                {% if record.temperature_celsius %}<div><dt>{% trans "الحرارة:" %}</dt><dd>{{ record.temperature_celsius }} {% trans "°م" %}</dd></div>{% endif %}
+                {% if record.respiratory_rate %}<div><dt>{% trans "التنفس:" %}</dt><dd>{{ record.respiratory_rate }}</dd></div>{% endif %}
+                {% if record.oxygen_saturation %}<div><dt>SpO₂</dt><dd>{{ record.oxygen_saturation }}%</dd></div>{% endif %}
+                {% if record.weight_kg %}<div><dt>{% trans "الوزن:" %}</dt><dd>{{ record.weight_kg }} {% trans "كغ" %}</dd></div>{% endif %}
+                {% if record.height_cm %}<div><dt>{% trans "الطول:" %}</dt><dd>{{ record.height_cm }} {% trans "سم" %}</dd></div>{% endif %}
+            </dl>
+            {% if record.note %}<p class="mb-0 mt-2">{{ record.note }}</p>{% endif %}
+        </div>
+    {% empty %}
+        {% trans "لا توجد قياسات تمريضية مسجلة لهذه الزيارة." as msg %}{% include "includes/empty_state.html" with icon="pulse" text=msg %}
+    {% endfor %}
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-12"><section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "التشخيص" %}</h2></div><div class="mc-panel-body">{{ visit.diagnosis }}</div></section></div>
+    {% if visit.treatment_plan %}<div class="col-12 col-lg-6"><section class="mc-panel h-100"><div class="mc-panel-head"><h2>{% trans "الخطة العلاجية" %}</h2></div><div class="mc-panel-body">{{ visit.treatment_plan }}</div></section></div>{% endif %}
+    {% if visit.prescription %}<div class="col-12 col-lg-6"><section class="mc-panel h-100"><div class="mc-panel-head"><h2>{% trans "الوصفة الطبية" %}</h2></div><div class="mc-panel-body mc-prescription-text">{{ visit.prescription }}</div></section></div>{% endif %}
+</div>
+</div>
+{% endblock %}

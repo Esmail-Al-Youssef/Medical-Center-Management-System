@@ -1,0 +1,8 @@
+{# رأس صفحة موحّد. المعاملات: chip (نص صغير)، title، subtitle (اختياري)، action_url + action_label (اختياري). #}
+<section class="mc-hero mc-hero--page mb-4">
+    {% if chip %}<span class="mc-hero-chip">{{ chip }}</span>{% endif %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div><h1>{{ title }}</h1>{% if subtitle %}<p>{{ subtitle }}</p>{% endif %}</div>
+        {% if action_url %}<a href="{{ action_url }}" class="btn btn-primary px-4">{{ action_label }}</a>{% endif %}
+    </div>
+</section>

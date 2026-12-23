@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "صلاحيات مدراء الفروع" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "الإعدادات" as page_chip %}{% trans "صلاحيات مدراء الفروع" as page_title %}{% trans "حدّد لكل مدير فرع ما يراه ويفعله. كل ميزة مفعّلة افتراضياً، وبياناته تبقى محصورة بفرعه دائماً." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-permissions">
+  {% if not managers %}
+  <div class="mc-panel-body"><p>{% trans "لا يوجد مدراء فروع بعد. أنشئ مدير فرع من إدارة المستخدمين (الدور: مدير فرع)." %}</p></div>
+  {% else %}
+  <form method="post" class="mc-panel-body" novalidate>{% csrf_token %}
+    <div class="table-responsive-mc"><table class="table align-middle mc-perm-table">
+      <thead><tr><th scope="col">{% trans "الميزة" %}</th>{% for m in managers %}<th scope="col">{{ m.username }}<div class="text-muted small">{% for b in m.branches.all %}{{ b }}{% if not forloop.last %}، {% endif %}{% endfor %}</div></th>{% endfor %}</tr></thead>
+      <tbody>{% for row in rows %}<tr><th scope="row">{{ row.label }}</th>
+        {% for cell in row.cells %}<td data-label="{{ cell.manager.username }}"><input type="checkbox" class="form-check-input" name="{{ cell.name }}"{% if cell.checked %} checked{% endif %} aria-label="{{ row.label }} — {{ cell.manager.username }}"></td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+    {% url 'dashboard:home' as cancel_url %}{% trans "حفظ الصلاحيات" as save_text %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=save_text %}
+  </form>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

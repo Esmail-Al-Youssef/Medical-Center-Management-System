@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "غير مصرَّح — 403" %}{% endblock %}
+{% block content %}
+<section class="mc-error-card" role="status">
+    <svg class="mc-i mc-i-lg mc-error-icon" aria-hidden="true"><use href="#i-shield"/></svg>
+    <p class="mc-error-code">403</p>
+    <h1>{% trans "غير مصرَّح لك بالوصول إلى هذه الصفحة." %}</h1>
+    <p>{% trans "دورك الحالي في النظام لا يملك الصلاحية اللازمة لهذا الإجراء. إن كنت تعتقد أن هذا خطأ، راجع مدير النظام." %}</p>
+    <a href="{% url 'dashboard:home' %}" class="btn btn-primary">{% trans "العودة إلى الرئيسية" %}</a>
+</section>
+{% endblock %}

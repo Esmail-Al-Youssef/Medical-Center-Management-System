@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "المديرون المساعدون" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "إدارة المستشفى" as page_chip %}{% trans "المديرون المساعدون" as page_title %}{% trans "إضافة مدير مساعد" as add_label %}{% url 'tenancy:assistant_add' as add_url %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title action_url=add_url action_label=add_label %}
+<section class="mc-panel"><div class="table-responsive-mc"><table class="table align-middle mc-table-stack">
+<thead><tr><th>{% trans "المستخدم" %}</th><th>{% trans "الفروع" %}</th><th>{% trans "الصلاحيات الإدارية" %}</th><th>{% trans "الحالة" %}</th><th></th></tr></thead>
+<tbody>{% for u in rows %}<tr><td data-label="{% trans 'المستخدم' %}">{{ u.get_full_name|default:u.username }} <span class="text-muted" dir="ltr">({{ u.username }})</span></td>
+<td data-label="{% trans 'الفروع' %}">{% for b in u.branches.all %}{{ b.name }}{% if not forloop.last %}، {% endif %}{% empty %}<span class="text-muted">{% trans "بلا فروع" %}</span>{% endfor %}</td>
+<td data-label="{% trans 'الصلاحيات الإدارية' %}">{% for n in u.granted_names %}<span class="badge text-bg-light">{% trans n %}</span> {% empty %}<span class="text-muted">{% trans "لا صلاحيات إدارية ممنوحة" %}</span>{% endfor %}</td>
+<td data-label="{% trans 'الحالة' %}">{% if u.is_active %}{% trans "فعّال" %}{% else %}{% trans "معطّل" %}{% endif %}</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'tenancy:assistant_edit' u.pk %}">{% trans "تعديل" %}</a>
+<form method="post" action="{% url 'tenancy:assistant_toggle' u.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary" type="submit">{% if u.is_active %}{% trans "تعطيل" %}{% else %}{% trans "تفعيل" %}{% endif %}</button></form></td></tr>
+{% empty %}<tr><td colspan="5" class="text-muted">{% trans "لا مديرين مساعدين بعد." %}</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}

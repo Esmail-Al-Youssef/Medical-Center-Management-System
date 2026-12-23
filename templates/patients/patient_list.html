@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "المرضى" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "إدارة ملفات المرضى" as page_chip %}{% trans "ملفات المرضى" as page_title %}{% trans "الوصول إلى بيانات المرضى والملفات الطبية المسجلة في المركز" as page_sub %}{% trans "＋ تسجيل مريض جديد" as add_label %}{% url 'patients:patient_add' as add_url %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub action_url=add_url action_label=add_label %}
+
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "البحث عن مريض" %}</h2></div>
+    <div class="mc-panel-body">
+        <form method="get" role="search" class="mc-filter-bar">
+            <div><label for="patient-q">{% trans "بحث" %}</label><input type="search" id="patient-q" name="q" value="{{ request.GET.q }}" class="form-control" placeholder="{% trans 'الرقم الوطني أو الرقم الطبي أو الاسم أو الهاتف' %}"></div>
+            <div><label for="patient-mother">{% trans "اسم الأم" %}</label><input type="search" id="patient-mother" name="mother" value="{{ request.GET.mother }}" class="form-control"></div>
+            <div><label for="patient-birth">{% trans "تاريخ الميلاد" %}</label><input type="date" id="patient-birth" name="birth" value="{{ request.GET.birth }}" class="form-control"></div>
+            <div class="mc-filter-actions"><button type="submit" class="btn btn-primary px-4">{% trans "بحث عن مريض" %}</button>{% if request.GET.q or request.GET.mother or request.GET.birth %}<a href="{% url 'patients:patient_list' %}" class="btn btn-outline-secondary">{% trans "مسح" %}</a>{% endif %}</div>
+        </form>
+    </div>
+</section>
+
+{% if other_branch_matches %}
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "مريض مسجّل في فرع آخر" %}</h2></div>
+    <div class="mc-panel-body">
+        <p class="mb-3">{% trans "وُجدت مطابقة دقيقة في السجل المشترك. لا تسجّل المريض من جديد؛ أضفه إلى فرعك ليظهر ملفه وسجله الطبي." %}</p>
+        {% for other in other_branch_matches %}
+        <form method="post" action="{% url 'patients:patient_share' other.pk %}" class="d-flex flex-wrap align-items-center gap-3 mb-2">{% csrf_token %}
+            <input type="hidden" name="q" value="{{ request.GET.q }}"><input type="hidden" name="mother" value="{{ request.GET.mother }}"><input type="hidden" name="birth" value="{{ request.GET.birth }}">
+            <strong>{{ other.full_name }}</strong><span dir="ltr">{{ other.medical_number }}</span><span>{{ other.birth_date }}</span>
+            <button type="submit" class="btn btn-sm btn-primary">{% trans "إضافة لفرعي" %}</button>
+        </form>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "سجل المرضى" %}</h2>{% include "includes/export_button.html" %}{% if page_obj %}<span class="mc-badge mc-badge-info">{{ page_obj.paginator.count }}</span>{% endif %}</div>
+    {% if patients %}
+    <div class="table-responsive-mc">
+        <table class="table table-hover align-middle mc-table-stack">
+            <thead><tr>
+                <th>{% trans "الرقم الطبي" %}</th><th>{% trans "الاسم الكامل" %}</th><th>{% trans "تاريخ الميلاد" %}</th><th>{% trans "الهاتف" %}</th><th class="text-end"><span class="visually-hidden">{% trans "الإجراء" %}</span></th>
+            </tr></thead>
+            <tbody>
+            {% for patient in patients %}
+                <tr>
+                    <td dir="ltr" class="text-end" data-label="{% trans 'الرقم الطبي' %}"><span class="mc-badge mc-badge-info">{{ patient.medical_number }}</span></td>
+                    <td data-label="{% trans 'الاسم الكامل' %}"><strong>{{ patient.full_name }}</strong></td>
+                    <td data-label="{% trans 'تاريخ الميلاد' %}">{{ patient.birth_date }}</td>
+                    <td dir="ltr" class="text-end" data-label="{% trans 'الهاتف' %}">{{ patient.phone }}</td>
+                    <td class="text-end" data-label="{% trans 'الإجراء' %}"><a href="{% url 'patients:patient_detail' patient.pk %}" class="btn btn-sm btn-outline-primary">{% trans "عرض الملف" %}</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if is_paginated %}
+    <div class="mc-panel-body border-top">
+        <nav aria-label="{% trans 'تصفح الصفحات' %}"><ul class="pagination justify-content-center mb-0">
+            {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?q={{ request.GET.q }}&page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a></li>{% endif %}
+            <li class="page-item disabled"><span class="page-link">{% with i18n_current=page_obj.number i18n_total=page_obj.paginator.num_pages %}{% blocktrans with current=i18n_current total=i18n_total %}صفحة {{ current }} من {{ total }}{% endblocktrans %}{% endwith %}</span></li>
+            {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?q={{ request.GET.q }}&page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a></li>{% endif %}
+        </ul></nav>
+    </div>
+    {% endif %}
+    {% else %}
+    {% trans "لا توجد سجلات للعرض" as empty_title %}{% if request.GET.q %}{% trans "لا توجد نتائج مطابقة لبحثك." as empty_text %}{% else %}{% trans "لا يوجد مرضى مسجَّلون بعد." as empty_text %}{% endif %}{% include "includes/empty_state.html" with icon="users" title=empty_title text=empty_text %}
+    {% endif %}
+</section>
+</div>
+{% endblock %}

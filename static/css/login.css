@@ -1,0 +1,35 @@
+/* Auth pages that live inside base.html (password reset, patient portal sign-in/activation).
+   Same visual language as the staff sign-in page (login-page.css): calm page, one clear card, tokens only.
+   Class names are unchanged so the existing templates keep working. */
+body:has(.mc-login-page) { margin: 0; min-height: 100vh; background: var(--page); }
+body:has(.mc-login-page) main.container-fluid { width: 100%; max-width: none; margin: 0; padding: 0 !important; }
+
+.mc-login-page { position: relative; isolation: isolate; min-height: 100vh; display: flex; flex-direction: column; padding: clamp(.75rem, 2.2vw, 1.75rem); color: var(--ink); }
+.mc-login-bg { position: fixed; inset: 0; z-index: -1; background: var(--page); }
+.mc-login-shell { inline-size: min(30rem, 100%); margin: auto; display: flex; flex: 1 0 auto; align-items: center; }
+.mc-login-panel { inline-size: 100%; display: flex; justify-content: center; }
+.mc-login-visual, .mc-brand, .mc-features, .mc-float, .mc-login-pulse { display: none; }
+
+.mc-login-card { inline-size: 100%; padding: clamp(1.4rem, 3vw, 2.1rem); color: var(--ink); text-align: start; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-md); }
+.mc-login-symbol { inline-size: 3rem; block-size: 3rem; display: block; margin-block-end: .75rem; }
+.mc-login-title { font-size: 1rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.mc-login-system { color: var(--muted); font-size: .875rem; margin-block-end: 1rem; }
+.mc-login-card h1 { font-size: 1.5rem; font-weight: 800; margin: 0 0 .35rem; color: var(--ink); line-height: 1.3; }
+.mc-login-subtitle { color: var(--muted); margin-block-end: 1.25rem; font-size: .9375rem; }
+.mc-login-form { text-align: start; }
+.mc-field-group { margin-block-end: 1rem; }
+.mc-field-group label { display: block; font-weight: 700; font-size: .875rem; color: var(--ink); margin-block-end: .4rem; }
+.mc-input-wrap { position: relative; display: flex; align-items: center; }
+.mc-input-wrap .form-control { min-block-size: 3rem; border-radius: var(--radius-md); border: 1px solid var(--field-line); color: var(--ink); background: var(--field); padding-inline: .9rem; font-size: 1rem; box-shadow: none; }
+.mc-input-wrap .form-control:has(~ .mc-password-toggle), .mc-input-wrap .mc-field-icon ~ .form-control { padding-inline: 2.65rem; }
+.mc-input-wrap .form-control::placeholder { color: var(--muted); opacity: 1; }
+.mc-input-wrap .form-control:focus { color: var(--ink); border-color: var(--teal); background: var(--field); box-shadow: 0 0 0 3px color-mix(in oklab, var(--teal) 28%, transparent); }
+.mc-field-icon { position: absolute; inset-inline-start: .85rem; top: 50%; transform: translateY(-50%); color: var(--muted); display: grid; z-index: 2; pointer-events: none; }
+.mc-field-error { color: var(--danger); font-size: .8125rem; font-weight: 600; margin-block-start: .3rem; }
+.mc-login-alert { background: var(--danger-soft); border: 1px solid var(--danger); color: var(--danger-ink); border-radius: var(--radius-md); padding: .7rem .9rem; font-size: .875rem; font-weight: 600; margin-block-end: 1rem; }
+.mc-login-alert::before { content: "! "; font-weight: 800; }
+.mc-login-submit { inline-size: 100%; min-block-size: 3rem; border: 1px solid var(--teal-2); border-radius: var(--radius-md); display: inline-flex; align-items: center; justify-content: center; gap: .6rem; color: var(--button-text); font-size: 1rem; font-weight: 800; background: var(--teal-2); box-shadow: none; transition: filter var(--mc-motion-fast) ease; }
+.mc-login-submit:hover { filter: brightness(1.08); }
+.mc-login-submit:active { transform: translateY(1px); }
+.mc-login-note { margin: 1rem 0 0; font-size: .875rem; color: var(--muted); }
+.mc-login-note a { font-weight: 700; }

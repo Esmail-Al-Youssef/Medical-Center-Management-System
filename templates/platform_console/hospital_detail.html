@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{{ hospital.name }}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "مستشفى" as page_chip %}
+{% include "includes/page_header.html" with chip=page_chip title=hospital.name %}
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "الاشتراك" %}</h2></div><div class="mc-panel-body">
+<p>{% trans "الحالة:" %} <strong>{% if state == "ACTIVE" %}{% trans "فعّال" %}{% elif state == "TRIAL" %}{% trans "تجربة مجانية" %}{% elif state == "GRACE" %}{% trans "فترة سماح" %}{% else %}{% trans "قراءة فقط" %}{% endif %}</strong>
+ — {% trans "مدفوع حتى" %}: {{ sub.paid_until|date:"Y-m-d"|default:"—" }} — {% trans "الباقة" %}: {{ sub.plan|default:"—" }}{% if sub.suspended %} — <span class="mc-badge mc-badge-danger">{% trans "موقوف يدوياً" %}</span>{% endif %}</p>
+<form method="post" action="{% url 'platform_console:suspend' hospital.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">{% if sub.suspended %}{% trans "رفع الإيقاف" %}{% else %}{% trans "إيقاف (قراءة فقط)" %}{% endif %}</button></form>
+{% if sub.needs_review %}<div class="alert alert-warning mt-2 mb-2">{% trans "بحاجة لمراجعة المالك: لا تجربة ولا اشتراك معتمد لهذا المستشفى القائم (قراءة فقط حتى تقرر)." %}</div>
+{% if not sub.trial_started_at %}<form method="post" action="{% url 'platform_console:start_trial' hospital.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-primary" type="submit">{% trans "بدء التجربة المجانية (14 يوماً)" %}</button></form>{% endif %}{% endif %}
+</div></section>
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "الدفعات" %}</h2></div><div class="table-responsive-mc"><table class="table align-middle mc-table-stack">
+<thead><tr><th>{% trans "الباقة" %}</th><th>{% trans "المبلغ" %}</th><th>{% trans "المرجع" %}</th><th>{% trans "الحالة" %}</th><th></th></tr></thead>
+<tbody>{% for p in payments %}<tr>
+<td data-label="{% trans 'الباقة' %}">{{ p.plan }}</td><td data-label="{% trans 'المبلغ' %}">{{ p.amount }} {{ p.currency }}</td><td data-label="{% trans 'المرجع' %}">{{ p.reference }}</td><td data-label="{% trans 'الحالة' %}">{{ p.get_status_display|choice_label }}</td>
+<td class="text-end">{% if p.status == "PENDING" %}
+<form method="post" action="{% url 'platform_console:payment_decision' p.pk 'confirm' %}" class="d-inline">{% csrf_token %}{% if p.plan.days %}<span class="small text-muted">{% blocktrans with d=p.plan.days %}المدة المهيّأة للباقة: {{ d }} يوماً (اتركه فارغاً لاعتمادها، أو أدخل مدة أخرى){% endblocktrans %}</span> <input type="number" name="days" min="1" max="3660" class="form-control form-control-sm d-inline-block w-auto" placeholder="{{ p.plan.days }}" aria-label="{% trans 'مدة التمديد بالأيام' %}">{% else %}<span class="small text-danger">{% trans "لا مدة معتمدة للباقة: أدخل عدد الأيام (إلزامي)" %}</span> <input type="number" name="days" min="1" max="3660" required class="form-control form-control-sm d-inline-block w-auto" placeholder="{% trans 'عدد الأيام' %}" aria-label="{% trans 'مدة التمديد بالأيام' %}">{% endif %} <button class="btn btn-sm btn-success" type="submit" data-busy-text="{% trans 'جارٍ التأكيد…' %}">{% trans "تأكيد" %}</button></form>
+<form method="post" action="{% url 'platform_console:payment_decision' p.pk 'reject' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">{% trans "رفض" %}</button></form>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="5" class="text-muted">{% trans "لا دفعات." %}</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "المدراء والفروع" %}</h2></div><div class="mc-panel-body">
+<ul>{% for m in members %}<li>{{ m.user.get_full_name|default:m.user.username }} — {{ m.get_role_display|choice_label }}</li>{% endfor %}</ul>
+<p>{% trans "الفروع:" %} {% for b in branches %}{{ b.name }}{% if b.is_main %} ({% trans "رئيسي" %}){% endif %}{% if not forloop.last %}، {% endif %}{% endfor %} — {% trans "عدد الموظفين:" %} {{ staff_count }}</p>
+</div></section>
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "سجل الأحداث" %}</h2></div><div class="mc-panel-body"><ul class="list-unstyled mb-0">
+{% for e in events %}<li><span dir="ltr">{{ e.at|date:"Y-m-d H:i" }}</span> — {{ e.event }} {{ e.details }}</li>{% empty %}<li class="text-muted">—</li>{% endfor %}</ul></div></section>
+</div>
+{% endblock %}

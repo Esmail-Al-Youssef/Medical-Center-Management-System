@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "تسجيل العلامات الحيوية" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "السجل الطبي · التمريض" as page_chip %}{% trans "تسجيل العلامات الحيوية" as page_title %}{% with i18n_patient=visit.patient.full_name i18n_visit_id=visit.pk %}{% blocktrans with patient=i18n_patient visit_id=i18n_visit_id asvar page_sub %}المريض: {{ patient }} · الزيارة #{{ visit_id }}{% endblocktrans %}{% endwith %}{% trans "العودة للزيارة" as back_label %}{% url 'medical_records:visit_detail' visit.pk as back_url %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub action_url=back_url action_label=back_label %}
+<div class="alert alert-info" role="note">{% trans "أدخل القياسات كما تم قياسها فعلياً. لا يقوم النظام بتفسيرها أو إصدار تشخيص آلي." %}</div>
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "القياسات" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">{% for field in form %}<div>{% include "includes/form_field.html" %}</div>{% endfor %}</div>
+        {% include "includes/form_foot.html" with cancel_url=back_url save_label=_("حفظ القياسات") %}
+    </form>
+</section>
+</div>
+{% endblock %}

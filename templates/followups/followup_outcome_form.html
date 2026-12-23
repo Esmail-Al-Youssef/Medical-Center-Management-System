@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "تسجيل نتيجة متابعة" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "توثيق الرعاية" as page_chip %}{% trans "تسجيل نتيجة متابعة" as page_title %}{% with i18n_patient=object.patient.full_name %}{% blocktrans with patient=i18n_patient asvar page_sub %}المريض: {{ patient }}{% endblocktrans %}{% endwith %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "نتيجة المتابعة" %}</h2><span class="text-muted small">{% with i18n_scheduled_date=object.scheduled_date %}{% blocktrans with scheduled_date=i18n_scheduled_date %}تاريخ المتابعة المجدول: {{ scheduled_date }}{% endblocktrans %}{% endwith %}</span></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        {% for field in form %}{% include "includes/form_field.html" %}{% endfor %}
+        {% url 'followups:followup_list' as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=_("حفظ النتيجة") %}
+    </form>
+</section>
+</div>
+{% endblock %}

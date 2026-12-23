@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "سجل النشاط" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "الإدارة" as page_chip %}{% trans "سجل النشاط" as page_title %}{% trans "من فعل ماذا ومتى على السجلات الحساسة. للمدير فقط." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "تصفية السجل" %}</h2></div>
+    <div class="mc-panel-body">
+        <form method="get" role="search" class="mc-filter-bar">
+            <div><label for="al-action">{% trans "الإجراء" %}</label><select id="al-action" name="action" class="form-select"><option value="">{% trans "الكل" %}</option>{% for value, label in actions %}<option value="{{ value }}"{% if request.GET.action == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+            <div><label for="al-model">{% trans "النموذج" %}</label><select id="al-model" name="model" class="form-select"><option value="">{% trans "الكل" %}</option>{% for name in model_names %}<option value="{{ name }}"{% if request.GET.model == name %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+            <div><label for="al-user">{% trans "المستخدم" %}</label><input type="search" id="al-user" name="user" value="{{ request.GET.user }}" class="form-control"></div>
+            <div><label for="al-from">{% trans "من تاريخ" %}</label><input type="date" id="al-from" name="date_from" value="{{ request.GET.date_from }}" class="form-control"></div>
+            <div><label for="al-to">{% trans "إلى تاريخ" %}</label><input type="date" id="al-to" name="date_to" value="{{ request.GET.date_to }}" class="form-control"></div>
+            <div><label for="al-q">{% trans "بحث نصي" %}</label><input type="search" id="al-q" name="q" value="{{ request.GET.q }}" class="form-control"></div>
+            <div class="mc-filter-actions"><button type="submit" class="btn btn-primary px-4">{% trans "تطبيق" %}</button>{% if request.GET %}<a href="{% url 'dashboard:audit_log' %}" class="btn btn-outline-secondary">{% trans "مسح" %}</a>{% endif %}</div>
+        </form>
+    </div>
+</section>
+
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "السجل" %}</h2>{% include "includes/export_button.html" %}{% if page_obj %}<span class="mc-badge mc-badge-info">{{ page_obj.paginator.count }}</span>{% endif %}</div>
+    {% if entries %}
+    <div class="table-responsive-mc">
+        <table class="table table-hover align-middle mc-table-stack">
+            <thead><tr><th>{% trans "التاريخ" %}</th><th>{% trans "المستخدم" %}</th><th>{% trans "الإجراء" %}</th><th>{% trans "النموذج" %}</th><th>{% trans "المعرّف" %}</th><th>{% trans "التفاصيل" %}</th></tr></thead>
+            <tbody>
+            {% for entry in entries %}<tr>
+                <td data-label="{% trans 'التاريخ' %}" dir="ltr">{{ entry.created_at|date:"Y-m-d H:i" }}</td>
+                <td data-label="{% trans 'المستخدم' %}">{{ entry.performed_by.username|default:"—" }}</td>
+                <td data-label="{% trans 'الإجراء' %}"><span class="mc-badge mc-badge-info">{{ entry.get_action_display }}</span></td>
+                <td data-label="{% trans 'النموذج' %}">{{ entry.model_name }}</td>
+                <td data-label="{% trans 'المعرّف' %}" dir="ltr">{{ entry.object_id }}</td>
+                <td data-label="{% trans 'التفاصيل' %}">{{ entry.details|default:"—" }}</td>
+            </tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if is_paginated %}<div class="mc-panel-body border-top"><nav aria-label="{% trans 'ترقيم الصفحات' %}"><ul class="pagination justify-content-center mb-0">
+        {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a></li>{% endif %}
+        <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a></li>{% endif %}
+    </ul></nav></div>{% endif %}
+    {% else %}
+    {% trans "لا توجد سجلات مطابقة" as empty_title %}{% include "includes/empty_state.html" with icon="record" title=empty_title %}
+    {% endif %}
+</section>
+</div>
+{% endblock %}

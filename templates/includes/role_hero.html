@@ -1,0 +1,16 @@
+{% load static i18n %}
+{# بانر ترحيبي لوحات الأدوار: نفس تصميم بانر مدير النظام. المعاملات: hero_chip، hero_prefix، hero_text #}
+<div class="mc-admin-overview mc-role-overview">
+  <section class="mc-admin-hero mc-role-hero" aria-labelledby="mc-role-hero-title" data-reveal>
+    <div class="mc-admin-hero-content">
+      <div class="mc-admin-hero-meta">
+        <span class="mc-admin-hero-kicker"><svg class="mc-i" aria-hidden="true"><use href="#i-pulse"/></svg>{{ hero_chip|default:current_role_label|default:dashboard_title }}</span>
+        <span class="mc-admin-hero-separator" aria-hidden="true">·</span>
+        <time datetime="{% now 'Y-m-d' %}">{% now "Y-m-d" %}</time>
+      </div>
+      <h1 id="mc-role-hero-title">{% trans "مرحباً" %} {{ hero_prefix }}{{ dashboard_user_name }}</h1>
+      <p>{{ hero_text }}</p>
+    </div>
+    <svg class="mc-admin-hero-pulse" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60h120l18-38 26 78 22-44 14 4h200" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </section>
+</div>

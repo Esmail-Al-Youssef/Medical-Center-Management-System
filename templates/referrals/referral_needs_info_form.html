@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "طلب معلومات إضافية" %}{% endblock %}
+{% block content %}
+<div class="referrals-page mc-module-page">
+{% trans "التحويلات الطبية" as page_chip %}{% with i18n_patient=referral.patient.full_name %}{% blocktrans with patient=i18n_patient asvar page_title %}طلب معلومات إضافية — {{ patient }}{% endblocktrans %}{% endwith %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات الإجراء" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        {% include "includes/form_field.html" with field=form.additional_info_request %}
+        <div class="mc-form-foot"><button type="submit" class="btn btn-warning px-4">{% trans "إرسال الطلب" %}</button><a href="{% url 'referrals:referral_detail' referral.pk %}" class="btn btn-outline-secondary">{% trans "تراجع" %}</a></div>
+    </form>
+</section>
+</div>
+{% endblock %}

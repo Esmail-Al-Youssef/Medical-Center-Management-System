@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "صلاحيات الأدوار" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "الإعدادات" as page_chip %}{% trans "صلاحيات الأدوار" as page_title %}{% trans "حدّد لكل دور وظيفي أي الوحدات يصل إليها. الافتراضي هو سلوك النظام الأصلي." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+{% if identity_branch %}<p class="mb-3">{% trans "الفرع" %}: <strong>{{ identity_branch }}</strong> — {% trans "هذه الصلاحيات خاصة بموظفي هذا الفرع فقط." %}</p>{% endif %}
+<section class="mc-panel">
+  <div class="mc-panel-head"><h2>{% trans "كيف تعمل الصلاحيات" %}</h2></div>
+  <div class="mc-panel-body">
+    <ul class="mc-help-list">
+      <li><strong>{% trans "افتراضي" %}</strong>: {% trans "يبقى الدور على سلوكه الأصلي. تحت كل خانة يظهر الوصول الافتراضي: كامل، أو جزئي (صفحات محدودة)، أو لا وصول." %}</li>
+      <li><strong>{% trans "مسموح" %}</strong>: {% trans "يُمنح الدور الوصول إلى الصفحات التشغيلية المشتركة في الوحدة. صفحات «المدير فقط» تبقى للمدير، وبعض الصفحات المرتبطة بسجل المستخدم نفسه قد لا تتأثر." %}</li>
+      <li><strong>{% trans "ممنوع" %}</strong>: {% trans "يُحجب الدور عن كل صفحات الوحدة فوراً، حتى لو كان الوصول افتراضياً." %}</li>
+      <li>{% trans "المريض خارج هذه الصفحة ويستخدم بوابته فقط. كل تعديل يُسجَّل في سجل النشاط." %}</li>
+      <li>{% trans "تنبيه: منح وحدة سريرية (مثل السجلات الطبية أو المختبر) يتيح للدور رؤية بيانات مرضى حقيقيين، فامنح بقدر الحاجة فقط." %}</li>
+    </ul>
+  </div>
+</section>
+<section class="mc-panel mc-permissions">
+  <form method="post" class="mc-panel-body" novalidate>{% csrf_token %}
+    <div class="table-responsive-mc"><table class="table align-middle mc-perm-table">
+      <thead><tr><th scope="col">{% trans "الوحدة" %}</th>{% for key, label in roles %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in rows %}<tr><th scope="row">{{ row.label }}</th>
+        {% for cell in row.cells %}<td data-label="{{ cell.role_label }}">
+          <select name="{{ cell.name }}" class="form-select form-select-sm" aria-label="{{ row.label }} — {{ cell.role_label }}">
+            <option value=""{% if cell.value == "" %} selected{% endif %}>{% trans "افتراضي" %}</option>
+            <option value="allow"{% if cell.value == "allow" %} selected{% endif %}>{% trans "مسموح" %}</option>
+            <option value="deny"{% if cell.value == "deny" %} selected{% endif %}>{% trans "ممنوع" %}</option>
+          </select>
+          <div class="mc-perm-default">{% if cell.default == "full" %}{% trans "الافتراضي: كامل" %}{% elif cell.default == "partial" %}{% trans "الافتراضي: جزئي" %}{% else %}{% trans "الافتراضي: لا وصول" %}{% endif %}</div>
+        </td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+    {% url 'dashboard:home' as cancel_url %}{% trans "حفظ الصلاحيات" as save_text %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=save_text %}
+  </form>
+</section>
+</div>
+{% endblock %}

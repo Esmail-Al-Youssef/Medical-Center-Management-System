@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if object %}{% trans "تعديل تخصص" %}{% else %}{% trans "إضافة تخصص" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<div class="department-page">
+{% if object %}{% trans "تعديل تخصص" as page_title %}{% else %}{% trans "إضافة تخصص جديد" as page_title %}{% endif %}
+{% trans "التخصصات الطبية" as page_chip %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow">
+    <div class="mc-panel-head"><h2>{% trans "بيانات التخصص" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">
+            <div>{% include "includes/form_field.html" with field=form.name %}</div>
+            <div class="mc-form-span">{% include "includes/form_field.html" with field=form.description %}</div>
+            <div class="mc-form-span">{% include "includes/switch_field.html" with field=form.is_active %}</div>
+        </div>
+        {% url 'departments:specialty_list' as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url %}
+    </form>
+</section>
+</div>
+</div>
+{% endblock %}

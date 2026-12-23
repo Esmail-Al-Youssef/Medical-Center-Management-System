@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "نتائج التحاليل" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "بوابة المريض" as page_chip %}{% trans "نتائج التحاليل" as page_title %}{% trans "النتائج المعتمدة من المختبر فقط." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+{% include "portal/_nav.html" %}
+{% if not patient %}
+{% trans "حسابك غير مرتبط بملف مريض بعد" as t %}{% trans "يرجى مراجعة الاستقبال لربط حسابك بملفك الطبي." as x %}{% include "includes/empty_state.html" with icon="users" title=t text=x %}
+{% else %}
+{% if ready_orders %}<section class="mc-panel mb-4"><div class="mc-panel-head"><h2>{% trans "تقارير جاهزة للطباعة أو الحفظ PDF" %}</h2></div><div class="mc-panel-body d-flex flex-wrap gap-2">{% for o in ready_orders %}<a class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener" href="{% url 'portal:lab_report' o.pk %}">{% trans "تقرير" %} #{{ o.pk }} — {{ o.created_at|date:"Y-m-d" }}</a>{% endfor %}</div></section>{% endif %}
+<section class="mc-panel">{% if items %}<div class="table-responsive-mc"><table class="table align-middle mc-table-stack"><thead><tr><th>{% trans "التحليل" %}</th><th>{% trans "النتيجة" %}</th><th>{% trans "الوحدة" %}</th><th>{% trans "المجال المرجعي" %}</th><th>{% trans "التاريخ" %}</th></tr></thead><tbody>
+{% for item in items %}<tr><td data-label="{% trans 'التحليل' %}">{{ item.test.name }}</td><td data-label="{% trans 'النتيجة' %}"><strong>{{ item.result_value }}</strong></td><td data-label="{% trans 'الوحدة' %}">{{ item.unit_snapshot }}</td><td data-label="{% trans 'المجال المرجعي' %}">{{ item.reference_range_snapshot }}</td><td data-label="{% trans 'التاريخ' %}">{{ item.verified_at|date:"Y-m-d" }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}{% trans "لا توجد نتائج معتمدة بعد." as x %}{% include "includes/empty_state.html" with icon="flask" text=x %}{% endif %}</section>
+{% endif %}
+</div>
+{% endblock %}

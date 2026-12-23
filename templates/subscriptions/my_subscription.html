@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "اشتراك المستشفى" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "الاشتراك" as page_chip %}{% trans "اشتراك المستشفى" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel"><div class="mc-panel-body">
+<p>{% trans "الحالة:" %} <strong>{% if state == "ACTIVE" %}{% trans "فعّال" %}{% elif state == "TRIAL" %}{% trans "تجربة مجانية" %}{% elif state == "GRACE" %}{% trans "فترة سماح" %}{% else %}{% trans "قراءة فقط" %}{% endif %}</strong>
+{% if sub.paid_until %} — {% trans "مدفوع حتى" %}: {{ sub.paid_until|date:"Y-m-d" }}{% elif sub.trial_ends_at %} — {% trans "تنتهي التجربة في" %}: {{ sub.trial_ends_at|date:"Y-m-d" }}{% endif %}</p>
+</div></section>
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "إرسال دفعة" %}</h2></div>
+<form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+{% include "includes/form_errors.html" %}
+<div class="mc-form-grid">{% for field in form %}<div>{% include "includes/form_field.html" with field=field %}</div>{% endfor %}</div>
+<button type="submit" class="btn btn-primary mt-2">{% trans "إرسال للتأكيد" %}</button></form></section>
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "دفعاتي" %}</h2></div><div class="table-responsive-mc"><table class="table align-middle mc-table-stack">
+<thead><tr><th>{% trans "الباقة" %}</th><th>{% trans "المبلغ" %}</th><th>{% trans "الحالة" %}</th></tr></thead>
+<tbody>{% for p in payments %}<tr><td data-label="{% trans 'الباقة' %}">{{ p.plan }}</td><td data-label="{% trans 'المبلغ' %}">{{ p.amount }} {{ p.currency }}</td><td data-label="{% trans 'الحالة' %}">{{ p.get_status_display|choice_label }}</td></tr>{% empty %}<tr><td colspan="3" class="text-muted">—</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "مراجعة وتأكيد" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "مراجعة وتأكيد" as page_title %}{% trans "الخطوة" as step_word %}
+{% include "includes/page_header.html" with chip=step_word title=page_title %}
+<p class="text-muted">{% trans "الخطوة" %} 5 / 5</p>
+<section class="mc-panel mc-form-panel mc-form-panel--narrow"><div class="mc-panel-body">
+<dl class="row">
+<dt class="col-sm-4">{% trans "المستشفى" %}</dt><dd class="col-sm-8">{{ data.s1.name }}</dd>
+<dt class="col-sm-4">{% trans "المدير الأساسي" %}</dt><dd class="col-sm-8">{{ data.s2.first_name }} {{ data.s2.last_name }} (<span dir="ltr">{{ data.s2.username }}</span>)</dd>
+<dt class="col-sm-4">{% trans "الفرع الرئيسي" %}</dt><dd class="col-sm-8">{{ data.s3.branch_name }}</dd>
+<dt class="col-sm-4">{% trans "الباقة" %}</dt><dd class="col-sm-8">{% if plan %}{{ plan.name }}{% else %}—{% endif %}</dd>
+</dl>
+<p class="text-muted">{% trans "سيُنشأ كل شيء دفعة واحدة وتبدأ تجربة مجانية 14 يوماً. يُطلب من المدير تغيير كلمة المرور عند أول دخول." %}</p>
+<form method="post">{% csrf_token %}<button type="submit" class="btn btn-primary px-4" data-busy-text="{% trans 'جارٍ الإنشاء…' %}">{% trans "إنشاء المستشفى" %}</button>
+<a class="btn btn-outline-secondary" href="{% url 'platform_console:wizard' 1 %}">{% trans "تعديل" %}</a></form>
+</div></section>
+</div>
+{% endblock %}

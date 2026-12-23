@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "الخط الزمني للمريض" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "ملف المريض" as page_chip %}{% trans "الخط الزمني" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=patient.full_name %}
+{% if patient.allergies %}<div class="alert alert-danger" role="alert"><strong>{% trans "حساسية:" %}</strong> {{ patient.allergies|linebreaksbr }}</div>{% endif %}
+{% if patient.chronic_conditions %}<div class="alert alert-info" role="alert"><strong>{% trans "أمراض مزمنة:" %}</strong> {{ patient.chronic_conditions|linebreaksbr }}</div>{% endif %}
+<p><a class="btn btn-link" href="{% url 'patients:patient_detail' patient.pk %}">{% trans "عودة إلى الملف" %}</a></p>
+<section class="mc-panel">
+{% if events %}
+<ul class="list-group list-group-flush mc-timeline">
+{% for e in events %}
+<li class="list-group-item d-flex gap-3 align-items-start">
+  <span class="mc-badge mc-badge-info flex-shrink-0">{{ e.label }}</span>
+  <div class="flex-grow-1"><strong>{{ e.title }}</strong>{% if e.detail %}<div class="text-muted small">{{ e.detail }}</div>{% endif %}</div>
+  <time class="text-muted small flex-shrink-0" datetime="{{ e.when|date:'c' }}">{{ e.when|date:"Y-m-d H:i" }}</time>
+</li>
+{% endfor %}
+</ul>
+{% else %}{% trans "لا توجد أحداث بعد." as x %}{% include "includes/empty_state.html" with icon="calendar" text=x %}{% endif %}
+</section>
+</div>
+{% endblock %}

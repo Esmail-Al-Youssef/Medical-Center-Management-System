@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load ui_i18n %}
+{% block title %}{% trans "طلبات الأشعة | المركز الطبي" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page radiology-page">
+{% trans "خدمات التصوير الطبي" as page_chip %}{% trans "طلبات الأشعة والتصوير" as page_title %}{% trans "متابعة طلبات التصوير وحالات تنفيذها وتقاريرها من مكان واحد." as page_sub %}{% trans "＋ طلب تصوير جديد" as add_label %}{% url 'radiology:order_create' as add_url %}
+{% if request.user.role == "ADMIN" or request.user.role == "DOCTOR" %}{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub action_url=add_url action_label=add_label %}{% else %}{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}{% endif %}
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "سجل طلبات الأشعة" %}</h2><span class="text-muted small">{% trans "الطلبات المسجلة في النظام" %}</span></div>
+    {% if orders %}
+    <div class="table-responsive-mc"><table class="table align-middle radiology-table mc-table-stack">
+        <thead><tr><th>{% trans "رقم" %}</th><th>{% trans "المريض" %}</th><th>{% trans "النوع" %}</th><th>{% trans "الموضع" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "التاريخ" %}</th><th>{% trans "الإجراء" %}</th></tr></thead>
+        <tbody>
+        {% for order in orders %}
+            <tr>
+                <td data-label="{% trans 'رقم' %}"><span class="rad-id">#{{ order.pk }}</span></td>
+                <td data-label="{% trans 'المريض' %}"><strong>{{ order.patient.full_name }}</strong><small class="d-block text-muted">{{ order.patient.medical_number }}</small></td>
+                <td data-label="{% trans 'النوع' %}">{{ order.get_modality_display|choice_label }}</td>
+                <td data-label="{% trans 'الموضع' %}">{{ order.body_site }}</td>
+                <td data-label="{% trans 'الحالة' %}">{% include "includes/status_badge.html" with tone="info" label=order.get_status_display|choice_label %}</td>
+                <td data-label="{% trans 'التاريخ' %}" class="text-nowrap">{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                <td data-label="{% trans 'الإجراء' %}" class="rad-actions">
+                    {% if order.status == "REQUESTED" and request.user.role == "RADIOLOGY_TECHNICIAN" or order.status == "REQUESTED" and request.user.role == "ADMIN" %}<form method="post" action="{% url 'radiology:order_action' order.pk 'start' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-primary">{% trans "بدء التنفيذ" %}</button></form>{% endif %}
+                    {% if order.status == "IN_PROGRESS" and request.user.role == "ADMIN" or order.status == "IN_PROGRESS" and request.user.role == "RADIOLOGY_TECHNICIAN" and order.assigned_to_id == request.user.id %}<form method="post" action="{% url 'radiology:order_action' order.pk 'complete' %}" class="mt-1"><input class="form-control form-control-sm mb-1" name="report" required placeholder="{% trans 'اكتب التقرير' %}"><button class="btn btn-sm btn-success">{% trans "اعتماد التقرير" %}</button>{% csrf_token %}</form>{% endif %}
+                    {% if order.status == "COMPLETED" %}<details class="rad-report"><summary>{% trans "عرض التقرير" %}</summary><p>{{ order.report|linebreaksbr }}</p></details>{% endif %}
+                    {% if order.status == "IN_PROGRESS" and request.user.role == "ADMIN" or order.status == "IN_PROGRESS" and request.user.role == "RADIOLOGY_TECHNICIAN" and order.assigned_to_id == request.user.id %}<form method="post" enctype="multipart/form-data" action="{% url 'radiology:order_action' order.pk 'upload' %}" class="mt-2">{% csrf_token %}<input type="file" name="attachment" class="form-control form-control-sm mb-1" accept=".pdf,.jpg,.jpeg,.png,.dcm" required aria-label="{% trans 'المرفق الطبي' %}"><button class="btn btn-sm btn-outline-primary">{% trans "رفع مرفق آمن" %}</button></form>{% endif %}
+                    {% if order.image_file %}<a class="btn btn-sm btn-outline-secondary mt-1" href="{% url 'radiology:file_download' order.pk %}">{% trans "تنزيل المرفق الطبي" %}</a>{% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+    {% if is_paginated %}<div class="mc-panel-body border-top"><nav aria-label="{% trans 'التنقل بين الصفحات' %}"><ul class="pagination justify-content-center mb-0">{% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a></li>{% endif %}<li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>{% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a></li>{% endif %}</ul></nav></div>{% endif %}
+    {% else %}
+    {% trans "لا توجد طلبات أشعة حالياً." as empty_title %}{% trans "ستظهر طلبات التصوير هنا عند تسجيلها." as empty_text %}{% include "includes/empty_state.html" with icon="scan" title=empty_title text=empty_text %}
+    {% endif %}
+</section>
+</div>
+{% endblock %}

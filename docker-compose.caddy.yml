@@ -1,0 +1,31 @@
+# HTTPS تلقائي بشهادة Let's Encrypt عبر Caddy (الأسهل للإنتاج):
+#   docker compose -f docker-compose.yml -f docker-compose.caddy.yml up -d --build
+# المتطلبات في .env: DOMAIN=clinic.example.com  و DJANGO_ALLOWED_HOSTS و DJANGO_CSRF_TRUSTED_ORIGINS=https://clinic.example.com
+services:
+  web:
+    environment:
+      DJANGO_SECURE_SSL_REDIRECT: "True"
+      DJANGO_HSTS_SECONDS: "31536000"
+
+  nginx:
+    profiles: ["disabled"]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [web]
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - static_data:/srv/static:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [private]
+
+volumes:
+  caddy_data:
+  caddy_config:

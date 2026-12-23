@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "لوحة الطبيب" %}{% endblock %}
+{% block content %}
+{% trans "٪" as percentage_suffix %}
+<div class="mc-role-dashboard mc-role-dashboard--doctor">
+{% trans "د. " as translated_include_1 %}
+{% trans "لوحة الطبيب" as translated_include_2 %}
+{% trans "هذه مساحتك الطبية، وتظهر فيها المواعيد والسجلات المرتبطة بملفك الوظيفي فقط." as translated_include_3 %}
+{% trans "مواعيد اليوم" as translated_include_4 %}
+{% trans "إجمالي مرضاي" as translated_include_5 %}
+{% trans "عدد المرضى المميّزين الذين لهم مواعيد معك" as translated_include_6 %}
+{% trans "تحويلات بانتظار المتابعة" as translated_include_7 %}
+{% trans "متابعات مطلوبة" as translated_include_8 %}
+{% trans "متابعات قيد الانتظار مرتبطة بزياراتك" as translated_include_9 %}
+{% trans "مواعيدي خلال آخر 7 أيام" as translated_include_10 %}
+{% trans "نسبة إتمام المواعيد خلال آخر 30 يوماً" as translated_include_11 %}
+{% include "includes/role_hero.html" with hero_prefix=translated_include_1 hero_chip=translated_include_2 hero_text=translated_include_3 %}
+{% if doctor_profile_missing %}
+<div class="alert alert-warning" role="alert">{% trans "حسابك مصنف كطبيب، لكن لم يُربط بعد بملف طبيب. يرجى مراجعة مدير النظام لإكمال الربط قبل استخدام الوظائف الطبية." %}</div>
+{% else %}
+<nav class="mc-quick mc-admin-quick" aria-label="{% trans 'إجراءات سريعة' %}">
+  <a href="{% url 'appointments:appointment_list' %}"><svg class="mc-i"><use href="#i-calendar"/></svg>{% trans "مواعيدي" %}</a>
+  <a href="{% url 'referrals:referral_list' %}"><svg class="mc-i"><use href="#i-refer"/></svg>{% trans "التحويلات" %}</a>
+  <a href="{% url 'laboratory:order_list' %}"><svg class="mc-i"><use href="#i-flask"/></svg>{% trans "المختبر" %}</a>
+  <a href="{% url 'radiology:order_list' %}"><svg class="mc-i"><use href="#i-scan"/></svg>{% trans "الأشعة" %}</a>
+  <a href="{% url 'reception:queue' %}"><svg class="mc-i"><use href="#i-queue"/></svg>{% trans "الاستقبال والانتظار" %}</a>
+</nav>
+<div class="mc-role-kpi-grid">
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=todays_appointments label=translated_include_4 icon="calendar" tone="green" %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=doctor_total_patients label=translated_include_5 icon="users" tone="purple" note=translated_include_6 %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=open_referrals label=translated_include_7 icon="refer" tone="orange" %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=doctor_pending_followups label=translated_include_8 icon="followup" tone="blue" note=translated_include_9 %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=doctor_completion_rate label=translated_include_11 icon="pulse" tone="teal" suffix=percentage_suffix only %}</div>
+</div>
+<div class="mc-admin-chart-grid">
+  <section class="mc-panel mc-admin-panel mc-admin-span-8 mc-role-tall"><div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-calendar"/></svg>{% trans "مواعيدي القادمة" %}</h2><a class="btn btn-sm btn-outline-primary" href="{% url 'appointments:appointment_list' %}">{% trans "عرض الكل" %}</a></div>
+  {% if upcoming_appointments %}<div class="table-responsive"><table class="table table-hover align-middle mb-0 mc-table-stack"><thead><tr><th>{% trans "التاريخ" %}</th><th>{% trans "الوقت" %}</th><th>{% trans "المريض" %}</th><th>{% trans "العيادة" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "الإجراء" %}</th></tr></thead><tbody>{% for appointment in upcoming_appointments %}<tr><td data-label="{% trans 'التاريخ' %}" class="text-nowrap">{{ appointment.date|date:"Y-m-d" }}</td><td data-label="{% trans 'الوقت' %}" class="text-nowrap">{{ appointment.start_time|time:"H:i" }}</td><td data-label="{% trans 'المريض' %}"><span class="mc-person"><span class="mc-mini-avatar" aria-hidden="true">{{ appointment.patient.full_name|slice:":1" }}</span>{{ appointment.patient.full_name }}</span></td><td data-label="{% trans 'العيادة' %}">{{ appointment.clinic.name }}</td><td data-label="{% trans 'الحالة' %}">{% include "includes/appt_status_badge.html" %}</td><td data-label="{% trans 'الإجراء' %}">{% if appointment.visit %}<a class="btn btn-sm btn-outline-primary" href="{% url 'medical_records:visit_detail' appointment.visit.pk %}">{% trans "فتح الزيارة" %}</a>{% else %}<a class="btn btn-sm btn-primary" href="{% url 'medical_records:visit_add' appointment.patient_id %}?appointment={{ appointment.pk }}">{% trans "بدء الزيارة" %}</a>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="mc-empty-state"><svg class="mc-i"><use href="#i-calendar"/></svg><strong>{% trans "لا توجد مواعيد قادمة حالياً." %}</strong></div>{% endif %}
+  </section>
+  <section class="mc-panel mc-admin-panel mc-admin-span-4" aria-label="{% trans 'مواعيدي خلال آخر 7 أيام' %}"><div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-pulse"/></svg>{% trans "مواعيدي خلال آخر 7 أيام" %}</h2></div><div class="mc-panel-body">{% include "includes/line_chart.html" with series=doctor_daily_appointments title=translated_include_10 %}</div></section>
+  <section class="mc-panel mc-admin-panel mc-admin-span-4"><div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-record"/></svg>{% trans "آخر الزيارات التي سجلتها" %}</h2></div><div class="mc-panel-body">
+  {% if recent_visits %}<div class="list-group list-group-flush">{% for visit in recent_visits %}<a class="list-group-item list-group-item-action px-0" href="{% url 'medical_records:visit_detail' visit.pk %}"><span class="mc-person"><span class="mc-mini-avatar" aria-hidden="true">{{ visit.patient.full_name|slice:":1" }}</span><span><span class="fw-semibold d-block">{{ visit.patient.full_name }}</span><small class="text-muted">{{ visit.created_at|date:"Y-m-d H:i" }} · {{ visit.diagnosis|truncatechars:65 }}</small></span></span></a>{% endfor %}</div>{% else %}<div class="mc-empty-state"><svg class="mc-i"><use href="#i-record"/></svg><strong>{% trans "لم تسجل زيارات بعد." %}</strong></div>{% endif %}
+  </div></section>
+</div>
+{% include "dashboard/includes/role_analytics.html" with show_line_chart=False %}
+{% endif %}
+{% endblock %}

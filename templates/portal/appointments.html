@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "مواعيدي" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "بوابة المريض" as page_chip %}{% trans "مواعيدي" as page_title %}{% trans "سجل مواعيدك السابقة والقادمة." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+{% include "portal/_nav.html" %}
+{% if not patient %}
+{% trans "حسابك غير مرتبط بملف مريض بعد" as t %}{% trans "يرجى مراجعة الاستقبال لربط حسابك بملفك الطبي." as x %}{% include "includes/empty_state.html" with icon="users" title=t text=x %}
+{% else %}
+<section class="mc-panel">{% if appointments %}<div class="table-responsive-mc"><table class="table align-middle mc-table-stack"><thead><tr><th>{% trans "التاريخ" %}</th><th>{% trans "الوقت" %}</th><th>{% trans "الطبيب" %}</th><th>{% trans "العيادة" %}</th><th>{% trans "الحالة" %}</th><th></th></tr></thead><tbody>
+{% for appointment in appointments %}<tr><td data-label="{% trans 'التاريخ' %}">{{ appointment.date }}</td><td data-label="{% trans 'الوقت' %}">{{ appointment.start_time|time:"H:i" }}</td><td data-label="{% trans 'الطبيب' %}">{{ appointment.doctor }}</td><td data-label="{% trans 'العيادة' %}">{{ appointment.clinic }}</td><td data-label="{% trans 'الحالة' %}">{% include "includes/appt_status_badge.html" %}</td><td>{% if appointment.status == "SCHEDULED" or appointment.status == "CONFIRMED" %}{% if appointment.date >= today %}<form method="post" action="{% url 'portal:cancel' appointment.pk %}" data-confirm="{% trans 'هل تريد إلغاء هذا الموعد؟' %}">{% csrf_token %}<button class="btn btn-outline-danger btn-sm" type="submit">{% trans "إلغاء" %}</button></form>{% endif %}{% endif %}{% if appointment.status == "COMPLETED" %}{% if appointment.feedback %}<span class="mc-badge mc-badge-success">{{ appointment.feedback.rating }}/5</span>{% else %}<form method="post" action="{% url 'portal:rate' appointment.pk %}" class="d-flex gap-1 align-items-center">{% csrf_token %}<select name="rating" class="form-select form-select-sm" style="width:5.5rem" aria-label="{% trans 'التقييم' %}"><option value="5">5 ★</option><option value="4">4 ★</option><option value="3">3 ★</option><option value="2">2 ★</option><option value="1">1 ★</option></select><button class="btn btn-outline-primary btn-sm" type="submit">{% trans "قيّم" %}</button></form>{% endif %}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}{% trans "لا توجد مواعيد." as x %}{% include "includes/empty_state.html" with icon="calendar" text=x %}{% endif %}</section>
+{% endif %}
+</div>
+{% endblock %}

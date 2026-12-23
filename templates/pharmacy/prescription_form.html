@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+{% block title %}{% trans "إنشاء وصفة طبية" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<section class="mc-hero mc-hero--page"><span class="mc-hero-chip">{% trans "الوصفات والصرف" %}</span><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><h1>{% trans "إنشاء وصفة طبية" %}</h1><p>{% trans "إدخال بيانات المريض والزيارة والأدوية المطلوبة" %}</p></div></div></section>
+<form method="post"  class="mc-form-card">{% csrf_token %}{{ header_form.non_field_errors }}
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "بيانات المريض والزيارة" %}</h2></div><div class="mc-panel-body"><div class="row g-3">{% for field in header_form %}<div class="col-md-6">{% include "includes/form_field.html" %}</div>{% endfor %}</div></div></section>
+{% if alerts %}<div class="alert alert-danger" role="alert"><strong>{% trans "تنبيهات سريرية — راجعها قبل المتابعة:" %}</strong><ul class="mb-2">{% for a in alerts %}<li><span class="mc-badge {% if a.severity == 'MAJOR' %}mc-badge-danger{% else %}mc-badge-warning{% endif %}">{{ a.kind }}</span> {{ a.message }}</li>{% endfor %}</ul>
+<label class="d-flex gap-2 align-items-center"><input type="checkbox" name="ack_alerts" value="1" required> {% trans "راجعت التنبيهات وأتحمل مسؤولية الوصف، وأؤكد المتابعة." %}</label></div>{% endif %}
+<div class="alert alert-warning" role="alert"><strong>{% trans "تنبيه سريري:" %}</strong> {% trans "تنبيهات الحساسية والتداخل والتكرار مساعدة فقط ولا تغني عن الحكم السريري؛ يجب على الطبيب والصيدلي مراجعة الوصفة قبل الصرف." %}</div>
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "الأدوية الموصوفة" %}</h2></div><div class="mc-panel-body"><p class="text-muted small">{% trans "أدخل دواءً واحداً على الأقل. يمكن إضافة حتى 20 بنداً في الوصفة." %}</p>{{ item_formset.management_form }}{{ item_formset.non_form_errors }}<div id="prescription-items">{% for form in item_formset %}<div class="border rounded-3 p-3 mb-3 prescription-item"><div class="row g-3">{% for field in form %}<div class="col-md-4"><label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="text-danger small">{{ field.errors }}</div>{% endif %}</div>{% endfor %}</div></div>{% endfor %}</div><template id="empty-item-template"><div class="border rounded-3 p-3 mb-3 prescription-item"><div class="row g-3">{% for field in item_formset.empty_form %}<div class="col-md-4"><label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</div>{% endfor %}</div></div></template><button class="btn btn-outline-primary" type="button" id="add-prescription-item" data-formset-add data-formset-container="#prescription-items" data-formset-template="#empty-item-template" data-formset-max="20">{% trans "إضافة دواء آخر" %}</button></div></section>
+<div class="d-flex flex-wrap gap-2 mc-form-actions"><button class="btn btn-primary" type="submit">{% trans "حفظ الوصفة" %}</button><a class="btn btn-outline-secondary" href="{% url 'pharmacy:prescription_list' %}">{% trans "إلغاء" %}</a></div></form>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/formset-add.js' %}" defer></script>{% endblock %}

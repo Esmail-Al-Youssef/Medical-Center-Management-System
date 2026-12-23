@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "إدخال نتيجة مخبرية" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page lab-page">
+{% trans "إدارة خدمات المختبر" as page_chip %}{% trans "إدخال نتيجة مخبرية" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<p class="text-muted mb-3">{% trans "إدخال نتيجة: " %}<strong>{{ item.test.name }}</strong> — {% trans "المريض: " %}{{ order.patient.full_name }}{% trans " · الطلب #" %}{{ order.pk }}</p>
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات النتيجة" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">{% for field in form %}<div>{% include "includes/form_field.html" %}</div>{% endfor %}</div>
+        {% url 'laboratory:order_detail' order.pk as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=_("حفظ النتيجة") %}
+    </form>
+</section>
+</div>
+{% endblock %}

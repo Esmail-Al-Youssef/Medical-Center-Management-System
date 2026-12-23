@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "تأكيد حذف تخصص" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<div class="department-page">
+{% trans "تأكيد حذف تخصص" as page_title %}{% trans "التخصصات الطبية" as page_chip %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow">
+    <div class="mc-panel-body">
+        <div class="alert alert-warning" role="alert">{% with i18n_name=object.name %}{% blocktrans with name=i18n_name %}هل أنت متأكد من حذف التخصص «{{ name }}»؟ هذا الإجراء لا يمكن التراجع عنه.{% endblocktrans %}{% endwith %}</div>
+        <form method="post">{% csrf_token %}
+            <div class="mc-form-foot"><button type="submit" class="btn btn-danger px-4">{% trans "تأكيد الحذف" %}</button><a href="{% url 'departments:specialty_list' %}" class="btn btn-outline-secondary">{% trans "إلغاء" %}</a></div>
+        </form>
+    </div>
+</section>
+</div>
+</div>
+{% endblock %}

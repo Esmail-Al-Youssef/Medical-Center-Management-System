@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/login.css' %}">{% endblock %}
+{% block title %}{% trans "بوابة المريض | تسجيل الدخول" %}{% endblock %}
+{% block content %}
+<section class="mc-login-page" aria-label="{% trans 'بوابة المريض' %}">
+    <div class="mc-login-bg" aria-hidden="true"></div>
+    <div class="mc-login-shell"><div class="mc-login-panel"><div class="mc-login-card">
+        <svg class="mc-login-symbol" aria-hidden="true"><use href="#i-logo"/></svg>
+        <div class="mc-login-title">{% trans "بوابة المريض" %}</div>
+        <div class="mc-login-system">{% trans "احجز موعدك وتابع ملفك من بيتك" %}</div>
+        <h1>{% trans "تسجيل الدخول" %}</h1>
+        <form method="post" class="mc-login-form" novalidate>{% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% if form.non_field_errors %}<div class="mc-login-alert" role="alert">{% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+            <div class="mc-field-group"><label for="pl-user">{% trans "الرقم الوطني أو الرقم الطبي" %}</label>
+                <div class="mc-input-wrap"><input id="pl-user" name="username" class="form-control" dir="ltr" autocomplete="username" autofocus required></div></div>
+            <div class="mc-field-group"><label for="pl-pass">{% trans "كلمة المرور" %}</label>
+                <div class="mc-input-wrap"><input id="pl-pass" type="password" name="password" class="form-control" autocomplete="current-password" required></div></div>
+            <button type="submit" class="mc-login-submit"><span>{% trans "دخول" %}</span></button>
+        </form>
+        <p class="mc-login-note">{% trans "لأول مرة؟" %} <a href="{% url 'portal:activate' %}">{% trans "فعّل حسابك برمز الاستقبال" %}</a></p>
+        <p class="mc-login-note"><a href="{% url 'accounts:login' %}">{% trans "دخول الموظفين" %}</a></p>
+    </div></div></div>
+</section>
+{% endblock %}

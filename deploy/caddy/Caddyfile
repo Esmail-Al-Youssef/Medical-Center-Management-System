@@ -1,0 +1,35 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy same-origin
+		-Server
+	}
+
+	request_body {
+		max_size 10MB
+	}
+
+	# المرفقات الطبية لا تُقدَّم كملفات عامة أبداً
+	handle /media/* {
+		respond 404
+	}
+
+	handle /static/* {
+		root * /srv
+		header Cache-Control "public, max-age=604800"
+		file_server
+	}
+
+	handle {
+		reverse_proxy web:8000 {
+			health_uri /healthz/
+			health_headers {
+				Host {$DOMAIN}
+			}
+		}
+	}
+}

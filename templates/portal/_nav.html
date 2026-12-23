@@ -1,0 +1,7 @@
+{% load i18n %}<nav class="mc-portal-nav mb-4" aria-label="{% trans 'بوابة المريض' %}">
+<a class="btn btn-sm {% if portal_section == 'home' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'portal:home' %}">{% trans "الرئيسية" %}</a>
+<a class="btn btn-sm {% if portal_section == 'book' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'portal:book' %}">{% trans "احجز موعداً" %}</a>
+<a class="btn btn-sm {% if portal_section == 'appointments' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'portal:appointments' %}">{% trans "مواعيدي" %}</a>
+<a class="btn btn-sm {% if portal_section == 'lab' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'portal:lab' %}">{% trans "نتائج التحاليل" %}</a>
+<a class="btn btn-sm {% if portal_section == 'invoices' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'portal:invoices' %}">{% trans "فواتيري" %}</a>
+</nav>

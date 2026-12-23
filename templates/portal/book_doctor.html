@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "احجز موعداً" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "بوابة المريض" as page_chip %}{% trans "احجز موعداً" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=doctor.user.get_full_name %}
+{% include "portal/_nav.html" %}
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "اختر اليوم" %}</h2></div>
+<div class="mc-panel-body d-flex flex-wrap gap-2">
+{% for d in days %}<a class="btn btn-sm {% if d.date == day %}btn-primary{% elif d.has %}btn-outline-primary{% else %}btn-outline-secondary disabled{% endif %}" {% if d.has %}href="?date={{ d.date|date:'Y-m-d' }}"{% else %}aria-disabled="true" tabindex="-1"{% endif %}>{{ d.date|date:"D j/n" }}</a>{% endfor %}
+</div></section>
+<section class="mc-panel"><div class="mc-panel-head"><h2>{{ day|date:"Y-m-d" }}</h2></div>
+<div class="mc-panel-body">
+{% if slots %}
+<form method="post">{% csrf_token %}<input type="hidden" name="date" value="{{ day|date:'Y-m-d' }}">
+<div class="d-flex flex-wrap gap-2">
+{% for clinic, start, end in slots %}<button class="btn btn-outline-primary" type="submit" name="slot" value="{{ clinic.pk }}|{{ start|time:'H:i' }}">{{ start|time:"H:i" }} <small class="text-muted">· {{ clinic.name }}</small></button>{% endfor %}
+</div></form>
+{% else %}{% trans "لا توجد أوقات متاحة في هذا اليوم." as x %}{% include "includes/empty_state.html" with icon="calendar" text=x %}{% endif %}
+</div></section>
+</div>
+{% endblock %}

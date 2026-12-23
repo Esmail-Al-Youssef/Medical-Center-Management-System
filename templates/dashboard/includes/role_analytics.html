@@ -1,0 +1,38 @@
+{% load i18n %}
+<section class="mc-admin-chart-grid mc-role-analytics-grid" aria-label="{% trans 'ملخص النشاط والإحصاءات' %}">
+  {% if show_line_chart != False %}
+  <section class="mc-panel mc-admin-panel mc-admin-span-8 mc-role-analytics-wide" aria-labelledby="mc-role-trend-title">
+    <div class="mc-panel-head"><h2 id="mc-role-trend-title">{% trans "النشاط خلال آخر 7 أيام" %}</h2></div>
+    <div class="mc-panel-body">{% include "includes/line_chart.html" with series=role_daily_series title=role_trend_title only %}</div>
+  </section>
+  {% endif %}
+  <section class="mc-panel mc-admin-panel {% if show_line_chart != False %}mc-admin-span-4{% else %}mc-role-span-5{% endif %}" aria-labelledby="mc-role-status-title">
+    <div class="mc-panel-head"><h2 id="mc-role-status-title">{{ role_status_title }}</h2></div>
+    <div class="mc-panel-body">
+      {% if role_status_segments %}
+      <div class="mc-donut-wrap">
+        <div class="mc-donut">
+          <svg viewBox="0 0 36 36" role="img" aria-labelledby="mc-role-donut-svg-title">
+            <title id="mc-role-donut-svg-title">{{ role_status_title }}</title>
+            <circle class="bg" cx="18" cy="18" r="15"/>
+            {% for segment in role_status_segments %}<circle class="seg" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="{{ segment.pct }} 100" stroke-dashoffset="-{{ segment.offset }}"/>{% endfor %}
+          </svg>
+          <div class="mc-donut-center"><b>{{ role_status_total }}</b><span>{{ role_donut_unit }}</span></div>
+        </div>
+        <ul class="mc-legend">
+          {% for segment in role_status_segments %}<li><i class="mc-legend-swatch" aria-hidden="true"></i>{{ segment.label }} · {{ segment.pct_label }}{% trans "٪" %} ({{ segment.count }})</li>{% endfor %}
+        </ul>
+      </div>
+      {% else %}<div class="mc-empty-state"><strong>{% trans "لا توجد بيانات كافية لعرض التوزيع حالياً." %}</strong><span>{% trans "سيظهر الرسم بعد تسجيل بيانات فعلية." %}</span></div>{% endif %}
+    </div>
+  </section>
+  <section class="mc-panel mc-admin-panel {% if show_line_chart != False %}mc-admin-span-12{% else %}mc-role-span-7{% endif %}" aria-labelledby="mc-role-activity-title">
+    <div class="mc-panel-head"><h2 id="mc-role-activity-title">{% trans "النشاط الأخير" %}</h2></div>
+    <div class="mc-panel-body mc-role-activity-list">
+      {% for item in role_activity_items %}
+      <div class="mc-role-activity-item"><span class="mc-role-activity-dot" aria-hidden="true"></span><div class="mc-role-activity-copy">{{ item.text }}<small>{{ item.when|timesince }} {% trans "مضت" %}</small></div></div>
+      {% empty %}<div class="mc-empty-state"><strong>{% trans "لا يوجد نشاط مسجل بعد." %}</strong><span>{% trans "ستظهر هنا آخر الأحداث المرتبطة بصلاحيات حسابك." %}</span></div>
+      {% endfor %}
+    </div>
+  </section>
+</section>

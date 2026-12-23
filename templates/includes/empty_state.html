@@ -1,0 +1,3 @@
+{% load i18n %}
+{# حالة فارغة. المعاملات (كلها اختيارية عدا واحد منها على الأقل): icon, title, text, action_url, action_label. لنص مترجم: {% trans "..." as msg %}{% include "includes/empty_state.html" with text=msg %} #}
+<div class="mc-empty-state" role="status">{% if icon %}<svg class="mc-i" aria-hidden="true"><use href="#i-{{ icon }}"/></svg>{% endif %}{% if title %}<strong>{{ title }}</strong>{% endif %}{% if text %}<span>{{ text }}</span>{% endif %}{% if action_url %}<div class="mc-empty-actions"><a class="btn btn-primary btn-sm" href="{{ action_url }}">{{ action_label|default:_("إضافة") }}</a></div>{% endif %}</div>

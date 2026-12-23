@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load ui_i18n %}
+{% load i18n %}
+{% block title %}{% trans "التقارير المالية" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "الإدارة المالية" as page_chip %}{% trans "التقارير المالية" as page_title %}{% trans "ملخص الفواتير والتحصيلات المسجلة" as page_sub %}{% trans "إدارة الفواتير" as page_action %}{% url 'billing:invoice_list' as page_url %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub action_url=page_url action_label=page_action %}
+<div class="row g-3 mb-4">{% for label,value in report_cards %}<div class="col-6 col-xl-3"><div class="mc-stat-card mc-stat-card--plain mc-stat-teal"><div><div class="mc-stat-value">{{ value }}</div><div class="mc-stat-label">{{ label }}</div></div></div></div>{% endfor %}
+<div class="col-6 col-xl-3"><div class="mc-stat-card mc-stat-card--plain mc-stat-teal"><div><div class="mc-stat-value" dir="ltr">{{ billed_total }}</div><div class="mc-stat-label">{% trans "إجمالي الفواتير غير الملغاة" %}</div></div></div></div>
+<div class="col-6 col-xl-3"><div class="mc-stat-card mc-stat-card--plain mc-stat-warning"><div><div class="mc-stat-value" dir="ltr">{{ outstanding_balance }}</div><div class="mc-stat-label">{% trans "الرصيد المستحق" %}</div></div></div></div>
+<div class="col-6 col-xl-3"><div class="mc-stat-card mc-stat-card--plain mc-stat-danger"><div><div class="mc-stat-value">{{ voided_payments_count }}</div><div class="mc-stat-label">{% trans "دفعات ملغاة" %}</div></div></div></div>
+<div class="col-6 col-xl-3"><div class="mc-stat-card mc-stat-card--plain mc-stat-success"><div><div class="mc-stat-value" dir="ltr">{{ collected_total }}</div><div class="mc-stat-label">{% trans "إجمالي التحصيل" %}</div></div></div></div>
+<div class="col-6 col-xl-3"><div class="mc-stat-card mc-stat-card--plain mc-stat-teal"><div><div class="mc-stat-value" dir="ltr">{{ collected_today }}</div><div class="mc-stat-label">{% trans "تحصيل اليوم" %}</div></div></div></div>
+<div class="col-6 col-xl-3"><div class="mc-stat-card mc-stat-card--plain mc-stat-teal"><div><div class="mc-stat-value" dir="ltr">{{ collected_this_month }}</div><div class="mc-stat-label">{% trans "تحصيل الشهر" %}</div></div></div></div></div>
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "أحدث الفواتير" %}</h2></div>
+    {% if invoices %}
+    <div class="table-responsive-mc"><table class="table table-hover align-middle mc-table-stack">
+        <thead><tr><th>{% trans "رقم الفاتورة" %}</th><th>{% trans "المريض" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "تاريخ الإنشاء" %}</th><th>{% trans "التفاصيل" %}</th></tr></thead>
+        <tbody>{% for invoice in invoices %}<tr><td dir="ltr" class="text-end" data-label="{% trans 'رقم الفاتورة' %}"><strong>#{{ invoice.pk }}</strong></td><td data-label="{% trans 'المريض' %}">{{ invoice.patient.full_name }}</td><td data-label="{% trans 'الحالة' %}">{% include "includes/status_badge.html" with tone="info" label=invoice.get_status_display|choice_label %}</td><td data-label="{% trans 'تاريخ الإنشاء' %}">{{ invoice.created_at|date:"Y-m-d" }}</td><td data-label="{% trans 'التفاصيل' %}"><a class="btn btn-sm btn-outline-primary" href="{% url 'billing:invoice_detail' invoice.pk %}">{% trans "التفاصيل" %}</a></td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}
+    {% trans "لا توجد فواتير بعد." as msg %}{% include "includes/empty_state.html" with icon="invoice" text=msg %}
+    {% endif %}
+</section>
+{% if is_paginated %}<nav class="mt-3" aria-label="{% trans 'التنقل بين صفحات الفواتير' %}"><ul class="pagination justify-content-center">{% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a></li>{% endif %}<li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>{% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a></li>{% endif %}</ul></nav>{% endif %}
+</div>
+{% endblock %}

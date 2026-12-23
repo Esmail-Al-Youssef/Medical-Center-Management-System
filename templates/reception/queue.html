@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "الاستقبال وقائمة الانتظار" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page reception-page">
+{% trans "مركزنا الطبي · تنظيم استقبال المرضى" as page_chip %}{% trans "الاستقبال وقائمة الانتظار" as page_title %}{% trans "متابعة وصول المرضى وحالة الانتظار وإجراءات الفرز والمعاينة" as page_sub %}{% trans "＋ تسجيل وصول مريض" as add_label %}{% url 'reception:checkin_create' as add_url %}
+{% if request.user.role == "ADMIN" or request.user.role == "RECEPTIONIST" %}{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub action_url=add_url action_label=add_label %}{% else %}{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}{% endif %}
+<div class="alert alert-warning" role="note">{% trans "تُعرض الحالات النشطة فقط. حالات الطوارئ والعاجلة يجب التعامل معها وفق بروتوكول الفرز الطبي المعتمد بالمركز، ولا يغني هذا النظام عن التقييم السريري المباشر." %}</div>
+
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "قائمة المرضى المنتظرين" %}</h2><span class="text-muted small">{% trans "الحالات النشطة" %}</span></div>
+    {% if checkins %}
+    <div class="table-responsive-mc">
+        <table class="table table-hover align-middle mc-table-stack">
+            <thead><tr><th>{% trans "المريض" %}</th><th>{% trans "الوصول" %}</th><th>{% trans "الأولوية" %}</th><th>{% trans "سبب المراجعة" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "إجراءات" %}</th></tr></thead>
+            <tbody>
+            {% for item in checkins %}
+                <tr>
+                    <td data-label="{% trans 'المريض' %}"><strong>{{ item.patient.full_name }}</strong><br><small class="text-muted" dir="ltr">{{ item.patient.medical_number }}</small></td>
+                    <td data-label="{% trans 'الوصول' %}" class="text-nowrap">{{ item.arrived_at|date:"H:i - Y-m-d" }}</td>
+                    <td data-label="{% trans 'الأولوية' %}">{% if item.priority == "EMERGENCY" %}{% trans "طارئ" as lbl %}{% include "includes/status_badge.html" with tone="danger" label=lbl %}{% elif item.priority == "URGENT" %}{% trans "عاجل" as lbl %}{% include "includes/status_badge.html" with tone="warning" label=lbl %}{% else %}{% trans "عادي" as lbl %}{% include "includes/status_badge.html" with tone="muted" label=lbl %}{% endif %}</td>
+                    <td data-label="{% trans 'سبب المراجعة' %}">{{ item.chief_complaint|default:"-" }}</td>
+                    <td data-label="{% trans 'الحالة' %}">{% include "includes/status_badge.html" with tone="info" label=item.get_status_display|choice_label %}</td>
+                    <td data-label="{% trans 'إجراءات' %}"><div class="rc-actions">
+                        {% if item.status == "WAITING" or item.status == "TRIAGED" %}
+                            {% if request.user.role == "ADMIN" or request.user.role == "NURSE" or request.user.role == "RECEPTIONIST" %}
+                            <details class="rc-triage"><summary class="btn btn-sm btn-outline-primary">{% trans "إجراء الفرز" %}</summary>
+                                <form method="post" action="{% url 'reception:checkin_action' item.pk 'triage' %}" class="mt-2">{% csrf_token %}
+                                    <select class="form-select form-select-sm mb-2" name="priority" aria-label="{% trans 'الأولوية' %}"><option value="ROUTINE" {% if item.priority == "ROUTINE" %}selected{% endif %}>{% trans "عادي" %}</option><option value="URGENT" {% if item.priority == "URGENT" %}selected{% endif %}>{% trans "عاجل" %}</option><option value="EMERGENCY" {% if item.priority == "EMERGENCY" %}selected{% endif %}>{% trans "طارئ" %}</option></select>
+                                    <textarea class="form-control form-control-sm mb-2" name="triage_notes" placeholder="{% trans 'ملاحظات الفرز' %}" aria-label="{% trans 'ملاحظات الفرز' %}">{{ item.triage_notes }}</textarea>
+                                    <button class="btn btn-sm btn-primary">{% trans "حفظ الفرز" %}</button>
+                                </form>
+                            </details>
+                            {% endif %}
+                            {% if request.user.role == "ADMIN" or request.user.role == "DOCTOR" %}<form method="post" action="{% url 'reception:checkin_action' item.pk 'consultation' %}">{% csrf_token %}<button class="btn btn-sm btn-success">{% trans "بدء المعاينة" %}</button></form>{% endif %}
+                        {% endif %}
+                        {% if item.status == "IN_CONSULTATION" and request.user.role == "ADMIN" or item.status == "IN_CONSULTATION" and request.user.role == "DOCTOR" %}<form method="post" action="{% url 'reception:checkin_action' item.pk 'complete' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-success">{% trans "إنهاء المعاينة" %}</button></form>{% endif %}
+                    </div></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    {% trans "قائمة الانتظار فارغة حالياً" as empty_title %}{% trans "لا توجد حالات نشطة لعرضها الآن." as empty_text %}{% include "includes/empty_state.html" with icon="check" title=empty_title text=empty_text %}
+    {% endif %}
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if object %}{% trans "تعديل ملف طبيب" %}{% else %}{% trans "إضافة ملف طبيب" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<div class="department-page">
+{% if object %}{% trans "تعديل ملف طبيب" as page_title %}{% else %}{% trans "إضافة ملف طبيب جديد" as page_title %}{% endif %}
+{% trans "الأطباء" as page_chip %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات الطبيب" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">
+            <div class="mc-form-span">{% include "includes/form_field.html" with field=form.user %}</div>
+            <div class="mc-form-span">{% url 'departments:specialty_add' as specialty_add_url %}{% trans "لا توجد تخصصات بعد. أنشئ تخصصاً أولاً ثم ارجع لإكمال ملف الطبيب." as specialty_empty %}{% trans "إضافة تخصص" as specialty_empty_label %}{% include "includes/chip_field.html" with field=form.specialties empty_text=specialty_empty empty_url=specialty_add_url empty_label=specialty_empty_label %}</div>
+            <div class="mc-form-span">{% url 'departments:clinic_add' as clinic_add_url %}{% trans "لا توجد عيادات بعد. يمكنك إضافتها الآن أو لاحقاً." as clinic_empty %}{% trans "إضافة عيادة" as clinic_empty_label %}{% include "includes/chip_field.html" with field=form.clinics empty_text=clinic_empty empty_url=clinic_add_url empty_label=clinic_empty_label %}</div>
+            <div>{% include "includes/form_field.html" with field=form.license_number %}</div>
+            <div>{% include "includes/form_field.html" with field=form.default_appointment_duration_minutes %}</div>
+        </div>
+        {% url 'departments:doctor_list' as cancel_url %}{% include "includes/form_foot.html" with cancel_url=cancel_url %}
+    </form>
+</section>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% load static i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+{% comment %}
+قالب طباعة أساسي — لا يمتد base.html (عمداً): صفحات الطباعة لا تحتاج
+شريط التنقل ولا الرسائل ولا أي عنصر تفاعلي، فقط محتوى التقرير بتنسيق
+بسيط ونظيف يناسب الطباعة الورقية مباشرة. أي قالب طباعة لاحق (تقرير
+مريض، تقرير مالي، إلخ) يمتد هذا القالب بدل base.html.
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANGUAGE }}" dir="{% if CURRENT_LANGUAGE == 'ar' %}rtl{% else %}ltr{% endif %}" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="module" src="{% static 'js/mc-theme-init.js' %}" defer></script>
+<script type="module" src="{% static 'js/print.js' %}" defer></script>
+    <link rel="stylesheet" href="{% static 'css/mc-tokens.css' %}">
+    <title>{% block print_title %}{% trans "تقرير" %}{% endblock %}</title>
+    <style>
+        body {font-family:"Segoe UI", Tahoma, Arial, sans-serif;margin:2cm;color:var(--ink)}
+        table {width:100%;border-collapse:collapse;margin-top:1rem}
+        th, td {border:1px solid var(--line);padding:0.4rem 0.6rem;text-align:end}
+        th {background:var(--surface-soft)}
+        .print-header {text-align:center;border-bottom:2px solid var(--line);padding-bottom:0.5rem;margin-bottom:1rem}
+        /* Printer-only monochrome token overrides: preserve legibility on white paper. */
+        @media print {
+            :root {--page:var(--mc-print-page);--page-2:var(--mc-print-page);--surface:var(--mc-print-surface);--surface-strong:var(--mc-print-surface);--surface-soft:var(--mc-print-surface-soft);--line:var(--mc-print-line);--line-strong:var(--mc-print-line-strong);--ink:var(--mc-print-ink);--muted:var(--mc-print-muted);--teal:var(--mc-print-ink);--cyan:var(--mc-print-ink);--emerald:var(--mc-print-ink);--danger:var(--mc-print-ink);--mc-banner:var(--mc-print-surface)}
+            html, body {background:var(--mc-print-page);color:var(--mc-print-ink)}
+            .no-print {display:none}
+        }
+    </style>
+</head>
+<body>
+    <div class="print-header">
+        {% if clinic.has_logo %}<img src="{% url 'clinic_logo' %}?b={{ clinic.branch_id }}" alt="" style="max-height:60px;max-width:180px">{% endif %}
+        <h2>{{ clinic.display_name }}</h2>{% if clinic.phone or clinic.address %}<p>{{ clinic.address }} {% if clinic.phone %}· <span dir="ltr">{{ clinic.phone }}</span>{% endif %}</p>{% endif %}
+        <h1>{% block print_header %}{% trans "نظام إدارة المركز الطبي" %}{% endblock %}</h1>
+        <p>{% trans "تاريخ الطباعة:" %} {% now "Y-m-d H:i" %}</p>
+    </div>
+
+    {% block print_content %}{% endblock %}
+
+    {% if clinic.footer_note %}<p style="text-align:center;margin-top:2rem">{{ clinic.footer_note }}</p>{% endif %}
+    <button class="no-print" type="button" data-print-trigger>{% trans "طباعة" %}</button>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Linux production server dependencies.
+-r requirements.txt
+gunicorn==23.0.0

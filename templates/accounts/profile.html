@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "الملف الشخصي | مركزنا الطبي" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "الملف الشخصي" as page_title %}
+{% trans "حسابي" as page_chip %}
+{% trans "صورتك الشخصية اختيارية، وتظهر بجانب اسمك في الشريط العلوي." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow">
+    <div class="mc-panel-head"><h2>{% trans "الصورة الشخصية" %}</h2></div>
+    <form method="post" enctype="multipart/form-data" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-profile-photo">
+            <span class="mc-user-avatar mc-user-avatar--xl" aria-hidden="true">{% if user.avatar %}<img src="{% url 'accounts:avatar' user.pk %}?v={{ user.avatar.name|urlencode }}" alt="">{% else %}{{ user.get_full_name|default:user.username|slice:":1"|upper }}{% endif %}</span>
+            <div class="mc-profile-photo-fields">
+                <div>{% include "includes/form_field.html" with field=form.avatar %}<small class="text-muted">{% trans "JPG أو PNG أو WebP، حتى 2 ميغابايت." %}</small></div>
+                {% if user.avatar %}<div>{% include "includes/switch_field.html" with field=form.remove %}</div>{% endif %}
+            </div>
+        </div>
+        {% url 'dashboard:home' as cancel_url %}{% trans "حفظ الصورة" as save_text %}{% include "includes/form_foot.html" with cancel_url=cancel_url save_label=save_text %}
+    </form>
+</section>
+<section class="mc-panel mc-form-panel mc-form-panel--narrow mt-4">
+    <div class="mc-panel-head"><h2>{% trans "التحقق بخطوتين" %}</h2>{% if user.totp_enabled %}<span class="mc-badge mc-badge-success">{% trans "مفعّل" %}</span>{% else %}<span class="mc-badge mc-badge-muted">{% trans "غير مفعّل" %}</span>{% endif %}</div>
+    <div class="mc-panel-body"><p class="text-muted">{% trans "رمز إضافي من هاتفك عند تسجيل الدخول لحماية حسابك." %}</p><a class="btn btn-outline-primary" href="{% url 'accounts:two_factor_setup' %}">{% if user.totp_enabled %}{% trans "إدارة التحقق بخطوتين" %}{% else %}{% trans "تفعيل التحقق بخطوتين" %}{% endif %}</a></div>
+</section>
+</div>
+{% endblock %}

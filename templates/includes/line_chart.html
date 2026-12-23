@@ -1,0 +1,21 @@
+{% load i18n %}
+{# مخطط خطي من series جاهزة من dashboard/chart_helpers.build_line_series. المعاملات: series، title. التسميات والقيم عناصر HTML حتى لا يتضخم النص مع حجم SVG. #}
+{% if series.has_data %}
+<div class="mc-d3-line" role="group" aria-label="{{ title }}">
+    <svg viewBox="0 0 {{ series.width }} {{ series.height }}" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="mcLineGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--teal)" stop-opacity=".30"/><stop offset="1" stop-color="var(--teal)" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" x2="{{ series.width }}" y1="14" y2="14" stroke="var(--grid)" vector-effect="non-scaling-stroke"/>
+        <line x1="0" x2="{{ series.width }}" y1="{{ series.mid }}" y2="{{ series.mid }}" stroke="var(--grid)" vector-effect="non-scaling-stroke"/>
+        <line x1="0" x2="{{ series.width }}" y1="{{ series.baseline }}" y2="{{ series.baseline }}" stroke="var(--grid)" vector-effect="non-scaling-stroke"/>
+        <path d="{{ series.area_path }}" fill="url(#mcLineGrad)"/>
+        <path d="{{ series.path }}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    {% for p in series.points %}
+    <span class="mc-d3-line-dot" style="inset-inline-start:{{ p.x_pct }}%;inset-block-start:{{ p.y_pct }}%" tabindex="0" aria-label="{{ p.label }}: {{ p.count }}" title="{{ p.label }}: {{ p.count }}"></span>
+    {% if p.count %}<span class="mc-d3-line-val" style="inset-inline-start:{{ p.x_pct }}%;inset-block-start:{{ p.y_pct }}%">{{ p.count }}</span>{% endif %}
+    <span class="mc-d3-line-label" style="inset-inline-start:{{ p.x_pct }}%">{{ p.label }}</span>
+    {% endfor %}
+</div>
+{% else %}
+<div class="mc-empty-state"><svg class="mc-i"><use href="#i-chart"/></svg><strong>{% trans "لا توجد بيانات مسجلة خلال هذه الفترة" %}</strong>{% trans "سيظهر المخطط عند توفر بيانات فعلية خلال آخر 7 أيام." %}</div>
+{% endif %}

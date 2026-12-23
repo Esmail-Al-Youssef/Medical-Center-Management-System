@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "الصفحة غير موجودة — 404" %}{% endblock %}
+{% block content %}
+<section class="mc-error-card" role="status">
+    <svg class="mc-i mc-i-lg mc-error-icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <p class="mc-error-code">404</p>
+    <h1>{% trans "الصفحة التي تبحث عنها غير موجودة." %}</h1>
+    <p>{% trans "تأكد من صحة الرابط، أو عد إلى الصفحة الرئيسية." %}</p>
+    <a href="{% url 'dashboard:home' %}" class="btn btn-primary">{% trans "العودة إلى الرئيسية" %}</a>
+</section>
+{% endblock %}

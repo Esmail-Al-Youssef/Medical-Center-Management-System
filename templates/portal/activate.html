@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/login.css' %}">{% endblock %}
+{% block title %}{% trans "تفعيل حساب المريض" %}{% endblock %}
+{% block content %}
+<section class="mc-login-page" aria-label="{% trans 'تفعيل الحساب' %}">
+    <div class="mc-login-bg" aria-hidden="true"></div>
+    <div class="mc-login-shell"><div class="mc-login-panel"><div class="mc-login-card">
+        <svg class="mc-login-symbol" aria-hidden="true"><use href="#i-logo"/></svg>
+        <div class="mc-login-title">{% trans "تفعيل حساب المريض" %}</div>
+        <div class="mc-login-system">{% trans "أدخل الرمز المطبوع الذي سلّمك إياه الاستقبال" %}</div>
+        <form method="post" class="mc-login-form" novalidate autocomplete="off">{% csrf_token %}
+            {% if error %}<div class="mc-login-alert" role="alert">{{ error }}</div>{% endif %}
+            {% for e in errors %}<div class="mc-login-alert" role="alert">{{ e }}</div>{% endfor %}
+            <div class="mc-field-group"><label for="pa-id">{% trans "الرقم الوطني أو الرقم الطبي" %}</label>
+                <div class="mc-input-wrap"><input id="pa-id" name="identifier" value="{{ identifier }}" class="form-control" dir="ltr" required></div></div>
+            <div class="mc-field-group"><label for="pa-code">{% trans "رمز التفعيل" %}</label>
+                <div class="mc-input-wrap"><input id="pa-code" name="code" class="form-control" dir="ltr" maxlength="12" required></div></div>
+            <div class="mc-field-group"><label for="pa-p1">{% trans "كلمة المرور الجديدة" %}</label>
+                <div class="mc-input-wrap"><input id="pa-p1" type="password" name="password1" class="form-control" autocomplete="new-password" required></div></div>
+            <div class="mc-field-group"><label for="pa-p2">{% trans "تأكيد كلمة المرور" %}</label>
+                <div class="mc-input-wrap"><input id="pa-p2" type="password" name="password2" class="form-control" autocomplete="new-password" required></div></div>
+            <button type="submit" class="mc-login-submit"><span>{% trans "تفعيل الحساب" %}</span></button>
+        </form>
+        {% if sms_enabled %}<p class="mc-login-note">{% trans "ما عندك رمز؟" %} <a href="{% url 'portal:activate_sms' %}">{% trans "أرسل لي الرمز برسالة نصية" %}</a></p>{% endif %}
+        <p class="mc-login-note"><a href="{% url 'portal:login' %}">{% trans "عندي حساب بالفعل" %}</a></p>
+    </div></div></div>
+</section>
+{% endblock %}

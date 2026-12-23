@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "المواعيد" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "إدارة المواعيد الطبية" as page_chip %}{% trans "المواعيد" as page_title %}{% trans "متابعة الحجوزات ومواعيد الزيارات ضمن صلاحيات حسابك." as page_sub %}{% trans "حجز موعد جديد" as add_label %}{% url 'appointments:appointment_add' as add_url %}
+{% if request.user.role == "ADMIN" or request.user.role == "RECEPTIONIST" %}{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub action_url=add_url action_label=add_label %}{% else %}{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}{% endif %}
+
+{# القائمة تعرض فقط المواعيد المسموح بها لدور المستخدم (OwnedRecordMixin في AppointmentListView)؛ الحماية على مستوى الاستعلام في الخادم. #}
+<nav class="mc-segmented mb-4" aria-label="{% trans 'تصفية المواعيد' %}">
+    <a href="?filter=today"{% if active_filter == 'today' %} aria-current="page"{% endif %}>{% trans "اليوم" %}</a>
+    <a href="?filter=week"{% if active_filter == 'week' %} aria-current="page"{% endif %}>{% trans "هذا الأسبوع" %}</a>
+    <a href="?filter=cancelled"{% if active_filter == 'cancelled' %} aria-current="page"{% endif %}>{% trans "الملغاة" %}</a>
+    <a href="?filter=all"{% if active_filter == 'all' or not active_filter %} aria-current="page"{% endif %}>{% trans "جميع المواعيد" %}</a>
+</nav>
+
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "سجل المواعيد" %}</h2>{% include "includes/export_button.html" %}<span class="text-muted small">{% trans "المواعيد المتاحة حسب صلاحية المستخدم" %}</span></div>
+    {% if appointments %}
+    <div class="table-responsive-mc">
+        <table class="table table-hover align-middle mc-table-stack">
+            <thead><tr><th>#</th><th>{% trans "المريض" %}</th><th>{% trans "الطبيب" %}</th><th>{% trans "التاريخ" %}</th><th>{% trans "الوقت" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "الإجراءات" %}</th></tr></thead>
+            <tbody>
+            {% for appointment in appointments %}
+                <tr>
+                    <td class="text-muted" data-label="">{{ forloop.counter0|add:page_obj.start_index }}</td>
+                    <td data-label="{% trans 'المريض' %}"><strong>{{ appointment.patient.full_name }}</strong></td>
+                    <td data-label="{% trans 'الطبيب' %}">{{ appointment.doctor }}</td>
+                    <td data-label="{% trans 'التاريخ' %}">{{ appointment.date }}</td>
+                    <td data-label="{% trans 'الوقت' %}" dir="ltr" class="text-end text-nowrap">{{ appointment.start_time }}–{{ appointment.end_time }}</td>
+                    <td data-label="{% trans 'الحالة' %}">{% include "includes/appt_status_badge.html" %}</td>
+                    <td data-label="{% trans 'الإجراءات' %}"><div class="mc-appointment-actions">
+                        {% if appointment.status == "SCHEDULED" or appointment.status == "CONFIRMED" %}
+                            {% if request.user.role == "ADMIN" or request.user.role == "RECEPTIONIST" %}
+                            <a href="{% url 'appointments:appointment_edit' appointment.pk %}" class="btn btn-sm btn-outline-primary" title="{% trans 'تعديل' %}" aria-label="{% trans 'تعديل الموعد' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-record"/></svg></a>
+                            <a href="{% url 'appointments:appointment_cancel' appointment.pk %}" class="btn btn-sm btn-outline-danger" title="{% trans 'إلغاء' %}" aria-label="{% trans 'إلغاء الموعد' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-close"/></svg></a>
+                            {% elif request.user.role == "DOCTOR" and not appointment.visit %}
+                            <a href="{% url 'medical_records:visit_add' appointment.patient_id %}?appointment={{ appointment.pk }}" class="btn btn-sm btn-primary">{% trans "بدء الزيارة" %}</a>
+                            {% elif request.user.role == "DOCTOR" %}
+                            <a href="{% url 'medical_records:visit_detail' appointment.visit.pk %}" class="btn btn-sm btn-outline-primary">{% trans "فتح الزيارة" %}</a>
+                            {% endif %}
+                        {% endif %}
+                    </div></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if is_paginated %}
+    <div class="mc-panel-body border-top"><nav aria-label="{% trans 'تصفح الصفحات' %}"><ul class="pagination justify-content-center mb-0">
+        {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?filter={{ active_filter }}&page={{ page_obj.previous_page_number }}">{% trans "السابق" %}</a></li>{% endif %}
+        <li class="page-item disabled"><span class="page-link">{% with i18n_current=page_obj.number i18n_total=page_obj.paginator.num_pages %}{% blocktrans with current=i18n_current total=i18n_total %}صفحة {{ current }} من {{ total }}{% endblocktrans %}{% endwith %}</span></li>
+        {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?filter={{ active_filter }}&page={{ page_obj.next_page_number }}">{% trans "التالي" %}</a></li>{% endif %}
+    </ul></nav></div>
+    {% endif %}
+    {% else %}
+    {% trans "لا توجد مواعيد لعرضها حالياً" as empty_title %}{% trans "ستظهر المواعيد هنا عند توفرها ضمن صلاحيات حسابك." as empty_text %}{% include "includes/empty_state.html" with icon="calendar" title=empty_title text=empty_text %}
+    {% endif %}
+</section>
+</div>
+{% endblock %}

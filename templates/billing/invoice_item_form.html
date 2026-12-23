@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "إضافة عنصر فاتورة" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<section class="mc-hero mc-hero--page"><span class="mc-hero-chip">{% trans "تفاصيل الفاتورة" %}</span><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><h1>{% trans "إضافة عنصر" %}</h1><p>{% trans "الفاتورة رقم " %}<strong dir="ltr">#{{ invoice.pk }}</strong></p></div></div></section>
+<div class="mc-panel"><div class="mc-panel-head"><h2 class="h5 fw-bold mb-0">{% trans "بيانات عنصر الفاتورة" %}</h2></div><div class="mc-panel-body"><form method="post"  novalidate class="mc-form-card">{% csrf_token %}
+{% include "includes/form_errors.html" %}<div class="mc-form-grid">{% for field in form %}<div>{% include "includes/form_field.html" %}</div>{% endfor %}</div>
+<div class="mc-form-foot"><button type="submit" class="btn btn-primary px-4">{% trans "إضافة العنصر" %}</button><a href="{% url 'billing:invoice_detail' invoice.pk %}" class="btn btn-light px-4">{% trans "إلغاء" %}</a></div>
+</form></div></div>
+</div>
+{% endblock %}

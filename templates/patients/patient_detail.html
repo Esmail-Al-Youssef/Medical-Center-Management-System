@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{{ patient.full_name }}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% if request.user.role == "ADMIN" or request.user.role == "DOCTOR" %}
+<section class="mc-journey-actions mb-4" aria-label="{% trans 'الإجراء التالي ضمن رحلة المريض' %}">
+    <div class="mc-journey-actions-copy"><span class="mc-journey-actions-kicker">{% trans "متابعة رحلة المريض" %}</span><strong>{% trans "متابعة الملف الطبي" %}</strong><span class="text-muted small">{% trans "راجع الزيارات أو انتقل إلى المواعيد" %}</span></div>
+    <div class="mc-journey-actions-buttons">
+        <a class="btn btn-primary" href="{% url 'medical_records:visit_list' patient.pk %}">{% trans "السجل الطبي والزيارات" %}</a>
+        <a class="btn btn-outline-secondary" href="{% url 'appointments:appointment_list' %}">{% trans "المواعيد" %}</a>
+        <a class="btn btn-outline-info" href="{% url 'followups:patient_journey' patient.pk %}">{% trans "رحلة المريض" %}</a>
+        {% if request.user.role == "DOCTOR" %}<a class="btn btn-outline-primary" href="{% url 'referrals:referral_add' patient.pk %}">{% trans "إنشاء تحويل" %}</a>{% endif %}
+    </div>
+</section>
+{% endif %}
+
+<section class="mc-panel mc-profile-head">
+    <div class="mc-panel-body">
+        <div class="mc-avatar" aria-hidden="true"><svg class="mc-i"><use href="#i-users"/></svg></div>
+        <div class="mc-profile-id"><h1>{{ patient.full_name }}</h1><span class="mc-badge mc-badge-info" dir="ltr">{{ patient.medical_number }}</span></div>
+        <div class="mc-profile-actions">
+            {% if request.user.role == "ADMIN" or request.user.role == "RECEPTIONIST" %}
+            <a href="{% url 'patients:patient_edit' patient.pk %}" class="btn btn-outline-primary btn-sm">{% trans "تعديل البيانات" %}</a>
+            <a href="{% url 'billing:invoice_add' patient.pk %}" class="btn btn-outline-success btn-sm">{% trans "إنشاء فاتورة" %}</a>
+            <a href="{% url 'patients:patient_timeline' patient.pk %}" class="btn btn-outline-primary btn-sm">{% trans "الخط الزمني" %}</a>
+            <a href="{% url 'patients:portal_account' patient.pk %}" class="btn btn-outline-secondary btn-sm">{% trans "حساب البوابة" %}</a>
+            <a href="{% url 'unified_record:record' patient.pk %}" class="btn btn-outline-secondary btn-sm">{% trans "السجل الموحّد" %}</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% if patient.allergies %}<div class="alert alert-danger" role="alert"><strong>{% trans "حساسية:" %}</strong> {{ patient.allergies|linebreaksbr }}</div>{% endif %}
+{% if patient.chronic_conditions %}<div class="alert alert-info" role="alert"><strong>{% trans "أمراض مزمنة:" %}</strong> {{ patient.chronic_conditions|linebreaksbr }}</div>{% endif %}
+<div class="row g-4">
+    <div class="col-12 col-lg-7">
+        <section class="mc-panel h-100">
+            <div class="mc-panel-head"><h2>{% trans "البيانات الشخصية" %}</h2></div>
+            <div class="mc-panel-body"><dl class="mc-dl">
+                {% if patient.national_id %}<div><dt>{% trans "الرقم الوطني" %}</dt><dd dir="ltr" class="text-end">{{ patient.national_id }}</dd></div>{% endif %}
+                {% if patient.mother_name %}<div><dt>{% trans "اسم الأم" %}</dt><dd>{{ patient.mother_name }}</dd></div>{% endif %}
+                <div><dt>{% trans "تاريخ الميلاد" %}</dt><dd>{{ patient.birth_date }}</dd></div>
+                <div><dt>{% trans "الجنس" %}</dt><dd>{{ patient.get_gender_display|choice_label }}</dd></div>
+                <div><dt>{% trans "رقم الهاتف" %}</dt><dd dir="ltr" class="text-end">{{ patient.phone }}</dd></div>
+                <div><dt>{% trans "العنوان" %}</dt><dd>{{ patient.address|default:"—" }}</dd></div>
+            </dl></div>
+        </section>
+    </div>
+    <div class="col-12 col-lg-5">
+        <section class="mc-panel h-100">
+            <div class="mc-panel-head"><h2>{% trans "جهة اتصال الطوارئ" %}</h2></div>
+            <div class="mc-panel-body">
+                {% if patient.emergency_contact_name %}<dl class="mc-dl mc-dl--single"><div><dt>{% trans "الاسم" %}</dt><dd>{{ patient.emergency_contact_name }}</dd></div><div><dt>{% trans "رقم الهاتف" %}</dt><dd dir="ltr" class="text-end">{{ patient.emergency_contact_phone }}</dd></div></dl>
+                {% else %}{% trans "لم تُسجَّل جهة اتصال للطوارئ." as msg %}{% include "includes/empty_state.html" with icon="users" text=msg %}{% endif %}
+            </div>
+        </section>
+    </div>
+</div>
+</div>
+{% endblock %}

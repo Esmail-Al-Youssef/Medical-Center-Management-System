@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "تحويل طبي" %}{% endblock %}
+{% block content %}
+<div class="referrals-page mc-module-page">
+{% trans "التحويلات الطبية" as page_chip %}{% trans "تحويل طبي" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=referral.patient.full_name %}
+
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات التحويل" %}</h2><a class="btn btn-sm btn-outline-primary" href="{% url 'patients:patient_detail' referral.patient.pk %}">{% trans "ملف المريض" %}</a></div>
+    <div class="mc-panel-body"><dl class="mc-dl">
+        <div><dt>{% trans "الحالة الحالية" %}</dt><dd>{% include "includes/referral_status_badge.html" %}</dd></div>
+        <div><dt>{% trans "الأولوية" %}</dt><dd>{{ referral.get_priority_display|choice_label }}</dd></div>
+        <div><dt>{% trans "تاريخ الإرسال" %}</dt><dd>{% trans "لم يُرسَل بعد" as translated_default_73 %}{{ referral.sent_at|default:translated_default_73 }}</dd></div>
+        <div><dt>{% trans "الطبيب المحوِّل" %}</dt><dd>{{ referral.referring_doctor }}</dd></div>
+        <div><dt>{% trans "التخصص المطلوب" %}</dt><dd>{{ referral.target_specialty }}{% if referral.target_doctor %} ({{ referral.target_doctor }}){% endif %}</dd></div>
+        <div class="mc-dl-wide"><dt>{% trans "سبب التحويل" %}</dt><dd>{{ referral.reason }}</dd></div>
+    </dl></div>
+</section>
+
+{% if referral.decline_reason %}<div class="alert alert-danger" role="alert">{% with i18n_reason=referral.decline_reason %}{% blocktrans with reason=i18n_reason %}سبب الرفض: {{ reason }}{% endblocktrans %}{% endwith %}</div>{% endif %}
+{% if referral.additional_info_request %}<div class="alert alert-warning" role="alert">{% with i18n_details=referral.additional_info_request %}{% blocktrans with details=i18n_details %}معلومات إضافية مطلوبة: {{ details }}{% endblocktrans %}{% endwith %}</div>{% endif %}
+{% if referral.return_report %}<div class="alert alert-info">{% with i18n_report=referral.return_report %}{% blocktrans with report=i18n_report %}تقرير العودة: {{ report }}{% endblocktrans %}{% endwith %}</div>{% endif %}
+{% if referral.resulting_appointment %}<div class="alert alert-success"><strong>{% trans "الموعد الناتج:" %}</strong> {{ referral.resulting_appointment.date|date:"Y-m-d" }} {{ referral.resulting_appointment.start_time|time:"H:i" }} · {{ referral.resulting_appointment.clinic.name }}</div>{% endif %}
+
+{# الأزرار تُعرض حسب الحالة كدليل بصري فقط؛ التحقق الفعلي من الصلاحية في referrals/state_machine.py عند الضغط. #}
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "الإجراءات" %}</h2></div>
+    <div class="mc-panel-body d-flex flex-wrap gap-2">
+        {% if referral.status == "DRAFT" %}
+        <a href="{% url 'referrals:referral_send' referral.pk %}" class="btn btn-primary">{% trans "إرسال التحويل" %}</a>
+        {% elif referral.status == "SENT" %}
+        <form method="post" action="{% url 'referrals:referral_accept' referral.pk %}" class="d-inline">{% csrf_token %}<button type="submit" class="btn btn-success">{% trans "قبول" %}</button></form>
+        <a href="{% url 'referrals:referral_decline' referral.pk %}" class="btn btn-danger">{% trans "رفض" %}</a>
+        <a href="{% url 'referrals:referral_needs_info' referral.pk %}" class="btn btn-warning">{% trans "طلب معلومات إضافية" %}</a>
+        {% elif referral.status == "NEEDS_INFORMATION" %}
+        <form method="post" action="{% url 'referrals:referral_resend' referral.pk %}" class="d-inline">{% csrf_token %}<button type="submit" class="btn btn-primary">{% trans "إعادة الإرسال" %}</button></form>
+        {% elif referral.status == "ACCEPTED" %}
+        <a href="{% url 'referrals:referral_schedule' referral.pk %}" class="btn btn-primary">{% trans "جدولة موعد فعلي" %}</a>
+        {% elif referral.status == "SCHEDULED" %}
+        <form method="post" action="{% url 'referrals:referral_start' referral.pk %}" class="d-inline">{% csrf_token %}<button type="submit" class="btn btn-primary">{% trans "بدء الزيارة" %}</button></form>
+        {% elif referral.status == "IN_PROGRESS" %}
+        <a href="{% url 'referrals:referral_complete' referral.pk %}" class="btn btn-success">{% trans "إكمال التحويل" %}</a>
+        {% elif referral.status == "COMPLETED" %}
+        <form method="post" action="{% url 'referrals:referral_close' referral.pk %}" class="d-inline">{% csrf_token %}<button type="submit" class="btn btn-secondary">{% trans "إغلاق التحويل" %}</button></form>
+        {% endif %}
+        {% if referral.status == "DRAFT" or referral.status == "SENT" or referral.status == "ACCEPTED" or referral.status == "SCHEDULED" %}
+        <form method="post" action="{% url 'referrals:referral_cancel' referral.pk %}" class="d-inline">{% csrf_token %}<button type="submit" class="btn btn-outline-danger">{% trans "إلغاء التحويل" %}</button></form>
+        {% endif %}
+    </div>
+</section>
+
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "السجل الزمني" %}</h2></div>
+    {% if referral.status_history.all %}
+    <div class="mc-row-list">{% for entry in referral.status_history.all %}<div class="mc-row-link"><span class="mc-row-link-top"><strong>{{ entry.from_status }} → {{ entry.to_status }}</strong><span class="mc-badge mc-badge-muted">{{ entry.changed_at|date:"Y-m-d H:i" }}</span></span><span class="mc-row-link-text">{{ entry.changed_by }}</span></div>{% endfor %}</div>
+    {% else %}{% trans "لا يوجد سجل تغييرات بعد." as msg %}{% include "includes/empty_state.html" with icon="record" text=msg %}{% endif %}
+</section>
+</div>
+{% endblock %}

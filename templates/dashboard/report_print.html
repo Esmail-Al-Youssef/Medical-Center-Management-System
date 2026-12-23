@@ -1,0 +1,9 @@
+{% extends "dashboard/print_base.html" %}
+{% load i18n %}
+{% block print_title %}{% trans "تقرير" %} {{ period_label }}{% endblock %}
+{% block print_header %}{% if kind == "month" %}{% trans "التقرير الشهري" %}{% else %}{% trans "التقرير اليومي" %}{% endif %} — {{ period_label }}{% endblock %}
+{% block print_content %}
+<table><thead><tr><th>{% trans "المؤشر" %}</th><th>{% trans "القيمة" %}</th></tr></thead><tbody>
+{% for label, value in rows %}<tr><td>{{ label }}</td><td>{{ value }}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

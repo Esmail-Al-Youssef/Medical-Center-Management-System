@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "بحث" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "بحث عام" as page_chip %}{% trans "نتائج البحث" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=query %}
+
+{% if not query %}
+{% trans "اكتب كلمة للبحث" as t1 %}{% trans "يبحث في المرضى والفواتير والأدوية حسب صلاحياتك." as x1 %}<section class="mc-panel">{% include "includes/empty_state.html" with icon="search" title=t1 text=x1 %}</section>
+{% elif too_short %}
+{% trans "اكتب حرفين على الأقل" as t2 %}<section class="mc-panel">{% include "includes/empty_state.html" with icon="search" title=t2 %}</section>
+{% elif not has_results %}
+{% trans "لا توجد نتائج مطابقة" as t3 %}<section class="mc-panel">{% include "includes/empty_state.html" with icon="search" title=t3 %}</section>
+{% else %}
+{% if results.patients %}
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "المرضى" %}</h2><a class="btn btn-sm btn-outline-primary" href="{% url 'patients:patient_list' %}?q={{ query|urlencode }}">{% trans "عرض الكل" %}</a></div>
+    <div class="mc-row-list">{% for patient in results.patients %}
+        <a href="{% url 'patients:patient_detail' patient.pk %}" class="mc-row-link"><span class="mc-row-link-top"><strong>{{ patient.full_name }}</strong><span class="mc-badge mc-badge-muted" dir="ltr">{{ patient.medical_number }}</span></span><span class="mc-row-link-text" dir="ltr">{{ patient.phone }}</span></a>
+    {% endfor %}</div>
+</section>
+{% endif %}
+{% if results.invoices %}
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "الفواتير" %}</h2></div>
+    <div class="mc-row-list">{% for invoice in results.invoices %}
+        <a href="{% url 'billing:invoice_detail' invoice.pk %}" class="mc-row-link"><span class="mc-row-link-top"><strong>{{ invoice.patient.full_name }}</strong><span class="mc-badge mc-badge-info">#{{ invoice.pk }}</span></span><span class="mc-row-link-text">{{ invoice.get_status_display }} · {{ invoice.created_at|date:"Y-m-d" }}</span></a>
+    {% endfor %}</div>
+</section>
+{% endif %}
+{% if results.medications %}
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "الأدوية" %}</h2><a class="btn btn-sm btn-outline-primary" href="{% url 'pharmacy:medication_list' %}">{% trans "قائمة الأدوية" %}</a></div>
+    <div class="mc-row-list">{% for medication in results.medications %}
+        <a href="{% url 'pharmacy:medication_list' %}" class="mc-row-link"><span class="mc-row-link-top"><strong>{{ medication.name }}</strong><span class="mc-badge mc-badge-muted" dir="ltr">{{ medication.code }}</span></span><span class="mc-row-link-text">{{ medication.generic_name }}</span></a>
+    {% endfor %}</div>
+</section>
+{% endif %}
+{% endif %}
+</div>
+{% endblock %}

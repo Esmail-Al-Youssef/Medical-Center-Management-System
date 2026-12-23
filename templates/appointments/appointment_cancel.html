@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "إلغاء الموعد" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "إلغاء الموعد" as page_title %}{% trans "إدارة الحجوزات" as page_chip %}{% trans "يرجى مراجعة بيانات الموعد وإدخال سبب الإلغاء قبل التأكيد." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow">
+    <div class="mc-panel-head"><h2>{% trans "بيانات الموعد" %}</h2></div>
+    <div class="mc-panel-body">
+        <dl class="mc-dl mc-dl--single mb-3">
+            <div><dt>{% trans "المريض" %}</dt><dd>{{ object.patient.full_name }}</dd></div>
+            <div><dt>{% trans "الطبيب" %}</dt><dd>{{ object.doctor }}</dd></div>
+            <div><dt>{% trans "التاريخ والوقت" %}</dt><dd>{{ object.date }} {{ object.start_time }}</dd></div>
+        </dl>
+        <div class="alert alert-warning" role="alert"><strong>{% trans "تنبيه" %}</strong> — {% trans "سيتم تسجيل الموعد كملغى بعد تأكيد العملية." %}</div>
+        <form method="post" novalidate>{% csrf_token %}
+            {% include "includes/form_errors.html" %}
+            {% include "includes/form_field.html" with field=form.cancel_reason %}
+            <div class="mc-form-foot"><button type="submit" class="btn btn-danger px-4">{% trans "تأكيد الإلغاء" %}</button><a href="{% url 'appointments:appointment_list' %}" class="btn btn-outline-secondary">{% trans "تراجع" %}</a></div>
+        </form>
+    </div>
+</section>
+</div>
+{% endblock %}

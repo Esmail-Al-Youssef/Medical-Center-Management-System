@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "دليل التحاليل" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page lab-page">
+{% trans "إدارة خدمات المختبر" as page_chip %}{% trans "دليل التحاليل المخبرية" as page_title %}{% trans "تعريف التحاليل والعينات والوحدات والمجالات المرجعية والأسعار" as page_sub %}
+<section class="mc-hero mc-hero--page"><span class="mc-hero-chip">{{ page_chip }}</span><div class="d-flex flex-wrap justify-content-between align-items-center gap-3"><div><h1>{{ page_title }}</h1><p>{{ page_sub }}</p></div><div class="d-flex flex-wrap gap-2">{% if request.user.role == "ADMIN" %}<a class="btn btn-primary" href="{% url 'laboratory:test_create' %}">{% trans "إضافة تحليل" %}</a>{% endif %}</div></div></section>
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "دليل التحاليل المخبرية" %}</h2></div>
+    {% if tests %}
+    <div class="table-responsive-mc"><table class="table table-hover align-middle mc-table-stack">
+        <thead><tr><th>{% trans "الرمز" %}</th><th>{% trans "التحليل" %}</th><th>{% trans "العينة" %}</th><th>{% trans "الوحدة" %}</th><th>{% trans "المجال المرجعي" %}</th><th>{% trans "السعر" %}</th><th>{% trans "الحالة" %}</th></tr></thead>
+        <tbody>{% for test in tests %}<tr><td data-label="{% trans 'الرمز' %}" dir="ltr" class="text-end">{{ test.code }}</td><td data-label="{% trans 'التحليل' %}"><strong>{{ test.name }}</strong></td><td data-label="{% trans 'العينة' %}">{{ test.specimen|default:"-" }}</td><td data-label="{% trans 'الوحدة' %}">{{ test.unit|default:"-" }}</td><td data-label="{% trans 'المجال المرجعي' %}">{{ test.reference_range|default:"-" }}</td><td data-label="{% trans 'السعر' %}">{{ test.price }}</td><td data-label="{% trans 'الحالة' %}">{% if test.is_active %}{% trans "نشط" as lbl %}{% include "includes/status_badge.html" with tone="success" label=lbl %}{% else %}{% trans "متوقف" as lbl %}{% include "includes/status_badge.html" with tone="muted" label=lbl %}{% endif %}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}
+    {% trans "لم تتم إضافة تحاليل بعد. يمكن للمدير إضافة دليل التحاليل." as empty_title %}{% include "includes/empty_state.html" with icon="flask" text=empty_title %}
+    {% endif %}
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load i18n ui_i18n %}
+<header class="mc-topbar">
+    <button class="mc-icon-btn mc-menu-btn" type="button" data-bs-toggle="collapse" data-bs-target="#appSidebar" aria-controls="appSidebar" aria-expanded="false" aria-label="{% trans 'فتح القائمة الجانبية' %}"><svg class="mc-i"><use href="#i-menu"/></svg></button>
+    <a class="mc-topbar-title text-decoration-none d-lg-none" href="{% url 'dashboard:home' %}"><svg class="mc-logo mc-logo--compact" aria-hidden="true"><use href="#i-logo"/></svg></a>
+    <a class="mc-topbar-brand d-none d-lg-flex" href="{% url 'dashboard:home' %}" aria-label="{% trans 'مركزنا الطبي — الرئيسية' %}"><svg class="mc-logo mc-logo--topbar" aria-hidden="true"><use href="#i-logo"/></svg><span><b>{% trans "مركزنا الطبي" %}</b><small>{% trans "رعاية صحية .. لحياة أفضل" %}</small></span></a>
+    {% if request.user.role == "ADMIN" and not is_branch_mgr or is_branch_mgr and mgr_feat.search or request.user.role == "RECEPTIONIST" or request.user.role == "ACCOUNTANT" or request.user.role == "PHARMACIST" %}
+    <form class="mc-search" method="get" action="{% url 'dashboard:search' %}" role="search">
+        <input type="search" name="q" id="mc-global-search" placeholder="{% trans 'ابحث… (Ctrl+K)' %}" aria-label="{% trans 'بحث عام' %}">
+        <svg class="mc-i"><use href="#i-search"/></svg>
+    </form>
+    {% endif %}
+    {% if branch_choices %}
+    <form method="post" action="{% url 'dashboard:switch_branch' %}" class="mc-branch-switch" data-no-busy>{% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <select name="branch" class="form-select form-select-sm" data-autosubmit aria-label="{% trans 'الفرع الحالي' %}" title="{% trans 'الفرع الحالي' %}">
+            {% if branch_all_option %}<option value="all" {% if not active_branch %}selected{% endif %}>{% trans "كل الفروع" %}</option>{% endif %}
+            {% for b in branch_choices %}<option value="{{ b.pk }}" {% if active_branch and active_branch.pk == b.pk %}selected{% endif %}>{{ b }}</option>{% endfor %}
+        </select>
+    </form>
+    {% endif %}
+    <div class="mc-topbar-actions">
+        {% include "includes/display_controls.html" %}
+        <button class="mc-icon-btn" type="button" id="mcFullscreenBtn" aria-label="{% trans 'ملء الشاشة' %}" title="{% trans 'ملء الشاشة' %}" hidden><svg class="mc-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg></button>
+        <a class="mc-icon-btn" href="{% url 'notifications:notification_list' %}" aria-label="{% trans 'الإشعارات' %}" title="{% trans 'الإشعارات' %}"><svg class="mc-i"><use href="#i-bell"/></svg>{% if unread_notifications_count %}<span class="mc-badge-dot" role="status">{% if unread_notifications_count > 9 %}9+{% else %}{{ unread_notifications_count }}{% endif %}</span>{% endif %}</a>
+        <a class="mc-topbar-user" href="{% url 'accounts:profile' %}" title="{% trans 'الملف الشخصي' %}" aria-label="{% trans 'الملف الشخصي' %}"><span class="mc-topbar-name">{{ user.get_full_name|default:user.username }}</span><span class="mc-user-avatar" aria-hidden="true">{% if user.avatar %}<img src="{% url 'accounts:avatar' user.pk %}?v={{ user.avatar.name|urlencode }}" alt="">{% else %}{{ user.get_full_name|default:user.username|slice:":1"|upper }}{% endif %}</span></a>
+        <a class="mc-icon-btn" href="{% url 'accounts:password_change' %}" aria-label="{% trans 'تغيير كلمة المرور' %}" title="{% trans 'تغيير كلمة المرور' %}"><svg class="mc-i"><use href="#i-shield"/></svg></a>
+        <form method="post" action="{% url 'accounts:logout' %}" class="d-inline" data-logout data-logout-text="{% trans 'جارٍ تسجيل الخروج…' %}">{% csrf_token %}<button type="submit" class="mc-icon-btn" aria-label="{% trans 'تسجيل الخروج' %}" title="{% trans 'تسجيل الخروج' %}"><svg class="mc-i"><use href="#i-logout"/></svg></button></form>
+    </div>
+</header>

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "السجل الطبي الموحّد" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "السجل الموحّد" as page_chip %}{% trans "السجل الطبي الموحّد" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=patient.full_name %}
+<p><a href="{% url 'patients:patient_detail' patient.pk %}">{% trans "العودة إلى ملف المريض" %}</a> — <span dir="ltr">{{ patient.medical_number }}</span></p>
+
+{% if entries is not None and via %}
+<section class="mc-panel">
+  <div class="mc-panel-head"><h2>{% trans "المدخلات السريرية" %}
+    {% if via == "OWN" %}<span class="mc-badge mc-badge-muted">{% trans "من مستشفاك فقط" %}</span>
+    {% elif via == "CONSENT" %}<span class="mc-badge mc-badge-info">{% trans "تشمل معلومات مشاركة بموافقة المريض" %}</span>
+    {% else %}<span class="mc-badge mc-badge-danger">{% trans "وصول طارئ مفتوح" %}</span>{% endif %}</h2></div>
+  <div class="table-responsive-mc">
+    <table class="table align-middle mc-table-stack">
+      <thead><tr><th>{% trans "النوع" %}</th><th>{% trans "الوصف" %}</th><th>{% trans "المصدر" %}</th><th>{% trans "التاريخ" %}</th><th></th></tr></thead>
+      <tbody>
+      {% for e in entries %}<tr>
+        <td data-label="{% trans 'النوع' %}">{{ e.get_kind_display|choice_label }}</td>
+        <td data-label="{% trans 'الوصف' %}">{{ e.text }}{% if e.severity %} <span class="text-muted">({{ e.severity }})</span>{% endif %}{% if e.correction_reason %}<div class="text-muted small">{% trans "تصحيح:" %} {{ e.correction_reason }}</div>{% endif %}</td>
+        <td data-label="{% trans 'المصدر' %}">{{ e.source_hospital }}{% if e.entered_by %} — {{ e.entered_by.get_full_name|default:e.entered_by.username }}{% endif %}</td>
+        <td data-label="{% trans 'التاريخ' %}">{{ e.created_at|date:"Y-m-d" }}</td>
+        <td class="text-end">{% if is_doctor and e.source_hospital_id == patient.hospital_id %}
+          <details><summary class="btn btn-sm btn-outline-primary">{% trans "تصحيح" %}</summary>
+          <form method="post" action="{% url 'unified_record:entry_correct' patient.pk e.pk %}" class="mt-2">{% csrf_token %}
+            {% for field in correction_form %}{% include "includes/form_field.html" with field=field %}{% endfor %}
+            <button type="submit" class="btn btn-sm btn-primary">{% trans "حفظ التصحيح" %}</button></form></details>{% endif %}</td>
+      </tr>{% empty %}<tr><td colspan="5" class="text-muted">{% trans "لا مدخلات سريرية بعد." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% if is_doctor %}
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "إضافة مدخل سريري" %}</h2></div>
+  <form method="post" action="{% url 'unified_record:entry_add' patient.pk %}" class="mc-panel-body">{% csrf_token %}
+    <div class="mc-form-grid">{% for field in entry_form %}<div>{% include "includes/form_field.html" with field=field %}</div>{% endfor %}</div>
+    <button type="submit" class="btn btn-primary mt-2">{% trans "إضافة" %}</button></form></section>
+{% endif %}
+{% if can_break_glass and sharing_enabled and via != "BREAK_GLASS" %}
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "وصول طارئ" %}</h2></div>
+  <form method="post" action="{% url 'unified_record:break_glass' patient.pk %}" class="mc-panel-body">{% csrf_token %}
+    <p class="text-muted">{% trans "للحالات الطارئة فقط: يُفتح لمدة ساعتين، ويُسجَّل ويراجعه مدير المستشفى." %}</p>
+    {% for field in break_form %}{% include "includes/form_field.html" with field=field %}{% endfor %}
+    <button type="submit" class="btn btn-danger">{% trans "فتح وصول طارئ" %}</button></form></section>
+{% endif %}
+{% endif %}
+
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "موافقات المشاركة الصادرة" %}</h2></div>
+  <div class="table-responsive-mc"><table class="table align-middle mc-table-stack">
+    <thead><tr><th>{% trans "المستشفى" %}</th><th>{% trans "النطاق" %}</th><th>{% trans "حتى" %}</th><th>{% trans "الحالة" %}</th><th></th></tr></thead>
+    <tbody>{% for c in consents %}<tr>
+      <td data-label="{% trans 'المستشفى' %}">{{ c.to_hospital }}</td><td data-label="{% trans 'النطاق' %}">{% for s in c.scope_display %}{{ s|choice_label }}{% if not forloop.last %}، {% endif %}{% endfor %}</td><td data-label="{% trans 'حتى' %}">{{ c.valid_to|date:"Y-m-d" }}</td>
+      <td data-label="{% trans 'الحالة' %}">{% if c.withdrawn_at %}{% trans "مسحوبة" %}{% else %}{% trans "سارية" %}{% endif %}</td>
+      <td class="text-end">{% if can_consent and not c.withdrawn_at %}<form method="post" action="{% url 'unified_record:consent_withdraw' patient.pk c.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">{% trans "سحب" %}</button></form>{% endif %}</td>
+    </tr>{% empty %}<tr><td colspan="5" class="text-muted">{% trans "لا موافقات." %}</td></tr>{% endfor %}</tbody></table></div>
+</section>
+{% if can_consent %}
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "الهوية الموحّدة" %}: <span dir="ltr">{{ patient.identity.identity_number }}</span></h2></div>
+  {% if not sharing_enabled %}<p class="text-muted small px-3">{% trans "المشاركة بين المستشفيات معطّلة حالياً؛ الربط يُسجَّل ولا يكشف أي بيانات." %}</p>{% endif %}
+  {% if identity_shared %}
+  <form method="post" action="{% url 'unified_record:identity_unlink' patient.pk %}" class="mc-panel-body">{% csrf_token %}
+    {% for field in unlink_form %}{% include "includes/form_field.html" with field=field %}{% endfor %}
+    <button type="submit" class="btn btn-outline-danger mt-2">{% trans "فكّ الربط (دون حذف أي سجل طبي)" %}</button></form>
+  {% else %}
+  <form method="post" action="{% url 'unified_record:identity_link' patient.pk %}" class="mc-panel-body">{% csrf_token %}
+    <div class="mc-form-grid">{% for field in link_form %}<div>{% include "includes/form_field.html" with field=field %}</div>{% endfor %}</div>
+    <button type="submit" class="btn btn-primary mt-2">{% trans "ربط بهوية موجودة" %}</button></form>
+  {% endif %}
+</section>
+{% endif %}
+{% if can_consent and sharing_enabled %}
+<section class="mc-panel"><div class="mc-panel-head"><h2>{% trans "تسجيل موافقة جديدة" %}</h2></div>
+  <form method="post" action="{% url 'unified_record:consent_add' patient.pk %}" class="mc-panel-body">{% csrf_token %}
+    <div class="mc-form-grid">{% for field in consent_form %}<div>{% include "includes/form_field.html" with field=field %}</div>{% endfor %}</div>
+    <button type="submit" class="btn btn-primary mt-2">{% trans "تسجيل الموافقة" %}</button></form></section>
+{% endif %}
+</div>
+{% endblock %}

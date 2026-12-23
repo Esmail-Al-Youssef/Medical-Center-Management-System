@@ -1,0 +1,6344 @@
+msgid ""
+msgstr "Project-Id-Version: PROJECT VERSION\nReport-Msgid-Bugs-To: EMAIL@ADDRESS\nPOT-Creation-Date: 2026-11-28 23:55+0000\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage: en\nLanguage-Team: en <LL@li.org>\nPlural-Forms: nplurals=2; plural=(n != 1);\nMIME-Version: 1.0\nContent-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: 8bit\nGenerated-By: Babel 2.18.0\n"
+
+msgid " (يراجع سجل التدقيق لمعرفة الفرق الموقّع)."
+msgstr " (See the audit log for the signed difference.)"
+
+msgid " / الحد "
+msgstr " / reorder level "
+
+msgid " · الرصيد المتوقع: "
+msgstr " · Expected balance: "
+
+msgid " · الطلب #"
+msgstr " · Order #"
+
+msgid " · المتبقي: "
+msgstr " · Remaining: "
+
+msgid " · طلب الشراء #"
+msgstr " · Purchase order #"
+
+msgid " إدارة الفواتير"
+msgstr " Manage invoices"
+
+msgid " إنشاء الفاتورة"
+msgstr " Create invoice"
+
+msgid " النظام لا ينفذ حالياً فحص التداخلات الدوائية أو الحساسية أو الجرعات حسب العمر والوزن. يجب على الطبيب والصيدلي مراجعة الوصفة سريرياً قبل اعتماد الصرف."
+msgstr "The system does not currently check drug interactions, allergies, or age- and weight-based doses. A clinician and pharmacist must review each prescription before dispensing."
+
+msgid " دواء فعال"
+msgstr " medication(s)"
+
+msgid " سجل"
+msgstr " Record"
+
+msgid " سجل في الصفحة"
+msgstr " record(s) per page"
+
+msgid " سيبقى سجل الدفعة محفوظاً ولن تُحذف البيانات. سيُعاد احتساب رصيد الفاتورة بعد الإلغاء."
+msgstr "The payment record will be retained and no data will be deleted. The invoice balance will be recalculated after cancellation."
+
+msgid " في "
+msgstr " on "
+
+msgid "%(action)s %(username)s"
+msgstr "%(action)s · User: %(username)s"
+
+msgid "(اختياري)"
+msgstr "(optional)"
+
+msgid ". الفرق بين المعدود والمتوقع: "
+msgstr ". Difference between counted and expected: "
+
+msgid "°م"
+msgstr "°C"
+
+msgid "· الزيارة #"
+msgstr "· visit #"
+
+msgid "· الطبيب المستقبِل:"
+msgstr "· Receiving doctor:"
+
+msgid "· سجّلها:"
+msgstr "· Recorded by:"
+
+msgid "»؟ هذا الإجراء لا يمكن التراجع عنه."
+msgstr "”? This action cannot be undone."
+
+msgid "،"
+msgstr ","
+
+msgid "؟"
+msgstr "?"
+
+msgid "آخر الزيارات التي سجلتها"
+msgstr "Your recent visits"
+
+msgid "آخر تسجيل دخول:"
+msgstr "Last login:"
+
+msgid "أحدث الأنشطة"
+msgstr "Recent activity"
+
+msgid "أحدث الفواتير"
+msgstr "Latest invoices"
+
+msgid "أخرى"
+msgstr "Other"
+
+msgid "أداء العيادات"
+msgstr "Clinic performance"
+
+msgid "أدخل اسم المستخدم"
+msgstr "Enter your username"
+
+msgid "أدخل البيانات المطلوبة واحفظها ضمن السجل المعتمد للمريض"
+msgstr "Enter the required information and save it to the patient’s official record"
+
+msgid "أدخل القياسات كما تم قياسها فعلياً. لا يقوم النظام بتفسيرها أو إصدار تشخيص آلي."
+msgstr "Enter measurements exactly as they were measured. The system does not interpret them or generate an automated diagnosis."
+
+msgid "أدخل بريدك الإلكتروني"
+msgstr "Enter your email address"
+
+msgid "أدخل بريدك الإلكتروني المسجَّل وسنرسل رمز تحقق مكوّناً من 6 أرقام إلى بريدك الإلكتروني."
+msgstr "Enter your registered email address and we will send a 6-digit verification code to it."
+
+msgid "أدخل بريدك الإلكتروني المسجَّل وسنرسل لك رابطاً لإعادة تعيين كلمة المرور."
+msgstr "Enter your registered email address and we will send you a password reset link."
+
+msgid "أدخل بريدك الإلكتروني المسجّل"
+msgstr "Enter your registered email address"
+
+msgid "أدخل بيانات الموعد المطلوبة، وستظهر أخطاء التحقق بجانب الحقول المعنية."
+msgstr "Enter the required appointment details. Validation errors will appear next to the relevant fields."
+
+msgid "أدخل بيانات الوصول لضم المريض إلى قائمة الانتظار."
+msgstr "Enter the arrival details to add the patient to the waiting queue."
+
+msgid "أدخل بيانات طلب الأشعة لإرساله إلى فريق التصوير."
+msgstr "Enter the imaging request details to submit them to the imaging team."
+
+msgid "أدخل تفاصيل المتابعة المطلوبة للمريض."
+msgstr "Enter the required follow-up details for the patient."
+
+msgid "أدخل دواءً واحداً على الأقل. يمكن إضافة حتى 20 بنداً في الوصفة."
+msgstr "Enter at least one medication. You can add up to 20 items to a prescription."
+
+msgid "أدخل رمز التحقق المكوّن من 6 أرقام."
+msgstr "Enter the 6-digit verification code."
+
+msgid "أدخل رمز التحقق المكوّن من 6 أرقام. تنتهي صلاحيته بعد 5 دقائق."
+msgstr "Enter the 6-digit verification code. It expires after 5 minutes."
+
+msgid "أدخل قياساً حيوياً واحداً على الأقل."
+msgstr "Enter at least one vital sign measurement."
+
+msgid "أدخل كلمة المرور"
+msgstr "Enter your password"
+
+msgid "أدخل كلمة مرور جديدة وأكدها لإكمال الاستعادة."
+msgstr "Enter and confirm a new password to complete the reset."
+
+msgid "أدخل كلمة مرور جديدة وقوية لحسابك."
+msgstr "Enter a new, strong password for your account."
+
+msgid "أدخل كلمة مرورك الحالية، ثم كلمة المرور الجديدة التي تريدها."
+msgstr "Enter your current password, then the new password you want to use."
+
+msgid "أشعة سينية"
+msgstr "X-ray"
+
+msgid "أعادت خدمة فحص الملفات استجابة غير موثوقة؛ رُفض الرفع."
+msgstr "The file scanning service returned an untrusted response; the upload was rejected."
+
+msgid "أعد كتابة كلمة المرور"
+msgstr "Re-enter the password"
+
+msgid "أغلقت الوردية بتاريخ "
+msgstr "Shift closed on "
+
+msgid "أقرب التشغيلات انتهاءً"
+msgstr "Batches nearing expiration"
+
+msgid "أنثى"
+msgstr "Female"
+
+msgid "أنشئ حساب الموظف أولاً من إدارة المستخدمين بدور «ممرض»، ثم اربطه هنا وحدد العيادات المسندة إليه."
+msgstr "First create the staff account in User Management with the Nurse role, then link it here and select the assigned clinics."
+
+msgid "أو انتهت صلاحيته. اطلب رابطاً جديداً."
+msgstr "or has expired. Request a new link."
+
+msgid "أُدخلت النتيجة"
+msgstr "Result entered"
+
+msgid "إجراء الفرز"
+msgstr "Perform triage"
+
+msgid "إجراء مالي حساس"
+msgstr "Sensitive financial action"
+
+msgid "إجراءات"
+msgstr "Actions"
+
+msgid "إجراءات الصيدلية"
+msgstr "Pharmacy actions"
+
+msgid "إجراءات سريعة"
+msgstr "Quick actions"
+
+msgid "إجمالي التحصيل"
+msgstr "Total collections"
+
+msgid "إجمالي الزيارات"
+msgstr "Total visits"
+
+msgid "إجمالي الفواتير"
+msgstr "Total invoices"
+
+msgid "إجمالي الفواتير غير الملغاة"
+msgstr "Total non-voided invoices"
+
+msgid "إجمالي الفوترة"
+msgstr "Total billing"
+
+msgid "إجمالي المرضى"
+msgstr "Total patients"
+
+msgid "إجمالي المسدد"
+msgstr "Total settled"
+
+msgid "إجمالي ذمة المورد لا يطابق طلب الشراء؛ يلزم فحص السجلات."
+msgstr "The supplier payable total does not match the purchase order; the records must be reviewed."
+
+msgid "إجمالي طلب الشراء يجب أن يكون أكبر من صفر لإنشاء ذمة المورد."
+msgstr "The purchase order total must be greater than zero to create a supplier payable."
+
+msgid "إجمالي كمية التشغيلة يتجاوز الحد الأقصى المسموح."
+msgstr "The total batch quantity exceeds the maximum allowed."
+
+msgid "إجمالي مرضاي"
+msgstr "My patients total"
+
+msgid "إخراج"
+msgstr "Stock out"
+
+msgid "إدارة الأسعار"
+msgstr "Price management"
+
+msgid "إدارة الاستقبال"
+msgstr "Reception workspace"
+
+msgid "إدارة التسعير"
+msgstr "Pricing management"
+
+msgid "إدارة الحجوزات"
+msgstr "Booking management"
+
+msgid "إدارة الصيدلية"
+msgstr "Pharmacy management"
+
+msgid "إدارة المتابعات"
+msgstr "Follow-up management"
+
+msgid "إدارة المخزون"
+msgstr "Inventory management"
+
+msgid "إدارة المستخدمين"
+msgstr "User management"
+
+msgid "إدارة المستخدمين | المركز الطبي"
+msgstr "User Management | Medical Center"
+
+msgid "إدارة المواعيد الطبية"
+msgstr "Medical appointment management"
+
+msgid "إدارة الورديات والحركات المالية"
+msgstr "Shift and financial transaction management"
+
+msgid "إدارة الورديات ومراجعة حركات القبض والصرف"
+msgstr "Manage shifts and review receipts and disbursements"
+
+msgid "إدارة حسابات الموظفين"
+msgstr "Manage staff accounts"
+
+msgid "إدارة خدمات المختبر والنتائج المخبرية ضمن ملف المريض"
+msgstr "Manage laboratory services and test results within the patient record"
+
+msgid "إدارة ملفات المرضى"
+msgstr "Patient records management"
+
+msgid "إدخال"
+msgstr "Stock in"
+
+msgid "إدخال النتيجة"
+msgstr "Enter result"
+
+msgid "إدخال بيانات المريض والزيارة والأدوية المطلوبة"
+msgstr "Enter patient, visit, and requested medication details"
+
+msgid "إدخال نتيجة"
+msgstr "Enter result"
+
+msgid "إدخال نتيجة مخبرية"
+msgstr "Enter laboratory result"
+
+msgid "إدخال نتيجة: "
+msgstr "Enter result: "
+
+msgid "إذا كان البريد الإلكتروني مرتبطاً بحساب نشط، فستصلك رسالة تحتوي على رابط آمن لإعادة تعيين كلمة المرور. تحقق أيضاً من مجلد الرسائل غير المرغوب فيها."
+msgstr "If the email address is associated with an active account, you will receive a message containing a secure password-reset link. Also check your spam folder."
+
+msgid "إذا كنت أنت من طلب ذلك، افتح صفحة استعادة كلمة المرور واطلب رمز تحقق لمرة واحدة:"
+msgstr "If you made this request, open the password recovery page and request a one-time verification code:"
+
+msgid "إذا كنت متأكداً أن هذا مريض مختلف فعلاً، اضغط \"تسجيل رغم ذلك\" أدناه."
+msgstr "If you are sure this is a different patient, select “Register anyway” below."
+
+msgid "إذا لم تطلب إعادة تعيين كلمة المرور، يمكنك تجاهل هذه الرسالة بأمان — لن يتغيّر شيء في حسابك."
+msgstr "If you did not request a password reset, you can safely ignore this message. Nothing will change in your account."
+
+msgid "إذا لم تطلب استعادة كلمة المرور، فتجاهل هذه الرسالة."
+msgstr "If you did not request a password reset, ignore this message."
+
+msgid "إذا لم تطلب استعادة كلمة المرور، فتجاهل هذه الرسالة. لن يتم تغيير كلمة مرورك دون إدخال الرمز."
+msgstr "If you did not request password recovery, ignore this message. Your password will not change without the code."
+
+msgid "إرسال التحويل"
+msgstr "Send referral"
+
+msgid "إرسال الطلب"
+msgstr "Send request"
+
+msgid "إرسال رابط استعادة آمن"
+msgstr "Send secure reset link"
+
+msgid "إرسال رابط الاستعادة"
+msgstr "Send reset link"
+
+msgid "إرسال رمز التحقق"
+msgstr "Send verification code"
+
+msgid "إشعار في هذه الصفحة"
+msgstr "Notifications on this page"
+
+msgid "إشعار في هذه الصفحة: %(count)s"
+msgstr "Notifications on this page: %(count)s"
+
+msgid "إشعاراتي"
+msgstr "My notifications"
+
+msgid "إصدار فاتورة جديدة للمريض: "
+msgstr "Issue a new invoice for patient: "
+
+msgid "إصدار فاتورة للمريض %(name)s"
+msgstr "Invoice issued for patient %(name)s"
+
+msgid "إضافة العنصر"
+msgstr "Add item"
+
+msgid "إضافة تحليل"
+msgstr "Add test"
+
+msgid "إضافة تحليل إلى دليل المختبر"
+msgstr "Add a test to the laboratory catalog"
+
+msgid "إضافة تحليل مخبري"
+msgstr "Add laboratory test"
+
+msgid "إضافة تخصص"
+msgstr "Add specialty"
+
+msgid "إضافة تخصص جديد"
+msgstr "Add a new specialty"
+
+msgid "إضافة جدول عمل"
+msgstr "Add work schedule"
+
+msgid "إضافة دواء آخر"
+msgstr "Add another medication"
+
+msgid "إضافة طبيب"
+msgstr "Add doctor"
+
+msgid "إضافة عنصر"
+msgstr "Add item"
+
+msgid "إضافة عنصر فاتورة"
+msgstr "Add invoice item"
+
+msgid "إضافة عنصر للفاتورة"
+msgstr "Add invoice item"
+
+msgid "إضافة عيادة"
+msgstr "Add clinic"
+
+msgid "إضافة عيادة جديدة"
+msgstr "Add a new clinic"
+
+msgid "إضافة مريض"
+msgstr "Add patient"
+
+msgid "إضافة مستخدم جديد"
+msgstr "Add new user"
+
+msgid "إضافة ملف طبيب"
+msgstr "Add doctor profile"
+
+msgid "إضافة ملف طبيب جديد"
+msgstr "Add a new doctor profile"
+
+msgid "إضافة ملف ممرض"
+msgstr "Add nurse profile"
+
+msgid "إعادة إرسال الرمز بعد 60 ثانية"
+msgstr "Resend code in 60 seconds"
+
+msgid "إعادة الإرسال"
+msgstr "Resend"
+
+msgid "إعادة تعيين كلمة المرور - مركزنا الطبي"
+msgstr "Password reset - Our Medical Center"
+
+msgid "إعدادات العرض"
+msgstr "Display settings"
+
+msgid "إغلاق"
+msgstr "Close"
+
+msgid "إغلاق التحويل"
+msgstr "Close referral"
+
+msgid "إغلاق القائمة"
+msgstr "Close menu"
+
+msgid "إغلاق الوردية"
+msgstr "Close shift"
+
+msgid "إغلاق رحلة الخدمة"
+msgstr "Close the service journey"
+
+msgid "إغلاق وردية #"
+msgstr "Close shift #"
+
+msgid "إغلاق وردية الصندوق"
+msgstr "Close cash shift"
+
+msgid "إكمال التحويل"
+msgstr "Complete referral"
+
+msgid "إكمال التحويل —"
+msgstr "Complete referral —"
+
+msgid "إكمال التحويل — %(patient)s"
+msgstr "Complete referral — %(patient)s"
+
+msgid "إلغاء"
+msgstr "Cancel"
+
+msgid "إلغاء التحويل"
+msgstr "Cancel referral"
+
+msgid "إلغاء الدفعة: %(reason)s"
+msgstr "Payment void reason: %(reason)s"
+
+msgid "إلغاء الموعد"
+msgstr "Cancel appointment"
+
+msgid "إلغاء دفعة"
+msgstr "Void payment"
+
+msgid "إلغاء دفعة "
+msgstr "Void payment "
+
+msgid "إلغاء طلب الأشعة متاح للطبيب أو المدير فقط."
+msgstr "Radiology request cancellation is available only to doctors or administrators."
+
+msgid "إلغاء طلب المختبر"
+msgstr "Cancel laboratory order"
+
+msgid "إلغاء طلبات الشراء متاح للصيدلي أو مدير النظام فقط."
+msgstr "Purchase order cancellation is available only to pharmacists or system administrators."
+
+msgid "إلغاء موثّق"
+msgstr "Audited void"
+
+msgid "إلغاء موعد"
+msgstr "Cancel appointment"
+
+msgid "إلغاء والعودة"
+msgstr "Cancel and return"
+
+msgid "إلى تخصص"
+msgstr "to specialty"
+
+msgid "إناث"
+msgstr "Female"
+
+msgid "إناث ·"
+msgstr "Female ·"
+
+msgid "إنجاز مواعيد اليوم"
+msgstr "Today's appointment completion"
+
+msgid "إنشاء الطلب لا يضيف كميات إلى المخزون. تتم إضافة المخزون فقط بعد تنفيذ الاستلام والتحقق من التشغيلات وتواريخ الانتهاء."
+msgstr "Creating the order does not add stock. Stock is added only after receiving is completed and batches and expiry dates are verified."
+
+msgid "إنشاء الطلبات واستلامها إلى المخزون مع حفظ أثر المورد والتشغيلة"
+msgstr "Create and receive purchase orders into inventory while preserving supplier and batch traceability"
+
+msgid "إنشاء المستخدم"
+msgstr "Create user"
+
+msgid "إنشاء الموعد وربطه بالتحويل"
+msgstr "Create appointment and link it to the referral"
+
+msgid "إنشاء الوصفات متاح للطبيب المخول أو مدير النظام فقط."
+msgstr "Prescription creation is available only to an authorized doctor or system administrator."
+
+msgid "إنشاء تحويل"
+msgstr "Create referral"
+
+msgid "إنشاء تحويل جديد —"
+msgstr "Create Referral New —"
+
+msgid "إنشاء تحويل جديد — %(patient)s"
+msgstr "Create a new referral — %(patient)s"
+
+msgid "إنشاء تحويل طبي جديد بحالة مسوَّدة."
+msgstr "Created a new medical referral in draft status."
+
+msgid "إنشاء طلب"
+msgstr "Create order"
+
+msgid "إنشاء طلب تحاليل"
+msgstr "Create test request"
+
+msgid "إنشاء طلب تصوير طبي"
+msgstr "Create medical imaging request"
+
+msgid "إنشاء طلب شراء"
+msgstr "Create purchase order"
+
+msgid "إنشاء طلب شراء صيدلي"
+msgstr "Create pharmacy purchase order"
+
+msgid "إنشاء طلب مختبر وربطه بالفاتورة #%(invoice_id)s"
+msgstr "Create a laboratory order and link it to invoice #%(invoice_id)s"
+
+msgid "إنشاء طلبات الأشعة متاح للطبيب أو المدير فقط."
+msgstr "Radiology request creation is available only to doctors or administrators."
+
+msgid "إنشاء طلبات الشراء متاح للصيدلي أو مدير النظام فقط."
+msgstr "Purchase order creation is available only to pharmacists or system administrators."
+
+msgid "إنشاء فاتورة"
+msgstr "Create invoice"
+
+msgid "إنشاء كمسوَّدة"
+msgstr "Create draft"
+
+msgid "إنشاء وصفة"
+msgstr "Create prescription"
+
+msgid "إنشاء وصفة طبية"
+msgstr "Create prescription"
+
+msgid "إنهاء المعاينة"
+msgstr "Complete consultation"
+
+msgid "إيكو / موجات فوق صوتية"
+msgstr "Ultrasound"
+
+msgid "ابحث بالرقم الطبي أو الاسم أو رقم الهاتف"
+msgstr "Search by medical number, name, or phone number"
+
+msgid "ابحث عن مريض"
+msgstr "Search for a patient"
+
+msgid "ابحث عن مريض بالاسم أو الرقم الطبي أو الهاتف…"
+msgstr "Search by patient name, medical number, or phone…"
+
+msgid "اختر ملفاً لرفعه."
+msgstr "Select a file to upload."
+
+msgid "ارجع لتسجيل الدخول"
+msgstr "Back to sign in"
+
+msgid "استخدام Gmail OTP"
+msgstr "Use Gmail OTP"
+
+msgid "استخدم رمز التحقق التالي لإعادة تعيين كلمة المرور:"
+msgstr "Use the following verification code to reset your password:"
+
+msgid "استعادة كلمة المرور"
+msgstr "Password reset"
+
+msgid "استعادة كلمة المرور | مركزنا الطبي"
+msgstr "Password Reset | Our Medical Center"
+
+msgid "استعادة كلمة المرور عبر Gmail غير مفعّلة حالياً. أضف EMAIL_HOST_USER وEMAIL_HOST_PASSWORD (Gmail App Password) إلى ملف .env ثم أعد تشغيل المشروع."
+msgstr "Gmail password recovery is not currently enabled. Add EMAIL_HOST_USER and EMAIL_HOST_PASSWORD (a Gmail App Password) to the .env file, then restart the project."
+
+msgid "استعراض الأدوية المسجلة والكميات الصالحة وأسعار البيع وحدود إعادة الطلب"
+msgstr "Browse registered medications, valid quantities, sale prices, and reorder levels"
+
+msgid "استلام المخزون"
+msgstr "Receive stock"
+
+msgid "استلام المخزون متاح للصيدلي أو مدير النظام فقط."
+msgstr "Stock receiving is available only to pharmacists or system administrators."
+
+msgid "استلام طلب شراء"
+msgstr "Purchase order receipt"
+
+msgid "استلام طلبات الشراء متاح للصيدلي أو مدير النظام فقط."
+msgstr "Purchase order receiving is available only to pharmacists or system administrators."
+
+msgid "استلام مباشر"
+msgstr "Direct receipt"
+
+msgid "استلام مخزون"
+msgstr "Receive stock"
+
+msgid "استلام مخزون جديد"
+msgstr "Receive new stock"
+
+msgid "استلام مخزون صيدلي"
+msgstr "Receive pharmacy stock"
+
+msgid "استلام وإضافة للمخزون"
+msgstr "Receive and add to inventory"
+
+msgid "اسم العائلة"
+msgstr "Last name"
+
+msgid "اسم المريض:"
+msgstr "Patient name:"
+
+msgid "اسم المستخدم"
+msgstr "Username"
+
+msgid "اسم المستخدم أو كلمة المرور غير صحيحة."
+msgstr "The username or password is incorrect."
+
+msgid "اطلب رابطاً جديداً"
+msgstr "Request a new link"
+
+msgid "اعتماد التقرير"
+msgstr "Approve report"
+
+msgid "اعتماد النتيجة"
+msgstr "Verify result"
+
+msgid "اعتماد النتيجة يتطلب POST."
+msgstr "Verifying the result requires POST."
+
+msgid "اعتماد تقرير الأشعة متاح لفني الأشعة المسؤول أو مدير النظام فقط."
+msgstr "Only the assigned radiology technician or the system administrator may approve a radiology report."
+
+msgid "اكتب التقرير"
+msgstr "Enter the report"
+
+msgid "الأحد"
+msgstr "Sun"
+
+msgid "الأحدث أولاً"
+msgstr "Newest first"
+
+msgid "الأدوية المطلوبة"
+msgstr "Requested medications"
+
+msgid "الأدوية الموصوفة"
+msgstr "Prescribed medications"
+
+msgid "الأدوية والمخزون"
+msgstr "Medications and inventory"
+
+msgid "الأدوية والمخزون والوصفات والصرف"
+msgstr "Medications, inventory, prescriptions, and dispensing"
+
+msgid "الأربعاء"
+msgstr "Wed"
+
+msgid "الأشعة"
+msgstr "Radiology"
+
+msgid "الأطباء"
+msgstr "Doctors"
+
+msgid "الأطباء والأقسام"
+msgstr "Doctors & Departments"
+
+msgid "الأقسام"
+msgstr "Departments"
+
+msgid "الأقسام والأطباء"
+msgstr "Departments & Doctors"
+
+msgid "الأنواع المدعومة: PDF وJPEG وPNG وDICOM؛ الحد الأقصى 20 ميغابايت."
+msgstr "Supported formats: PDF, JPEG, PNG, and DICOM; maximum size 20 MB."
+
+msgid "الأولوية"
+msgstr "Priority"
+
+msgid "الأولوية:"
+msgstr "Priority:"
+
+msgid "الإثنين"
+msgstr "Mon"
+
+msgid "الإجراء"
+msgstr "Action"
+
+msgid "الإجراء التالي ضمن رحلة المريض"
+msgstr "Next step in the patient journey"
+
+msgid "الإجراء غير معروف."
+msgstr "Unknown action."
+
+msgid "الإجراءات"
+msgstr "Actions"
+
+msgid "الإجمالي"
+msgstr "Total"
+
+msgid "الإجمالي المفوتر:"
+msgstr "Total billed:"
+
+msgid "الإدارة"
+msgstr "Administration"
+
+msgid "الإدارة المالية"
+msgstr "Finance administration"
+
+msgid "الإدارة والتحكم بالوصول"
+msgstr "Administration and access control"
+
+msgid "الإشعارات"
+msgstr "Notifications"
+
+msgid "الاستطباب السريري"
+msgstr "Clinical indication"
+
+msgid "الاستقبال والانتظار"
+msgstr "Reception & Queue"
+
+msgid "الاستقبال وقائمة الانتظار"
+msgstr "Reception and waiting queue"
+
+msgid "الاسم"
+msgstr "Name"
+
+msgid "الاسم الأول"
+msgstr "First name"
+
+msgid "الاسم العلمي"
+msgstr "Generic name"
+
+msgid "الاسم الكامل"
+msgstr "Full name"
+
+msgid "الامتدادات المسموحة: DCM وJPG وJPEG وPNG وPDF."
+msgstr "Allowed extensions: DCM, JPG, JPEG, PNG, and PDF."
+
+msgid "الانتقال إلى إدخال رمز التحقق"
+msgstr "Continue to verification code"
+
+msgid "البحث عن مريض"
+msgstr "Find a patient"
+
+msgid "البريد الإلكتروني"
+msgstr "Email address"
+
+msgid "البنود"
+msgstr "Items"
+
+msgid "البيانات المسجلة"
+msgstr "Registered information"
+
+msgid "التاريخ"
+msgstr "Date"
+
+msgid "التاريخ والوقت"
+msgstr "Date and time"
+
+msgid "التاريخ:"
+msgstr "Date:"
+
+msgid "التالي"
+msgstr "Next"
+
+msgid "التبديل إلى الإنجليزية"
+msgstr "Switch to English"
+
+msgid "التبديل إلى العربية"
+msgstr "Switch to Arabic"
+
+msgid "التحاليل الأخيرة"
+msgstr "Recent laboratory tests"
+
+msgid "التحاليل المطلوبة"
+msgstr "Requested tests"
+
+msgid "التحاليل والنتائج"
+msgstr "Tests and results"
+
+msgid "التحصيل خلال آخر 7 أيام"
+msgstr "Collections during the last 7 days"
+
+msgid "التحقق من الرمز"
+msgstr "Verify code"
+
+msgid "التحليل"
+msgstr "Test"
+
+msgid "التحويلات"
+msgstr "Referrals"
+
+msgid "التحويلات الطبية"
+msgstr "Medical referrals"
+
+msgid "التخصص المختار غير مرتبط بالطبيب أو غير نشط."
+msgstr "The selected specialty is not associated with the doctor or is inactive."
+
+msgid "التخصص المطلوب"
+msgstr "Requested specialty"
+
+msgid "التخصصات"
+msgstr "Specialties"
+
+msgid "التخصصات الطبية"
+msgstr "Medical specialties"
+
+msgid "التركيز"
+msgstr "Strength"
+
+msgid "التشخيص"
+msgstr "Diagnosis"
+
+msgid "التشخيص والعلاج"
+msgstr "Diagnosis and treatment"
+
+msgid "التشغيلة %(batch_number)s مسجلة مسبقاً؛ لم يتم استلام أي بند."
+msgstr "Batch %(batch_number)s is already registered; no items were received."
+
+msgid "التصنيف"
+msgstr "Category"
+
+msgid "التفاصيل"
+msgstr "Details"
+
+msgid "التقارير المالية"
+msgstr "Financial reports"
+
+msgid "التقرير"
+msgstr "Report"
+
+msgid "التقرير المالي"
+msgstr "Financial report"
+
+msgid "التكرار"
+msgstr "Frequency"
+
+msgid "التمريض"
+msgstr "Nursing"
+
+msgid "التنفس:"
+msgstr "Respiration:"
+
+msgid "التنقل بين الصفحات"
+msgstr "Page navigation"
+
+msgid "التنقل بين صفحات الفواتير"
+msgstr "Invoice page navigation"
+
+msgid "الثلاثاء"
+msgstr "Tue"
+
+msgid "الجرعة"
+msgstr "Dose"
+
+msgid "الجمعة"
+msgstr "Fri"
+
+msgid "الجنس"
+msgstr "Gender"
+
+msgid "الحالات النشطة"
+msgstr "Active cases"
+
+msgid "الحالة"
+msgstr "Status"
+
+msgid "الحالة الحالية"
+msgstr "Current status"
+
+msgid "الحالة:"
+msgstr "Status:"
+
+msgid "الحد الأقصى لحجم ملف الأشعة أو التقرير هو 20 ميغابايت."
+msgstr "The maximum radiology image or report file size is 20 MB."
+
+msgid "الحرارة (°م)"
+msgstr "Temperature (°C)"
+
+msgid "الحرارة:"
+msgstr "Temperature:"
+
+msgid "الخطة العلاجية"
+msgstr "Treatment plan"
+
+msgid "الخميس"
+msgstr "Thu"
+
+msgid "الدواء"
+msgstr "Medication"
+
+msgid "الدور الوظيفي"
+msgstr "Staff role"
+
+msgid "الدور الوظيفي المحدد غير صالح."
+msgstr "The selected staff role is invalid."
+
+msgid "الدور الوظيفي المحدَّد غير صالح."
+msgstr "The selected staff role is invalid."
+
+msgid "الذمة"
+msgstr "Balance"
+
+msgid "الذهاب لتسجيل الدخول"
+msgstr "Go to sign in"
+
+msgid "الرئيسية"
+msgstr "Home"
+
+msgid "الرابط غير صالح"
+msgstr "The link is invalid"
+
+msgid "الرجوع للوحة التحكم"
+msgstr "Return to dashboard"
+
+msgid "الرصيد الافتتاحي"
+msgstr "Opening balance"
+
+msgid "الرصيد المتبقي"
+msgstr "Remaining balance"
+
+msgid "الرصيد المتبقي الحالي"
+msgstr "Current outstanding balance"
+
+msgid "الرصيد المتوقع"
+msgstr "Expected balance"
+
+msgid "الرصيد المتوقع المتاح: "
+msgstr "Expected available balance: "
+
+msgid "الرصيد المتوقع حسب الحركات المسجلة: "
+msgstr "Expected balance based on recorded transactions: "
+
+msgid "الرصيد المستحق"
+msgstr "Outstanding balance"
+
+msgid "الرصيد المعدود"
+msgstr "Counted balance"
+
+msgid "الرصيد المعدود فعلياً"
+msgstr "Actual counted balance"
+
+msgid "الرعاية المستمرة"
+msgstr "Continuity of care"
+
+msgid "الرقم الطبي"
+msgstr "Medical number"
+
+msgid "الرقم الطبي:"
+msgstr "Medical record number:"
+
+msgid "الرمز"
+msgstr "Code"
+
+msgid "الرمز غير صالح أو انتهت صلاحيته. اطلب رمزاً جديداً."
+msgstr "The code is invalid or has expired. Request a new code."
+
+msgid "الزيارات المسجلة لهذا المريض"
+msgstr "Visits recorded for this patient"
+
+msgid "الزيارة"
+msgstr "Visit"
+
+msgid "الزيارة المحددة لا تخص المريض."
+msgstr "The selected visit does not belong to this patient."
+
+msgid "الزيارة المحددة لا تخص هذا المريض."
+msgstr "The selected visit does not belong to this patient."
+
+msgid "الزيارة المرتبطة"
+msgstr "Linked visit"
+
+msgid "الزيارة المرتبطة بصرف الدواء لا تخص المريض المحدد."
+msgstr "The visit linked to this medication dispense does not belong to the specified patient."
+
+msgid "الزيارة المرتبطة بطلب المختبر لا تخص المريض المحدد."
+msgstr "The visit linked to this laboratory request does not belong to the specified patient."
+
+msgid "الزيارة المرتبطة: #"
+msgstr "Related visit: #"
+
+msgid "الزيارة المرتبطة: #%(visit_id)s"
+msgstr "Linked visit: #%(visit_id)s"
+
+msgid "الزيارة لا تخص المريض المحدد."
+msgstr "The visit does not belong to the selected patient."
+
+msgid "السابق"
+msgstr "Previous"
+
+msgid "السبت"
+msgstr "Sat"
+
+msgid "السجل الزمني"
+msgstr "Timeline"
+
+msgid "السجل الزمني للزيارات"
+msgstr "Visit timeline"
+
+msgid "السجل الزمني للمتابعة"
+msgstr "Follow-up timeline"
+
+msgid "السجل الطبي"
+msgstr "Medical record"
+
+msgid "السجل الطبي · التمريض"
+msgstr "Medical record · Nursing"
+
+msgid "السجل الطبي · تفاصيل الزيارة"
+msgstr "Medical record · Visit details"
+
+msgid "السجل الطبي للمريض"
+msgstr "Patient medical record"
+
+msgid "السجل الطبي والزيارات"
+msgstr "Medical record and visits"
+
+msgid "السعر"
+msgstr "Price"
+
+msgid "الشكل"
+msgstr "Form"
+
+msgid "الشكوى الرئيسية"
+msgstr "Chief complaint"
+
+msgid "الشكوى والفحص"
+msgstr "Complaint and examination"
+
+msgid "الصرف الدوائي"
+msgstr "Medication dispensing"
+
+msgid "الصفحة التي تبحث عنها غير موجودة."
+msgstr "The page you are looking for could not be found."
+
+msgid "الصفحة غير موجودة — 404"
+msgstr "Page not found — 404"
+
+msgid "الصيدلي"
+msgstr "Pharmacist"
+
+msgid "الصيدلية"
+msgstr "Pharmacy"
+
+msgid "الصيدلية | المركز الطبي"
+msgstr "Pharmacy | Medical Center"
+
+msgid "الضغط الانقباضي يجب أن يكون أكبر من الانبساطي."
+msgstr "Systolic blood pressure must be greater than diastolic pressure."
+
+msgid "الضغط:"
+msgstr "Blood pressure:"
+
+msgid "الطبيب"
+msgstr "Doctor"
+
+msgid "الطبيب الطالب"
+msgstr "Ordering physician"
+
+msgid "الطبيب الطالب:"
+msgstr "Requesting doctor:"
+
+msgid "الطبيب المحوِّل"
+msgstr "Referring doctor"
+
+msgid "الطبيب الواصف لا يطابق طبيب الزيارة المحددة."
+msgstr "The prescribing doctor does not match the doctor assigned to the selected visit."
+
+msgid "الطبيب غير متوفر في هذا التاريخ (إجازة أو فترة عدم توفر مسجَّلة)."
+msgstr "The doctor is unavailable on this date (a leave or unavailability period is recorded)."
+
+msgid "الطبيب لا يعمل في هذا الوقت (%(start_time)s–%(end_time)s) وفق جدول عمله المعتمد."
+msgstr "The doctor is not working at this time (%(start_time)s–%(end_time)s) according to the approved work schedule."
+
+msgid "الطبيب:"
+msgstr "Doctor:"
+
+msgid "الطريقة"
+msgstr "Method"
+
+msgid "الطلبات المسجلة في النظام"
+msgstr "Requests recorded in the system"
+
+msgid "الطول:"
+msgstr "Height:"
+
+msgid "العربية"
+msgstr "Arabic"
+
+msgid "العلامات الحيوية"
+msgstr "Vital signs"
+
+msgid "العنوان"
+msgstr "Address"
+
+msgid "العودة"
+msgstr "Return"
+
+msgid "العودة إلى الرئيسية"
+msgstr "Return to home"
+
+msgid "العودة إلى الصفحة الرئيسية"
+msgstr "Return to the home page"
+
+msgid "العودة إلى تسجيل الدخول"
+msgstr "Return to sign in"
+
+msgid "العودة إلى ملف المريض"
+msgstr "Return to patient record"
+
+msgid "العودة للزيارة"
+msgstr "Return to visit"
+
+msgid "العودة للمحاسبة"
+msgstr "Return to accounting"
+
+msgid "العيادات"
+msgstr "Clinics"
+
+msgid "العيادات المرتبط بها حسابك"
+msgstr "Clinics linked to your account"
+
+msgid "العيادات المسندة"
+msgstr "Assigned clinics"
+
+msgid "العيادة"
+msgstr "Clinic"
+
+msgid "العيادة المختارة غير مرتبطة بالطبيب أو غير نشطة."
+msgstr "The selected clinic is not associated with the doctor or is inactive."
+
+msgid "العينة"
+msgstr "Specimen"
+
+msgid "الفاتورة رقم "
+msgstr "Invoice number "
+
+msgid "الفاتورة والتحصيل"
+msgstr "Invoice and collection"
+
+msgid "الفواتير"
+msgstr "Invoices"
+
+msgid "الفواتير المسجلة في النظام"
+msgstr "Invoices recorded in the system"
+
+msgid "الفواتير المسددة"
+msgstr "Paid invoices"
+
+msgid "الفواتير والتحصيل"
+msgstr "Invoices and collections"
+
+msgid "القائمة الجانبية الرئيسية"
+msgstr "Main sidebar navigation"
+
+msgid "القائمة الرئيسية"
+msgstr "Main menu"
+
+msgid "القيمة يجب أن تكون بين %(minimum)s و%(maximum)s."
+msgstr "The value must be between %(minimum)s and %(maximum)s."
+
+msgid "الكل"
+msgstr "All"
+
+msgid "الكمية"
+msgstr "Quantity"
+
+msgid "الكمية المطلوبة تتجاوز المتبقي في الوصفة."
+msgstr "The requested quantity exceeds the remaining prescription quantity."
+
+msgid "الكمية يجب أن تكون عدداً صحيحاً موجباً ضمن المجال المسموح."
+msgstr "The quantity must be a positive integer within the allowed range."
+
+msgid "الكمية يجب أن تكون عدداً صحيحاً موجباً."
+msgstr "The quantity must be a positive integer."
+
+msgid "المالية"
+msgstr "Finance"
+
+msgid "المبلغ"
+msgstr "Amount"
+
+msgid "المبلغ يتجاوز الرصيد المتبقي (%(balance)s)."
+msgstr "The amount exceeds the remaining balance (%(balance)s)."
+
+msgid "المتأخرة فقط"
+msgstr "Overdue only"
+
+msgid "المتابعات"
+msgstr "Follow-ups"
+
+msgid "المتابعات الطبية"
+msgstr "Medical follow-ups"
+
+msgid "المتابعات المجدولة خلال آخر 7 أيام"
+msgstr "Follow-ups scheduled during the last 7 days"
+
+msgid "المتاح "
+msgstr "Available "
+
+msgid "المتاح الصالح"
+msgstr "Available quantity"
+
+msgid "المتبقي"
+msgstr "Remaining"
+
+msgid "المتبقي: "
+msgstr "Remaining: "
+
+msgid "المجال المرجعي"
+msgstr "Reference range"
+
+msgid "المحاسب"
+msgstr "Accountant"
+
+msgid "المحاسبة والصندوق"
+msgstr "Accounting & Cashier"
+
+msgid "المحاسبة والموردون"
+msgstr "Accounting & suppliers"
+
+msgid "المحصّل:"
+msgstr "Collected:"
+
+msgid "المختبر"
+msgstr "Laboratory"
+
+msgid "المخزون الصالح غير كافٍ. المتاح: %(available)s."
+msgstr "Insufficient unexpired stock. Available: %(available)s."
+
+msgid "المدة"
+msgstr "Duration"
+
+msgid "المدفوع"
+msgstr "Paid"
+
+msgid "المرضى"
+msgstr "Patients"
+
+msgid "المرضى حسب الجنس"
+msgstr "Patients by gender"
+
+msgid "المرفق الطبي"
+msgstr "Medical attachment"
+
+msgid "المريض"
+msgstr "Patient"
+
+msgid "المريض:"
+msgstr "patient:"
+
+msgid "المريض: "
+msgstr "Patient: "
+
+msgid "المريض: %(patient)s"
+msgstr "Patient: %(patient)s"
+
+msgid "المريض: %(patient)s · الزيارة #%(visit_id)s"
+msgstr "Patient: %(patient)s · Visit #%(visit_id)s"
+
+msgid "المريض: %(patient)s · الطبيب المستقبِل: %(doctor)s"
+msgstr "Patient: %(patient)s · Receiving doctor: %(doctor)s"
+
+msgid "المسؤول"
+msgstr "Responsible user"
+
+msgid "المستحق:"
+msgstr "Amount due:"
+
+msgid "المستخدمون"
+msgstr "Users"
+
+msgid "المسجل"
+msgstr "Recorded by"
+
+msgid "المسدد"
+msgstr "Settled"
+
+msgid "المشتريات والموردون"
+msgstr "Purchasing and suppliers"
+
+msgid "المصروف: "
+msgstr "Dispensed: "
+
+msgid "المصروفات المسجلة"
+msgstr "Recorded expenses"
+
+msgid "المطلوب: "
+msgstr "Required: "
+
+msgid "الملخص المالي"
+msgstr "Financial summary"
+
+msgid "الملغاة"
+msgstr "Cancelled"
+
+msgid "الملف الشخصي"
+msgstr "Profile"
+
+msgid "الملف الشخصي الداخلي"
+msgstr "Internal profile"
+
+msgid "الممرض"
+msgstr "Nurse"
+
+msgid "المواعيد"
+msgstr "Appointments"
+
+msgid "المواعيد المتاحة حسب صلاحية المستخدم"
+msgstr "Appointments available to the current user"
+
+msgid "المواعيد حسب التخصص"
+msgstr "Appointments by specialty"
+
+msgid "المواعيد خلال آخر 7 أيام"
+msgstr "Appointments in the last 7 days"
+
+msgid "المورد"
+msgstr "Supplier"
+
+msgid "المورد: "
+msgstr "Supplier: "
+
+msgid "الموضع"
+msgstr "Body site"
+
+msgid "الموعد إن وجد"
+msgstr "Appointment, if applicable"
+
+msgid "الموعد المحدد لا يخص هذا المريض."
+msgstr "The selected appointment does not belong to this patient."
+
+msgid "الموعد الناتج:"
+msgstr "Resulting appointment:"
+
+msgid "الموعد لا يخص المريض المحدد."
+msgstr "The appointment does not belong to the selected patient."
+
+msgid "الموقع"
+msgstr "Location"
+
+msgid "النبض:"
+msgstr "pulse:"
+
+msgid "النتائج"
+msgstr "Results"
+
+msgid "النتيجة"
+msgstr "Result"
+
+msgid "النتيجة المعتمدة غير قابلة للتعديل."
+msgstr "An approved result cannot be modified."
+
+msgid "النتيجة المعتمدة لا يمكن تعديلها من هذه الشاشة."
+msgstr "A verified result cannot be edited from this screen."
+
+msgid "النشاط الأخير"
+msgstr "Recent activity"
+
+msgid "النشاط خلال آخر 7 أيام"
+msgstr "Activity during the last 7 days"
+
+msgid "النوع"
+msgstr "Type"
+
+msgid "الهاتف"
+msgstr "Phone"
+
+msgid "الوحدة"
+msgstr "Unit"
+
+msgid "الوردية"
+msgstr "Shift"
+
+msgid "الوردية المفتوحة #"
+msgstr "Open shift #"
+
+msgid "الوزن خارج النطاق المنطقي."
+msgstr "Weight is outside the expected range."
+
+msgid "الوزن:"
+msgstr "Weight:"
+
+msgid "الوصف"
+msgstr "Description"
+
+msgid "الوصفات الطبية"
+msgstr "Prescriptions"
+
+msgid "الوصفات الطبية والصرف"
+msgstr "Prescriptions and dispensing"
+
+msgid "الوصفات والصرف"
+msgstr "Prescriptions and dispensing"
+
+msgid "الوصفة الطبية"
+msgstr "Prescription"
+
+msgid "الوصول"
+msgstr "Arrival"
+
+msgid "الوصول إلى بيانات المرضى والملفات الطبية المسجلة في المركز"
+msgstr "Access patient information and medical records registered at the center"
+
+msgid "الوقت"
+msgstr "Time"
+
+msgid "اليوم"
+msgstr "Today"
+
+msgid "انتقال الحالة المطلوب غير مدعوم."
+msgstr "The requested state transition is not supported."
+
+msgid "انتقال الحالة غير مسموح من الحالة الحالية."
+msgstr "This state transition is not allowed from the current state."
+
+msgid "انتهت جلسة الاستعادة. اطلب رمزاً جديداً."
+msgstr "The reset session has ended. Request a new code."
+
+msgid "انتهت صلاحية التشغيلة %(batch_number)s قبل الاستلام."
+msgstr "Batch %(batch_number)s expired before receipt."
+
+msgid "انتهت صلاحية جلسة الاستعادة. ابدأ من جديد."
+msgstr "The reset session has expired. Start again."
+
+msgid "بانتظار إنشاء الزيارة"
+msgstr "Awaiting visit creation"
+
+msgid "بانتظار الفرز"
+msgstr "Awaiting triage"
+
+msgid "بانتظار النتيجة"
+msgstr "Awaiting result"
+
+msgid "بانتظار سحب العينة"
+msgstr "Awaiting specimen collection"
+
+msgid "بانر الترحيب"
+msgstr "Welcome banner"
+
+msgid "بحث عن مريض"
+msgstr "Search for a patient"
+
+msgid "بحث في السجلات"
+msgstr "Search records"
+
+msgid "بدء التنفيذ"
+msgstr "Start processing"
+
+msgid "بدء الزيارة"
+msgstr "Start visit"
+
+msgid "بدء المعاينة"
+msgstr "Start consultation"
+
+msgid "بدء تنفيذ طلب الأشعة متاح لفني الأشعة أو المدير فقط."
+msgstr "Starting a radiology request is available only to radiology technicians or administrators."
+
+msgid "بدء زيارة"
+msgstr "Start visit"
+
+msgid "بطاقة"
+msgstr "Card"
+
+msgid "بعد الإرسال، لن يمكن تعديل بيانات التحويل مباشرة إلا عبر طلب الطبيب المستقبِل معلومات إضافية."
+msgstr "After submission, the referral details cannot be edited directly unless the receiving doctor requests additional information."
+
+msgid "بوابتك الصحية"
+msgstr "Your healthcare portal"
+
+msgid "بيانات الاستلام"
+msgstr "Receipt details"
+
+msgid "بيانات الحسابات المسجلة في المركز"
+msgstr "Registered center account information"
+
+msgid "بيانات السعر"
+msgstr "Price details"
+
+msgid "بيانات الصرف لا تتطابق مع المريض أو الزيارة أو الدواء أو الكمية المحددة."
+msgstr "The dispense details do not match the specified patient, visit, medication, or quantity."
+
+msgid "بيانات الفاتورة"
+msgstr "Invoice information"
+
+msgid "بيانات المريض"
+msgstr "Patient details"
+
+msgid "بيانات المريض والزيارة"
+msgstr "Patient and visit details"
+
+msgid "بيانات المورد"
+msgstr "Supplier details"
+
+msgid "بيانات الموعد"
+msgstr "Appointment details"
+
+msgid "بيانات تسجيل الوصول"
+msgstr "Check-in details"
+
+msgid "بيانات طلب الأشعة"
+msgstr "Imaging request details"
+
+msgid "بيانات عنصر الفاتورة"
+msgstr "Invoice item information"
+
+msgid "تأكد من صحة الرابط، أو عد إلى الصفحة الرئيسية."
+msgstr "Check the address, or return to the home page."
+
+msgid "تأكيد إرسال التحويل"
+msgstr "Confirm referral submission"
+
+msgid "تأكيد إلغاء الدفعة"
+msgstr "Confirm payment void"
+
+msgid "تأكيد استلام جميع بنود الطلب وإضافتها إلى المخزون؟"
+msgstr "Confirm receipt of all order items and add them to inventory?"
+
+msgid "تأكيد الإرسال"
+msgstr "Confirm submission"
+
+msgid "تأكيد الإغلاق"
+msgstr "Confirm closure"
+
+msgid "تأكيد الإلغاء"
+msgstr "Confirm cancellation"
+
+msgid "تأكيد التسوية"
+msgstr "Confirm settlement"
+
+msgid "تأكيد الحذف"
+msgstr "Confirm deletion"
+
+msgid "تأكيد الرفض"
+msgstr "Confirm decline"
+
+msgid "تأكيد حذف تخصص"
+msgstr "Confirm specialty deletion"
+
+msgid "تأكيد سحب العينة"
+msgstr "Confirm specimen collection"
+
+msgid "تأكيد كلمة المرور"
+msgstr "Confirm password"
+
+msgid "تأكيد كلمة المرور الجديدة"
+msgstr "Confirm new password"
+
+msgid "تأمين"
+msgstr "Insurance"
+
+msgid "تابع آخر التنبيهات والتحديثات المرتبطة بحسابك."
+msgstr "View the latest alerts and updates associated with your account."
+
+msgid "تاريخ الإرسال"
+msgstr "Date sent"
+
+msgid "تاريخ الإنشاء"
+msgstr "Date created"
+
+msgid "تاريخ الانتهاء"
+msgstr "Expiration date"
+
+msgid "تاريخ الطباعة:"
+msgstr "Print date:"
+
+msgid "تاريخ الطلب:"
+msgstr "Order date:"
+
+msgid "تاريخ الفتح"
+msgstr "Opening date"
+
+msgid "تاريخ المتابعة"
+msgstr "Follow-up date"
+
+msgid "تاريخ المتابعة المجدول:"
+msgstr "date follow-up scheduled:"
+
+msgid "تاريخ المتابعة المجدول: %(scheduled_date)s"
+msgstr "Scheduled follow-up date: %(scheduled_date)s"
+
+msgid "تاريخ المتابعة:"
+msgstr "date follow-up:"
+
+msgid "تاريخ المتابعة: %(scheduled_date)s"
+msgstr "Follow-up date: %(scheduled_date)s"
+
+msgid "تاريخ الميلاد"
+msgstr "Date of birth"
+
+msgid "تبديل المظهر"
+msgstr "Toggle appearance"
+
+msgid "تحديث الفرز متاح للاستقبال أو التمريض أو المدير فقط."
+msgstr "Triage updates are available only to reception staff, nurses, or administrators."
+
+msgid "تحصيل %(amount)s من فاتورة المريض %(name)s"
+msgstr "Collected %(amount)s from an invoice for patient %(name)s"
+
+msgid "تحصيل الشهر"
+msgstr "Collected this month"
+
+msgid "تحصيل اليوم"
+msgstr "Collected today"
+
+msgid "تحصيل فاتورة #%(invoice_id)s"
+msgstr "Invoice collection #%(invoice_id)s"
+
+msgid "تحقق من الرمز"
+msgstr "Verify code"
+
+msgid "تحقّق من بريدك الإلكتروني"
+msgstr "Check your email"
+
+msgid "تحليل مخبري: %(test_name)s"
+msgstr "Laboratory test: %(test_name)s"
+
+msgid "تحويل بنكي"
+msgstr "Bank transfer"
+
+msgid "تحويل جديد"
+msgstr "New referral"
+
+msgid "تحويل طبي"
+msgstr "Medical referral"
+
+msgid "تحويل —"
+msgstr "Referral —"
+
+msgid "تحويل — %(patient)s"
+msgstr "Referral — %(patient)s"
+
+msgid "تحويلات بانتظار المتابعة"
+msgstr "Referrals awaiting follow-up"
+
+msgid "تحويلات مفتوحة"
+msgstr "Open referrals"
+
+msgid "تذكّرت كلمة المرور؟"
+msgstr "Remember your password?"
+
+msgid "تراجع"
+msgstr "Back"
+
+msgid "ترقيم الصفحات"
+msgstr "Pagination"
+
+msgid "تركيز اليوم"
+msgstr "Today's focus"
+
+msgid "تريد الاستعادة بواسطة رابط البريد بدلاً من الرمز؟"
+msgstr "Would you prefer to reset your password using an email link instead of a code?"
+
+msgid "تسجيل الأدوية والكميات المطلوبة من المورد"
+msgstr "Record medications and requested quantities from the supplier"
+
+msgid "تسجيل الخروج"
+msgstr "Sign out"
+
+msgid "تسجيل الدفعة"
+msgstr "Record payment"
+
+msgid "تسجيل العلامات الحيوية"
+msgstr "Record vital signs"
+
+msgid "تسجيل الوصول"
+msgstr "Check in"
+
+msgid "تسجيل الوصول متاح للاستقبال أو المدير فقط."
+msgstr "Arrival registration is available only to reception staff or administrators."
+
+msgid "تسجيل بيانات الاستلام والتشغيلة وفق نموذج النظام"
+msgstr "Record receipt and batch details using the system form"
+
+msgid "تسجيل تسوية"
+msgstr "Record settlement"
+
+msgid "تسجيل دفعة"
+msgstr "Record payment"
+
+msgid "تسجيل رغم ذلك"
+msgstr "Register anyway"
+
+msgid "تسجيل زيارة جديدة"
+msgstr "Record a new visit"
+
+msgid "تسجيل زيارة طبية جديدة."
+msgstr "Record a new medical visit."
+
+msgid "تسجيل زيارة —"
+msgstr "marked visit —"
+
+msgid "تسجيل زيارة — %(patient)s"
+msgstr "Record visit — %(patient)s"
+
+msgid "تسجيل قياسات العلامات الحيوية للزيارة."
+msgstr "Record vital sign measurements for the visit."
+
+msgid "تسجيل مريض جديد"
+msgstr "Register a new patient"
+
+msgid "تسجيل مريض: %(name)s"
+msgstr "Patient registered: %(name)s"
+
+msgid "تسجيل مصروف"
+msgstr "Record expense"
+
+msgid "تسجيل مصروف صندوق"
+msgstr "Record cash expense"
+
+msgid "تسجيل مصروف من الصندوق"
+msgstr "Record an expense from the cash register"
+
+msgid "تسجيل نتيجة"
+msgstr "Record outcome"
+
+msgid "تسجيل نتيجة متابعة"
+msgstr "marked Outcome Manage"
+
+msgid "تسجيل وصول"
+msgstr "Check in"
+
+msgid "تسجيل وصول مريض"
+msgstr "Register patient arrival"
+
+msgid "تسعير الأدوية"
+msgstr "Medication pricing"
+
+msgid "تسوية ذمة المورد"
+msgstr "Settle supplier balance"
+
+msgid "تسوية ذمة مورد"
+msgstr "Settle supplier balance"
+
+msgid "تسوية مورد %(supplier_name)s لطلب الشراء #%(purchase_order_id)s"
+msgstr "Supplier settlement %(supplier_name)s for purchase order #%(purchase_order_id)s"
+
+msgid "تصفح الصفحات"
+msgstr "Browse pages"
+
+msgid "تصفية المتابعات"
+msgstr "Filter follow-ups"
+
+msgid "تصفية المواعيد"
+msgstr "Filter appointments"
+
+msgid "تصنيف المصروف"
+msgstr "Expense category"
+
+msgid "تصنيف المصروف مطلوب ويجب ألا يتجاوز 100 حرف."
+msgstr "The expense category is required and must not exceed 100 characters."
+
+msgid "تصنيف المصروف ووصفه مطلوبان بصيغة نصية."
+msgstr "The expense category and description are required as text."
+
+msgid "تعديل"
+msgstr "Edit"
+
+msgid "تعديل %(username)s"
+msgstr "Edit %(username)s"
+
+msgid "تعديل أسعار بيع الأدوية متاح لمدير النظام أو المحاسب فقط."
+msgstr "Medication sale prices can be changed only by a system administrator or accountant."
+
+msgid "تعديل البيانات"
+msgstr "Edit details"
+
+msgid "تعديل السعر"
+msgstr "Update price"
+
+msgid "تعديل المستخدم"
+msgstr "Edit user"
+
+msgid "تعديل الموعد"
+msgstr "Edit appointment"
+
+msgid "تعديل بيانات المريض"
+msgstr "Edit patient details"
+
+msgid "تعديل بيانات المستخدم"
+msgstr "Edit user details"
+
+msgid "تعديل بيانات مريض"
+msgstr "Edit patient details"
+
+msgid "تعديل تخصص"
+msgstr "Edit specialty"
+
+msgid "تعديل سعر البيع"
+msgstr "Edit sale price"
+
+msgid "تعديل سعر الدواء"
+msgstr "Edit medication price"
+
+msgid "تعديل عيادة"
+msgstr "Edit clinic"
+
+msgid "تعديل ملف طبيب"
+msgstr "Edit doctor profile"
+
+msgid "تعديل ملف ممرض"
+msgstr "Edit nurse profile"
+
+msgid "تعديل موعد"
+msgstr "Edit appointment"
+
+msgid "تعذر إكمال فحص أمان الملف؛ لم يتم حفظ المرفق."
+msgstr "The file security scan could not be completed; the attachment was not saved."
+
+msgid "تعذر إلغاء الطلب: %(details)s"
+msgstr "Unable to cancel the order: %(details)s"
+
+msgid "تعذر اعتماد النتيجة: %(details)s"
+msgstr "Unable to verify the result: %(details)s"
+
+msgid "تعذر العثور على جميع الأدوية المرتبطة بطلب الشراء."
+msgstr "Could not find all medications associated with the purchase order."
+
+msgid "تعذر تحديث الموعد بسبب حجز متزامن أو تعارض زمني. حدّث الصفحة وحاول مجدداً."
+msgstr "The appointment could not be updated because of a concurrent booking or time conflict. Refresh the page and try again."
+
+msgid "تعذر تسجيل سحب العينة: %(details)s"
+msgstr "Unable to record specimen collection: %(details)s"
+
+msgid "تعذر حجز الموعد لأن الفترة حُجزت للتو أو يوجد تعارض. حدّث الصفحة واختر وقتاً آخر."
+msgstr "The appointment could not be booked because the time slot was just taken or a conflict exists. Refresh and choose another time."
+
+msgid "تعذر قراءة محتوى الملف للتحقق منه."
+msgstr "The file content could not be read for validation."
+
+msgid "تعذّر استيراد Django. تأكد من تثبيته وتفعيله ضمن البيئة الافتراضية (virtualenv)، وأنه متاح في PYTHONPATH. راجع requirements.txt وREADME.md لتعليمات التثبيت الكاملة."
+msgstr "Django could not be imported. Ensure it is installed and active in the virtual environment, available on PYTHONPATH, and consult requirements.txt and README.md for installation instructions."
+
+msgid "تعريف التحاليل والعينات والوحدات والمجالات المرجعية والأسعار"
+msgstr "Define tests, specimens, units, reference ranges, and prices"
+
+msgid "تعطيل"
+msgstr "Deactivate"
+
+msgid "تعليم كمقروء"
+msgstr "Mark as read"
+
+msgid "تعليمات"
+msgstr "Instructions"
+
+msgid "تعمل هذه اللوحة على عرض المؤشرات المتاحة لحسابك فقط."
+msgstr "This dashboard shows only the indicators available to your account."
+
+msgid "تعيين كلمة مرور جديدة"
+msgstr "Set a new password"
+
+msgid "تعيين كلمة مرور جديدة | مركزنا الطبي"
+msgstr "Set a New Password | Our Medical Center"
+
+msgid "تغيير كلمة المرور"
+msgstr "Change password"
+
+msgid "تغيير كلمة المرور | مركزنا الطبي"
+msgstr "Change Password | Our Medical Center"
+
+msgid "تغيّر الزيارات المسجلة خلال آخر 30 يوماً مقارنة بالـ30 يوماً السابقة"
+msgstr "Change in recorded visits over the last 30 days compared with the previous 30 days"
+
+msgid "تغيّر تسجيلات المرضى الجدد خلال آخر 30 يوماً مقارنة بالـ30 يوماً السابقة"
+msgstr "Change in new patient registrations over the last 30 days compared with the previous 30 days"
+
+msgid "تغيّر عدد المواعيد غير الملغاة في آخر 7 أيام مقارنة بالـ7 أيام السابقة"
+msgstr "Change in non-cancelled appointments over the last 7 days compared with the previous 7 days"
+
+msgid "تفاصيل التحويل"
+msgstr "Referral details"
+
+msgid "تفاصيل الزيارة"
+msgstr "Visit details"
+
+msgid "تفاصيل الطلب"
+msgstr "Order details"
+
+msgid "تفاصيل الفاتورة"
+msgstr "Invoice details"
+
+msgid "تفاصيل الوردية"
+msgstr "Shift details"
+
+msgid "تفاصيل ذمة المورد"
+msgstr "Supplier balance details"
+
+msgid "تفاصيل طلب المختبر"
+msgstr "Laboratory order details"
+
+msgid "تفاصيل وردية الصندوق"
+msgstr "Cash shift details"
+
+msgid "تفضّل الاستعادة برمز تحقق من ستة أرقام؟"
+msgstr "Prefer to reset using a six-digit verification code?"
+
+msgid "تفعيل"
+msgstr "Activate"
+
+msgid "تفعيل المظهر الداكن"
+msgstr "Enable dark theme"
+
+msgid "تفعيل المظهر الفاتح"
+msgstr "Enable light theme"
+
+msgid "تقرير"
+msgstr "Report"
+
+msgid "تقرير الأشعة"
+msgstr "Radiology report"
+
+msgid "تقرير العودة للطبيب المحوِّل"
+msgstr "Return report for the referring doctor"
+
+msgid "تقرير العودة:"
+msgstr "Return report:"
+
+msgid "تقرير العودة: %(report)s"
+msgstr "Return report: %(report)s"
+
+msgid "تقرير مخبري - الطلب رقم %(number)s"
+msgstr "Laboratory report - Order #%(number)s"
+
+msgid "تقرير نتائج مخبرية"
+msgstr "Laboratory results report"
+
+msgid "تكلفة الشراء"
+msgstr "Purchase cost"
+
+msgid "تكلفة الوحدة"
+msgstr "Unit cost"
+
+msgid "تم إبلاغ فريق الدعم الفني. يرجى المحاولة لاحقاً."
+msgstr "The technical support team has been notified. Please try again later."
+
+msgid "تم إضافة التخصص بنجاح."
+msgstr "Specialty added successfully."
+
+msgid "تم إضافة العيادة بنجاح."
+msgstr "Clinic added successfully."
+
+msgid "تم إضافة جدول العمل بنجاح."
+msgstr "Work schedule added successfully."
+
+msgid "تم إغلاق وردية الصندوق وتسجيل الرصيد المعدود."
+msgstr "The cash shift was closed and the counted balance was recorded."
+
+msgid "تم إلغاء الدفعة مع الاحتفاظ بسجلها المالي."
+msgstr "The payment was voided and its financial record was retained."
+
+msgid "تم إلغاء طلب المختبر والفاتورة غير المسددة إن وجدت."
+msgstr "The laboratory order was cancelled, along with any unpaid invoice."
+
+msgid "تم إنشاء التحويل كمسوَّدة. يمكنك إرساله الآن."
+msgstr "The referral was created as a draft. You can send it now."
+
+msgid "تم إنشاء المستخدم بنجاح."
+msgstr "User created successfully."
+
+msgid "تم إنشاء الموعد رقم %(appointment_id)s من التحويل."
+msgstr "Created appointment no. %(appointment_id)s from the referral."
+
+msgid "تم إنشاء الموعد من التحويل رقم %(referral_id)s."
+msgstr "Created an appointment from referral no. %(referral_id)s."
+
+msgid "تم إنشاء الموعد وربطه بالتحويل بنجاح."
+msgstr "Appointment created and linked to the referral successfully."
+
+msgid "تم إنشاء الوصفة الطبية بنجاح."
+msgstr "The prescription was created successfully."
+
+msgid "تم إنشاء تحويل طبي للمريض %(name)s"
+msgstr "A medical referral was created for patient %(name)s"
+
+msgid "تم إنشاء زيارة لهذا الموعد مسبقاً."
+msgstr "A visit has already been created for this appointment."
+
+msgid "تم إنشاء طلب الأشعة بنجاح."
+msgstr "Radiology request created successfully."
+
+msgid "تم إنشاء طلب التحاليل وربطه بالفاتورة رقم %(invoice_id)s دون تكرار التكاليف."
+msgstr "The laboratory order was created and linked to invoice %(invoice_id)s without duplicating charges."
+
+msgid "تم إنشاء طلب الشراء رقم %(order_id)s كمسودة. لم يتغير المخزون بعد."
+msgstr "Purchase order %(order_id)s was created as a draft. Inventory has not changed."
+
+msgid "تم إنشاء ملف الطبيب بنجاح."
+msgstr "Doctor profile created successfully."
+
+msgid "تم استلام الطلب وإضافة %(batch_count)s تشغيلات إلى المخزون."
+msgstr "The order was received and %(batch_count)s batches were added to inventory."
+
+msgid "تم استلام المخزون وتوثيق العملية."
+msgstr "Stock was received and the transaction was recorded."
+
+msgid "تم اعتماد النتيجة"
+msgstr "Result verified"
+
+msgid "تم اعتماد النتيجة."
+msgstr "The result was verified."
+
+msgid "تم الفرز"
+msgstr "Triaged"
+
+msgid "تم تحديث التخصص بنجاح."
+msgstr "Specialty updated successfully."
+
+msgid "تم تحديث العيادة بنجاح."
+msgstr "Clinic updated successfully."
+
+msgid "تم تحديث الموعد بنجاح."
+msgstr "Appointment updated successfully."
+
+msgid "تم تحديث بيانات المريض بنجاح."
+msgstr "Patient details updated successfully."
+
+msgid "تم تحديث بيانات المستخدم بنجاح."
+msgstr "User details updated successfully."
+
+msgid "تم تحديث حالة التحويل بنجاح."
+msgstr "Referral status updated successfully."
+
+msgid "تم تحديث حالة التحويل رقم %(referral_id)s إلى: %(status)s."
+msgstr "Referral %(referral_id)s status was updated to: %(status)s."
+
+msgid "تم تحديث سجل وصول المريض."
+msgstr "Patient arrival record updated."
+
+msgid "تم تحديث سعر الدواء وتسجيل التغيير في سجل التدقيق."
+msgstr "The medication price was updated and the change was recorded in the audit log."
+
+msgid "تم تحديث طلب الأشعة."
+msgstr "Radiology request updated."
+
+msgid "تم تحديث ملف الطبيب بنجاح."
+msgstr "Doctor profile updated successfully."
+
+msgid "تم تحديث ملف الممرض بنجاح."
+msgstr "Nurse profile updated successfully."
+
+msgid "تم تحديث نتيجة المتابعة إلى: %(status)s."
+msgstr "Follow-up outcome updated to: %(status)s."
+
+msgid "تم تسجيل التسوية #%(settlement_id)s بنجاح."
+msgstr "Settlement #%(settlement_id)s was recorded successfully."
+
+msgid "تم تسجيل الدفعة بنجاح."
+msgstr "Payment recorded successfully."
+
+msgid "تم تسجيل الزيارة بنجاح."
+msgstr "Visit recorded successfully."
+
+msgid "تم تسجيل المريض بنجاح برقم طبي %(medical_number)s."
+msgstr "Patient registered successfully with medical number %(medical_number)s."
+
+msgid "تم تسجيل المصروف #%(expense_id)s."
+msgstr "Expense #%(expense_id)s was recorded."
+
+msgid "تم تسجيل زيارة طبية للمريض %(name)s"
+msgstr "A medical visit was recorded for patient %(name)s"
+
+msgid "تم تسجيل سحب العينة."
+msgstr "Specimen collection was recorded."
+
+msgid "تم تسجيل مريض جديد: %(name)s"
+msgstr "New patient registered: %(name)s"
+
+msgid "تم تسجيل نتيجة المتابعة."
+msgstr "Follow-up outcome recorded."
+
+msgid "تم تسجيل نتيجة متابعة للمريض %(patient_name)s بتاريخ %(scheduled_date)s."
+msgstr "A follow-up outcome was recorded for patient %(patient_name)s on %(scheduled_date)s."
+
+msgid "تم تسجيل وصول المريض وإضافته إلى قائمة الانتظار."
+msgstr "Patient arrival recorded and added to the waiting queue."
+
+msgid "تم تسجيل وصول هذا الموعد مسبقاً."
+msgstr "Arrival has already been registered for this appointment."
+
+msgid "تم تعطيل الحساب."
+msgstr "The account has been deactivated."
+
+msgid "تم تغيير كلمة المرور"
+msgstr "Password changed"
+
+msgid "تم تغيير كلمة المرور | مركزنا الطبي"
+msgstr "Password Changed | Our Medical Center"
+
+msgid "تم تغيير كلمة المرور بنجاح"
+msgstr "Password changed successfully"
+
+msgid "تم تفعيل الحساب."
+msgstr "The account has been activated."
+
+msgid "تم جدولة المتابعة بنجاح."
+msgstr "Follow-up scheduled successfully."
+
+msgid "تم حجز الموعد بنجاح."
+msgstr "Appointment booked successfully."
+
+msgid "تم حجز موعد للمريض %(name)s في %(clinic)s"
+msgstr "An appointment was booked for patient %(name)s at %(clinic)s"
+
+msgid "تم حفظ العلامات الحيوية وتوثيق اسم الممرض ووقت التسجيل."
+msgstr "Vital signs saved, and the nurse’s name and recording time documented."
+
+msgid "تم حفظ نتيجة التحليل، وهي بانتظار الاعتماد."
+msgstr "The test result was saved and is awaiting verification."
+
+msgid "تم ربط حساب الممرض بملفه الوظيفي بنجاح."
+msgstr "Nurse account linked to the staff profile successfully."
+
+msgid "تم رفض التحويل وتسجيل السبب."
+msgstr "The referral was declined and the reason was recorded."
+
+msgid "تم سحب العينة"
+msgstr "Specimen collected"
+
+msgid "تم صرف الدواء وتحديث المخزون بنجاح."
+msgstr "The medication was dispensed and inventory was updated successfully."
+
+msgid "تم فتح وردية الصندوق بنجاح."
+msgstr "The cash shift was opened successfully."
+
+msgid "تمت"
+msgstr "Completed"
+
+msgid "تمت إضافة التحليل إلى دليل المختبر."
+msgstr "The test was added to the laboratory catalog."
+
+msgid "تمت إضافة العنصر إلى الفاتورة."
+msgstr "The item was added to the invoice."
+
+msgid "تمت تسوية رصيد الفاتورة"
+msgstr "The invoice balance has been settled"
+
+msgid "تمت جدولة متابعة للمريض %(name)s"
+msgstr "A follow-up was scheduled for patient %(name)s"
+
+msgid "تمت جدولة متابعة للمريض %(patient_name)s بتاريخ %(scheduled_date)s."
+msgstr "A follow-up was scheduled for patient %(patient_name)s on %(scheduled_date)s."
+
+msgid "تمت جدولة متابعة للمريض."
+msgstr "A follow-up was scheduled for the patient."
+
+msgid "تمت معالجة الطلب دون كشف ما إذا كان البريد مرتبطاً بحساب. عند تفعيل Gmail SMTP ونجاح الإرسال، ستصل رسالة برمز صالح لمدة 5 دقائق؛ تحقق أيضاً من مجلد Spam."
+msgstr "The request was processed without revealing whether the email is associated with an account. When Gmail SMTP is enabled and delivery succeeds, a code valid for five minutes will be sent. Also check your spam folder."
+
+msgid "تنبيه"
+msgstr "Notice"
+
+msgid "تنبيه سريري:"
+msgstr "Clinical notice:"
+
+msgid "تنبيه مهم:"
+msgstr "Important notice:"
+
+msgid "تنبيه:"
+msgstr "Notice:"
+
+msgid "تنبيهات انخفاض المخزون"
+msgstr "Low stock alerts"
+
+msgid "تنزيل المرفق الطبي"
+msgstr "Download medical attachment"
+
+msgid "تنشأ تلقائياً عند استلام طلب شراء الصيدلية، وتُسوّى من الصندوق."
+msgstr "These are created automatically when a pharmacy purchase order is received and are settled through the cash register."
+
+msgid "تنظيم الزيارات الطبية"
+msgstr "Medical visit scheduling"
+
+msgid "توثيق الرعاية"
+msgstr "Care documentation"
+
+msgid "توجد دفعة فعالة على فاتورة الطلب. يجب تنفيذ التسوية أو إلغاء الدفعة بسبب موثق أولاً؛ لم يُلغَ الطلب."
+msgstr "An active payment exists on the request invoice. Settle it or cancel it with a documented reason first; the request was not cancelled."
+
+msgid "توزيع المرضى حسب الجنس"
+msgstr "Patient distribution by gender"
+
+msgid "توزيع المواعيد حسب التخصص"
+msgstr "Appointment distribution by specialty"
+
+msgid "توزيع حالات الفواتير"
+msgstr "Invoice status distribution"
+
+msgid "توزيع حالات المتابعة"
+msgstr "Follow-up status distribution"
+
+msgid "توزيع حالات المواعيد"
+msgstr "Appointment status distribution"
+
+msgid "توزيع حالات المواعيد في عياداتك"
+msgstr "Appointment status distribution in your clinics"
+
+msgid "توزيع حالات طلبات المختبر"
+msgstr "Laboratory order status distribution"
+
+msgid "تُعرض الحالات النشطة فقط. حالات الطوارئ والعاجلة يجب التعامل معها وفق بروتوكول الفرز الطبي المعتمد بالمركز، ولا يغني هذا النظام عن التقييم السريري المباشر."
+msgstr "Only active cases are displayed. Emergency and urgent cases must be handled according to the center’s approved triage protocol. This system does not replace direct clinical assessment."
+
+msgid "تُعرض فقط المعلومات والخدمات المسموح بها لهذا الحساب."
+msgstr "Only the information and services permitted for this account are displayed."
+
+msgid "جدولة المتابعة"
+msgstr "Schedule follow-up"
+
+msgid "جدولة متابعة"
+msgstr "Schedule follow-up"
+
+msgid "جدولة متابعة طبية"
+msgstr "Schedule medical follow-up"
+
+msgid "جدولة موعد التحويل"
+msgstr "Schedule referral appointment"
+
+msgid "جدولة موعد فعلي"
+msgstr "Schedule appointment"
+
+msgid "جديد"
+msgstr "New"
+
+msgid "جميع الحقوق محفوظة"
+msgstr "All rights reserved"
+
+msgid "جميع المواعيد"
+msgstr "All appointments"
+
+msgid "جهة اتصال الطوارئ"
+msgstr "Emergency contact"
+
+msgid "حالة التقرير:"
+msgstr "Report status:"
+
+msgid "حالة الطلب:"
+msgstr "Order status:"
+
+msgid "حجز موعد"
+msgstr "Book appointment"
+
+msgid "حجز موعد جديد"
+msgstr "Book a new appointment"
+
+msgid "حجز موعد للمريض %(name)s"
+msgstr "Appointment booked for patient %(name)s"
+
+msgid "حد الطلب"
+msgstr "Reorder level"
+
+msgid "حدث خطأ غير متوقَّع في الخادم."
+msgstr "An unexpected server error occurred."
+
+msgid "حدث خطأ غير متوقَّع في الخادم. تم إبلاغ فريق الدعم الفني."
+msgstr "An unexpected server error occurred. The technical support team has been notified."
+
+msgid "حذف"
+msgstr "Delete"
+
+msgid "حركات القبض والصرف"
+msgstr "Cash receipts and disbursements"
+
+msgid "حساب الطبيب"
+msgstr "Doctor account"
+
+msgid "حساب الطبيب غير مرتبط بملف طبيب."
+msgstr "The doctor account is not linked to a doctor profile."
+
+msgid "حساب الممرض"
+msgstr "Nurse account"
+
+msgid "حسابك مصنف كطبيب، لكن لم يُربط بعد بملف طبيب. يرجى مراجعة مدير النظام لإكمال الربط قبل استخدام الوظائف الطبية."
+msgstr "Your account is assigned the Doctor role but is not linked to a doctor profile. Contact the system administrator to complete the link before using clinical functions."
+
+msgid "حسابك مصنف كممرض، لكن لم يُنشأ له ملف تمريض أو لم يُربط بعيادة. راجع مدير النظام لإكمال الإعداد."
+msgstr "Your account is assigned the Nurse role but has no nursing profile or clinic assignment. Contact the system administrator to complete setup."
+
+msgid "حفظ"
+msgstr "Save"
+
+msgid "حفظ البيانات"
+msgstr "Save details"
+
+msgid "حفظ التحليل"
+msgstr "Save test"
+
+msgid "حفظ التعديلات"
+msgstr "Save changes"
+
+msgid "حفظ الزيارة"
+msgstr "Save visit"
+
+msgid "حفظ السعر"
+msgstr "Save price"
+
+msgid "حفظ الطلب"
+msgstr "Save request"
+
+msgid "حفظ الفرز"
+msgstr "Save triage"
+
+msgid "حفظ القياسات"
+msgstr "Save measurements"
+
+msgid "حفظ المصروف"
+msgstr "Save expense"
+
+msgid "حفظ الملف"
+msgstr "Save profile"
+
+msgid "حفظ النتيجة"
+msgstr "Save outcome"
+
+msgid "حفظ الوصفة"
+msgstr "Save prescription"
+
+msgid "حفظ كلمة المرور"
+msgstr "Save password"
+
+msgid "حفظ كلمة المرور الجديدة"
+msgstr "Save new password"
+
+msgid "حفظ كمسودة"
+msgstr "Save as draft"
+
+msgid "حفظ واستلام المخزون"
+msgstr "Save and receive stock"
+
+msgid "حقل تحديث غير مسموح ضمن انتقال التحويل: %(field)s"
+msgstr "Update field is not permitted during the transfer transition: %(field)s"
+
+msgid "خدمات التصوير الطبي"
+msgstr "Medical imaging services"
+
+msgid "خطأ في الخادم — 500"
+msgstr "Server error — 500"
+
+msgid "د. "
+msgstr "Dr. "
+
+msgid "داخل المعاينة"
+msgstr "In consultation"
+
+msgid "درجة الحرارة خارج النطاق المنطقي (من 30 إلى 45 مئوية)."
+msgstr "Temperature is outside the expected range (30 to 45 °C)."
+
+msgid "دفعات ملغاة"
+msgstr "Voided payments"
+
+msgid "دليل الأدوية"
+msgstr "Medication catalog"
+
+msgid "دليل الأدوية والمخزون"
+msgstr "Medication catalog and inventory"
+
+msgid "دليل التحاليل"
+msgstr "Test catalog"
+
+msgid "دليل التحاليل المخبرية"
+msgstr "Laboratory test catalog"
+
+msgid "دليل الصيدلية والمخزون"
+msgstr "Pharmacy and inventory catalog"
+
+msgid "دورك الحالي في النظام لا يملك الصلاحية اللازمة لهذا الإجراء. إن كنت تعتقد أن هذا خطأ، راجع مدير النظام."
+msgstr "Your current role does not have permission to perform this action. Contact the system administrator if you believe this is an error."
+
+msgid "ذكر"
+msgstr "Male"
+
+msgid "ذكور"
+msgstr "Male"
+
+msgid "ذكور ·"
+msgstr "Male ·"
+
+msgid "ذمة المورد #"
+msgstr "Supplier balance #"
+
+msgid "ذمم الموردين"
+msgstr "Supplier balances"
+
+msgid "رابط إعادة تعيين كلمة المرور هذا غير صالح، على الأغلب لأنه استُخدم من قبل"
+msgstr "This password reset link is invalid, most likely because it has already been used"
+
+msgid "راجع الزيارات أو انتقل إلى المواعيد"
+msgstr "Review visits or go to appointments"
+
+msgid "راجع قائمة المتابعات لمتابعة الحالات المستحقة والمتأخرة ضمن صلاحيات حسابك."
+msgstr "Review the follow-up list for due and overdue cases within your account permissions."
+
+msgid "ربط الزيارة الناتجة #%(visit_id)s بالتحويل."
+msgstr "Linked resulting visit #%(visit_id)s to the referral."
+
+msgid "رجوع"
+msgstr "Return"
+
+msgid "رحلة المريض"
+msgstr "journey patient"
+
+msgid "رحلة المريض |"
+msgstr "journey patient |"
+
+msgid "رحلة المريض | %(patient)s"
+msgstr "Patient journey | %(patient)s"
+
+msgid "رصيد افتتاح الصندوق"
+msgstr "Opening cash balance"
+
+msgid "رصيد افتتاحي عند تفعيل سجل الحركة"
+msgstr "Opening balance when the stock ledger is enabled"
+
+msgid "رصيد الصندوق غير كافٍ. الرصيد المتوقع: %(expected)s."
+msgstr "Insufficient cashbox balance. Expected balance: %(expected)s."
+
+msgid "رعاية صحية .. لحياة أفضل"
+msgstr "Healthcare .. for a better life"
+
+msgid "رفض"
+msgstr "Decline"
+
+msgid "رفض التحويل"
+msgstr "Decline referral"
+
+msgid "رفض التحويل —"
+msgstr "Decline referral —"
+
+msgid "رفض التحويل — %(patient)s"
+msgstr "Decline referral — %(patient)s"
+
+msgid "رفض النظام الملف لأنه يحتوي على محتوى ضار."
+msgstr "The system rejected the file because it contains harmful content."
+
+msgid "رفع المرفقات متاح للفني المسند إليه الطلب فقط."
+msgstr "Attachments can be uploaded only by the technician assigned to the request."
+
+msgid "رفع مرفق آمن"
+msgstr "Upload secure attachment"
+
+msgid "رفع مرفقات الأشعة متوقف: خدمة فحص البرمجيات الخبيثة غير مهيأة."
+msgstr "Radiology attachment uploads are disabled because the malware scanning service is not configured."
+
+msgid "رقم"
+msgstr "No."
+
+msgid "رقم الترخيص"
+msgstr "License number"
+
+msgid "رقم التشغيلة"
+msgstr "Batch number"
+
+msgid "رقم التشغيلة %(batch_number)s مسجل مسبقاً لهذا الدواء."
+msgstr "Batch number %(batch_number)s is already registered for this medication."
+
+msgid "رقم التشغيلة %(batch_number)s موجود مسبقاً في طلب شراء غير ملغى."
+msgstr "Batch number %(batch_number)s already exists in a non-cancelled purchase order."
+
+msgid "رقم التشغيلة مطلوب."
+msgstr "The batch number is required."
+
+msgid "رقم التشغيلة موجود مسبقاً بتاريخ انتهاء مختلف."
+msgstr "This batch number already exists with a different expiry date."
+
+msgid "رقم الطلب"
+msgstr "Order number"
+
+msgid "رقم الطلب:"
+msgstr "Order number:"
+
+msgid "رقم الفاتورة"
+msgstr "Invoice number"
+
+msgid "رقم الملف الطبي"
+msgstr "Medical record number"
+
+msgid "رقم الهاتف"
+msgstr "Phone number"
+
+msgid "رقم الوردية"
+msgstr "Shift number"
+
+msgid "رقم حركة الصندوق"
+msgstr "Cash movement number"
+
+msgid "رمز استعادة كلمة المرور | مركزنا الطبي"
+msgstr "Password Reset Code | Our Medical Center"
+
+msgid "رمز التحقق"
+msgstr "Verification code"
+
+msgid "رمز التحقق الخاص بك: %(code)s"
+msgstr "Your verification code: %(code)s"
+
+msgid "رمز التحقق صالح لمدة خمس دقائق ولمحاولة استعادة واحدة فقط."
+msgstr "The verification code is valid for five minutes and one recovery attempt only."
+
+msgid "رمز التحقق غير صحيح."
+msgstr "The verification code is incorrect."
+
+msgid "رنين مغناطيسي"
+msgstr "MRI"
+
+msgid "زيارات"
+msgstr "Visits"
+
+msgid "زيارات %(patient)s"
+msgstr "Visits for %(patient)s"
+
+msgid "زيارات المريض"
+msgstr "Patient visits"
+
+msgid "زيارة"
+msgstr "visit"
+
+msgid "زيارة %(patient)s — %(visit_date)s"
+msgstr "Visit for %(patient)s — %(visit_date)s"
+
+msgid "زيارة طبية"
+msgstr "Medical visit"
+
+msgid "زيارة طبية للمريض %(name)s"
+msgstr "Medical visit for patient %(name)s"
+
+msgid "سارية"
+msgstr "Active"
+
+msgid "سبب إلغاء الدفعة"
+msgstr "Payment void reason"
+
+msgid "سبب الإلغاء (إلزامي)"
+msgstr "Cancellation reason (required)"
+
+msgid "سبب الإلغاء: %(reason)s"
+msgstr "Cancellation reason: %(reason)s"
+
+msgid "سبب التحويل"
+msgstr "Referral reason"
+
+msgid "سبب الرفض"
+msgstr "Reason for declining"
+
+msgid "سبب الرفض:"
+msgstr "Reason for declining:"
+
+msgid "سبب الرفض: %(reason)s"
+msgstr "Reason for declining: %(reason)s"
+
+msgid "سبب المراجعة"
+msgstr "Reason for visit"
+
+msgid "ستظهر الزيارات هنا بعد تسجيلها."
+msgstr "Visits will appear here after they are recorded."
+
+msgid "ستظهر المواعيد هنا عند توفرها ضمن صلاحيات حسابك."
+msgstr "Appointments will appear here when available within your account permissions."
+
+msgid "ستظهر حسابات الموظفين هنا عند إضافتها إلى النظام."
+msgstr "Staff accounts will appear here when they are added to the system."
+
+msgid "ستظهر سجلات المتابعة هنا عند تسجيلها."
+msgstr "Follow-up records will appear here when they are added."
+
+msgid "ستظهر طلبات التصوير هنا عند تسجيلها."
+msgstr "Imaging requests will appear here once they are recorded."
+
+msgid "ستظهر نسبة التحصيل هنا عند تسجيل فواتير ودفعات."
+msgstr "The collection rate will appear here when invoices and payments are recorded."
+
+msgid "ستظهر هنا آخر الأحداث المرتبطة بصلاحيات حسابك."
+msgstr "Recent events available to your account will appear here."
+
+msgid "ستظهر هنا أحدث السجلات المنشأة."
+msgstr "The most recently created records will appear here."
+
+msgid "ستظهر هنا التنبيهات والتحديثات الجديدة عند وصولها."
+msgstr "New alerts and updates will appear here when they arrive."
+
+msgid "ستظهر هنا المتابعات الجديدة عند جدولتها."
+msgstr "New follow-ups will appear here when they are scheduled."
+
+msgid "ستظهر هنا المعلومات والخدمات المرتبطة بحسابك عندما تصبح متاحة. يمكنك العودة إلى هذه الصفحة للاطلاع على أي تحديثات جديدة."
+msgstr "Information and services linked to your account will appear here when available. Return to this page to see any updates."
+
+msgid "سجل التسويات"
+msgstr "Settlement history"
+
+msgid "سجل الدفعات"
+msgstr "Payment history"
+
+msgid "سجل الصرف غير صالح أو غير مرتبط بوصفة طبية."
+msgstr "The dispense record is invalid or is not linked to a prescription."
+
+msgid "سجل الصرف يجب أن يكون محفوظاً قبل ربطه بالفاتورة."
+msgstr "The dispense record must be saved before it can be linked to the invoice."
+
+msgid "سجل العلامات الحيوية التمريضي"
+msgstr "Nursing vital signs record"
+
+msgid "سجل الفواتير"
+msgstr "Invoice register"
+
+msgid "سجل المتابعات"
+msgstr "Follow-up log"
+
+msgid "سجل المتابعة والنتائج المخبرية المرتبطة بالملف الطبي"
+msgstr "Follow-up history and laboratory results linked to the medical record"
+
+msgid "سجل المرضى"
+msgstr "Patient register"
+
+msgid "سجل المستخدمين"
+msgstr "User directory"
+
+msgid "سجل المواعيد"
+msgstr "Appointment log"
+
+msgid "سجل الوصفات"
+msgstr "Prescription register"
+
+msgid "سجل طلبات الأشعة"
+msgstr "Radiology request log"
+
+msgid "سجل طلبات الشراء"
+msgstr "Purchase order register"
+
+msgid "سحب العينة:"
+msgstr "Sample collection:"
+
+msgid "سعر البيع"
+msgstr "Sale price"
+
+msgid "سعر البيع للمريض"
+msgstr "Sale price for patient"
+
+msgid "سعر البيع هنا سعر الوحدة الذي سيُسجل في فاتورة المريض عند صرف الدواء. تعديل السعر لا يغيّر الفواتير السابقة."
+msgstr "This selling price is the unit price recorded on the patient invoice when the medication is dispensed. Changing it does not affect previous invoices."
+
+msgid "سعر الوحدة"
+msgstr "Unit price"
+
+msgid "سعر بيع الدواء"
+msgstr "Medication sale price"
+
+msgid "سعر بيع الدواء يجب أن يكون أكبر من صفر."
+msgstr "The medication sale price must be greater than zero."
+
+msgid "سم"
+msgstr "cm"
+
+msgid "سياسة تسعير الأدوية"
+msgstr "Medication pricing policy"
+
+msgid "سيتم إنشاء الموعد وربطه بالتحويل تلقائياً. لا يمكن تغيير المريض أو الطبيب أو التخصص من هذه الصفحة."
+msgstr "The appointment will be created and linked to the referral automatically. The patient, doctor, and specialty cannot be changed from this page."
+
+msgid "سيتم تسجيل الموعد كملغى بعد تأكيد العملية."
+msgstr "The appointment will be marked as cancelled after confirmation."
+
+msgid "سيظهر التوزيع عند تسجيل مواعيد."
+msgstr "The distribution will appear when appointments are recorded."
+
+msgid "سيظهر الرسم بعد تسجيل بيانات فعلية."
+msgstr "The chart will appear after real records are available."
+
+msgid "سيظهر المخطط عند تسجيل مواعيد خلال آخر 7 أيام."
+msgstr "The chart will appear when appointments are recorded in the last 7 days."
+
+msgid "سيظهر المخطط عند توفر بيانات فعلية خلال آخر 7 أيام."
+msgstr "The chart will appear when actual data is available for the last 7 days."
+
+msgid "صرف"
+msgstr "Disbursement"
+
+msgid "صرف الأدوية متاح للصيدلي أو مدير النظام فقط."
+msgstr "Medication dispensing is available only to pharmacists or system administrators."
+
+msgid "صرف دواء: %(medication_name)s (وصفة #%(prescription_id)s)"
+msgstr "Medication dispensing: %(medication_name)s (prescription #%(prescription_id)s)"
+
+msgid "صرف دوائي"
+msgstr "Medication dispensing"
+
+msgid "صفحات المستخدمين"
+msgstr "User pages"
+
+msgid "صفحة"
+msgstr "Page"
+
+msgid "صفحة %(current)s من %(total)s"
+msgstr "Page %(current)s of %(total)s"
+
+msgid "صفحة %(number)s من %(total)s"
+msgstr "Page %(number)s of %(total)s"
+
+msgid "صلاحية الرمز %(minutes)s دقائق من وقت إصدار هذه الرسالة."
+msgstr "The code is valid for %(minutes)s minutes from the time this message was issued."
+
+msgid "صلاحية الرمز %(minutes)s دقائق."
+msgstr "The code is valid for %(minutes)s minutes."
+
+msgid "ضغط الدم"
+msgstr "Blood pressure"
+
+msgid "طارئ"
+msgstr "Emergency"
+
+msgid "طارئ جداً"
+msgstr "Stat"
+
+msgid "طارئة"
+msgstr "Emergency"
+
+msgid "طباعة"
+msgstr "Print"
+
+msgid "طباعة التقرير"
+msgstr "Print report"
+
+msgid "طبقي محوري"
+msgstr "CT scan"
+
+msgid "طريقة الاستخدام"
+msgstr "Route of administration"
+
+msgid "طريقة الدفع المحددة غير مدعومة."
+msgstr "The selected payment method is not supported."
+
+msgid "طلب"
+msgstr "Request"
+
+msgid "طلب #"
+msgstr "Order #"
+
+msgid "طلب أشعة"
+msgstr "Request imaging"
+
+msgid "طلب أشعة جديد"
+msgstr "New imaging request"
+
+msgid "طلب استعادة كلمة المرور"
+msgstr "Request password reset"
+
+msgid "طلب استعادة كلمة المرور | مركزنا الطبي"
+msgstr "Password Reset Request | Our Medical Center"
+
+msgid "طلب الشراء"
+msgstr "Purchase order"
+
+msgid "طلب الشراء فارغ ولا يمكن استلامه."
+msgstr "The purchase order is empty and cannot be received."
+
+msgid "طلب المختبر #"
+msgstr "Lab order #"
+
+msgid "طلب المختبر ملغى مسبقاً."
+msgstr "The laboratory request has already been cancelled."
+
+msgid "طلب تحاليل"
+msgstr "Request laboratory tests"
+
+msgid "طلب تحاليل جديد"
+msgstr "New test request"
+
+msgid "طلب رمز جديد"
+msgstr "Request a new code"
+
+msgid "طلب شراء جديد"
+msgstr "New purchase order"
+
+msgid "طلب مختبر للمريض %(name)s"
+msgstr "Laboratory order for patient %(name)s"
+
+msgid "طلب معلومات إضافية"
+msgstr "Request additional information"
+
+msgid "طلب معلومات إضافية —"
+msgstr "Request additional information —"
+
+msgid "طلب معلومات إضافية — %(patient)s"
+msgstr "Request additional information — %(patient)s"
+
+msgid "طلبات الأشعة | المركز الطبي"
+msgstr "Imaging requests | Medical Center"
+
+msgid "طلبات الأشعة والتصوير"
+msgstr "Radiology and imaging requests"
+
+msgid "طلبات الشراء الصيدلية"
+msgstr "Pharmacy purchase orders"
+
+msgid "طلبات الشراء بانتظار الاستلام"
+msgstr "Purchase orders awaiting receipt"
+
+msgid "طلبات القسم"
+msgstr "Department orders"
+
+msgid "طلبات المختبر"
+msgstr "Laboratory orders"
+
+msgid "طلبات المختبر خلال آخر 7 أيام"
+msgstr "Laboratory orders during the last 7 days"
+
+msgid "طلبات المختبر قيد العمل"
+msgstr "Laboratory orders in progress"
+
+msgid "طلبات تنتظر اعتماد النتائج"
+msgstr "Orders awaiting result approval"
+
+msgid "طلبات شراء الصيدلية"
+msgstr "Pharmacy purchase orders"
+
+msgid "عاجل"
+msgstr "Urgent"
+
+msgid "عاجلة"
+msgstr "Urgent"
+
+msgid "عادي"
+msgstr "Routine"
+
+msgid "عادية"
+msgstr "Routine"
+
+msgid "عام"
+msgstr "General"
+
+msgid "عدد الفواتير"
+msgstr "Invoice count"
+
+msgid "عدد المرضى المميّزين الذين لهم مواعيد معك"
+msgstr "Number of distinct patients with appointments with you"
+
+msgid "عرض"
+msgstr "View"
+
+msgid "عرض / طباعة التقرير المخبري"
+msgstr "View / print laboratory report"
+
+msgid "عرض التفاصيل"
+msgstr "View details"
+
+msgid "عرض التقرير"
+msgstr "View report"
+
+msgid "عرض الطلبات"
+msgstr "View orders"
+
+msgid "عرض الكل"
+msgstr "View all"
+
+msgid "عرض الملف"
+msgstr "View record"
+
+msgid "عرض الملف الأساسي للمريض"
+msgstr "View the patient’s basic record"
+
+msgid "عرض المواعيد المجدولة وحالاتها"
+msgstr "View scheduled appointments and their statuses"
+
+msgid "عملية الصرف مرتبطة مسبقاً بفاتورة لمريض أو زيارة مختلفة."
+msgstr "This dispense operation is already linked to an invoice for a different patient or visit."
+
+msgid "عناصر الفاتورة"
+msgstr "Invoice items"
+
+msgid "غير محدد"
+msgstr "Not specified"
+
+msgid "غير مدفوعة"
+msgstr "Unpaid"
+
+msgid "غير مسجل"
+msgstr "Not registered"
+
+msgid "غير مسددة"
+msgstr "Unpaid"
+
+msgid "غير مصرَّح لك بالوصول إلى هذه الصفحة."
+msgstr "You are not authorized to access this page."
+
+msgid "غير مصرَّح — 403"
+msgstr "Access denied — 403"
+
+msgid "غير معتمدة"
+msgstr "Not approved"
+
+msgid "فائتة"
+msgstr "Missed"
+
+msgid "فاتورة"
+msgstr "Invoice"
+
+msgid "فاتورة "
+msgstr "Invoice "
+
+msgid "فاتورة جديدة"
+msgstr "New invoice"
+
+msgid "فاتورة — "
+msgstr "Invoice — "
+
+msgid "فتح الزيارة"
+msgstr "Open visit"
+
+msgid "فتح القائمة الجانبية"
+msgstr "Open sidebar"
+
+msgid "فتح الوردية"
+msgstr "Open shift"
+
+msgid "فتح طلبات المختبر"
+msgstr "Open laboratory orders"
+
+msgid "فتح قائمة المتابعات"
+msgstr "Open the follow-up list"
+
+msgid "فتح ملف المريض"
+msgstr "Open patient record"
+
+msgid "فتح وردية"
+msgstr "Open shift"
+
+msgid "فتح وردية صندوق"
+msgstr "Open cash shift"
+
+msgid "فتح وردية صندوق جديدة"
+msgstr "Open a new cash shift"
+
+msgid "فتحت بواسطة "
+msgstr "Opened by "
+
+msgid "فعال"
+msgstr "Active"
+
+msgid "فعالة"
+msgstr "Active"
+
+msgid "فني الأشعة"
+msgstr "Radiology Technician"
+
+msgid "فني المختبر"
+msgstr "Laboratory Technician"
+
+msgid "فواتير المرضى"
+msgstr "Patient invoices"
+
+msgid "فواتير غير مسدَّدة"
+msgstr "Unpaid invoices"
+
+msgid "فوترة"
+msgstr "Billing"
+
+msgid "قائمة الأسعار"
+msgstr "Price list"
+
+msgid "قائمة الإشعارات"
+msgstr "Notification list"
+
+msgid "قائمة الانتظار"
+msgstr "Waiting queue"
+
+msgid "قائمة الانتظار فارغة حالياً"
+msgstr "The waiting queue is currently empty"
+
+msgid "قائمة التحويلات"
+msgstr "Referral list"
+
+msgid "قائمة الزيارات"
+msgstr "Visit list"
+
+msgid "قائمة الطلبات"
+msgstr "Order list"
+
+msgid "قائمة الفواتير"
+msgstr "Invoice list"
+
+msgid "قائمة المتابعات"
+msgstr "Follow-up list"
+
+msgid "قائمة المرضى"
+msgstr "Patient list"
+
+msgid "قائمة المرضى المنتظرين"
+msgstr "Waiting patients"
+
+msgid "قائمة المواعيد"
+msgstr "Appointment list"
+
+msgid "قائمة الموظفين"
+msgstr "Staff list"
+
+msgid "قبض"
+msgstr "Receipt"
+
+msgid "قبول"
+msgstr "Accept"
+
+msgid "قيد الانتظار"
+msgstr "Pending"
+
+msgid "قيد التحليل"
+msgstr "In analysis"
+
+msgid "قيد التنفيذ"
+msgstr "In progress"
+
+msgid "قيد الصرف"
+msgstr "Awaiting dispensing"
+
+msgid "قيمة %(field_name)s تتجاوز الدقة أو المجال المالي المسموح."
+msgstr "The value of %(field_name)s exceeds the permitted financial precision or range."
+
+msgid "قيمة %(field_name)s غير صحيحة."
+msgstr "The value of %(field_name)s is invalid."
+
+msgid "قيمة %(field_name)s يجب أن تكون عدداً صحيحاً ضمن المجال المسموح."
+msgstr "The value of %(field_name)s must be an integer within the permitted range."
+
+msgid "قيمة %(field_name)s يجب أن تكون موجبة وصالحة."
+msgstr "The value of %(field_name)s must be positive and valid."
+
+msgid "قيمة الذمة"
+msgstr "Balance value"
+
+msgid "قيمة المصروف"
+msgstr "Expense amount"
+
+msgid "قيمة المصروف غير صحيحة أو تتجاوز رصيد الصندوق المتوقع."
+msgstr "The expense amount is invalid or exceeds the expected cash drawer balance."
+
+msgid "كغ"
+msgstr "kg"
+
+msgid "كل الورديات"
+msgstr "All shifts"
+
+msgid "كلمة المرور"
+msgstr "Password"
+
+msgid "كلمة المرور الجديدة"
+msgstr "New password"
+
+msgid "كلمة المرور الحالية"
+msgstr "Current password"
+
+msgid "كلمة مرورك الجديدة فعّالة الآن ويمكنك استخدامها في المرة القادمة التي تسجّل فيها الدخول."
+msgstr "Your new password is now active and can be used the next time you sign in."
+
+msgid "كمية الصرف"
+msgstr "Dispensed quantity"
+
+msgid "كمية الوصفة"
+msgstr "Prescription quantity"
+
+msgid "كمية طلب الشراء"
+msgstr "Purchase order quantity"
+
+msgid "لإنشاء ملف طبيب فعلي بعد إنشاء الحساب هنا، استخدم"
+msgstr "To create an actual doctor profile after creating the account here, use"
+
+msgid "لا تشارك الرمز مع أي شخص."
+msgstr "Do not share this code with anyone."
+
+msgid "لا تشارك هذا الرمز مع أي شخص، بما في ذلك موظفو المركز."
+msgstr "Do not share this code with anyone, including center staff."
+
+msgid "لا تملك صلاحية إنشاء حساب بدور مدير النظام."
+msgstr "You are not authorized to create an account with the System Administrator role."
+
+msgid "لا تملك صلاحية الوصول إلى طلب الأشعة هذا."
+msgstr "You do not have permission to access this radiology request."
+
+msgid "لا تملك صلاحية الوصول إلى هذه الصفحة وفق دورك الحالي في النظام."
+msgstr "You do not have permission to access this page with your current system role."
+
+msgid "لا تملك صلاحية تنفيذ انتقال الحالة المطلوب."
+msgstr "You do not have permission to perform the requested state transition."
+
+msgid "لا تملك صلاحية تنفيذ هذا الانتقال في حالة هذا التحويل تحديداً."
+msgstr "You do not have permission to perform this transition for this referral."
+
+msgid "لا تملك صلاحية تنفيذ هذه العملية."
+msgstr "You do not have permission to perform this operation."
+
+msgid "لا تملك صلاحية جدولة هذا التحويل."
+msgstr "You do not have permission to schedule this referral."
+
+msgid "لا تملك صلاحية رفع مرفق لهذا الطلب."
+msgstr "You do not have permission to upload an attachment for this request."
+
+msgid "لا تملك صلاحية عرض رحلة هذا المريض."
+msgstr "You do not have permission to view this patient journey."
+
+msgid "لا تملك صلاحية عرض متابعة هذا المريض."
+msgstr "You do not have permission to view this patient’s follow-ups."
+
+msgid "لا تملك صلاحية عرض ملفات المرضى."
+msgstr "You do not have permission to view patient records."
+
+msgid "لا تملك صلاحية منح دور مدير النظام."
+msgstr "You are not authorized to assign the System Administrator role."
+
+msgid "لا توجد أدوية تحت حد إعادة الطلب."
+msgstr "No medications are below the reorder threshold."
+
+msgid "لا توجد أدوية فعالة."
+msgstr "No active medications."
+
+msgid "لا توجد أدوية مسجلة بعد. يمكن إضافتها من لوحة الإدارة."
+msgstr "No medications have been registered yet. They can be added from the administration panel."
+
+msgid "لا توجد أنشطة بعد"
+msgstr "No activity yet"
+
+msgid "لا توجد إحصاءات متاحة لعرضها لدورك الحالي."
+msgstr "No statistics are available for your current role."
+
+msgid "لا توجد إشعارات حالياً"
+msgstr "There are no notifications at this time"
+
+msgid "لا توجد بنود."
+msgstr "No items."
+
+msgid "لا توجد بيانات كافية لعرض التوزيع حالياً."
+msgstr "There is not enough data to display this distribution yet."
+
+msgid "لا توجد بيانات مسجلة خلال هذه الفترة"
+msgstr "No data has been recorded during this period"
+
+msgid "لا توجد تحاليل ضمن هذا الطلب."
+msgstr "There are no tests in this order."
+
+msgid "لا توجد تحاليل في هذا الطلب."
+msgstr "No tests are included in this order."
+
+msgid "لا توجد تحويلات لعرضها حالياً."
+msgstr "There are no referrals to display at this time."
+
+msgid "لا توجد تخصصات مسجَّلة بعد."
+msgstr "No specialties have been registered yet."
+
+msgid "لا توجد تشغيلات مسجلة."
+msgstr "No batches have been recorded."
+
+msgid "لا توجد حالات نشطة لعرضها الآن."
+msgstr "There are no active cases to display right now."
+
+msgid "لا توجد حركات لهذه الوردية."
+msgstr "No transactions for this shift."
+
+msgid "لا توجد حسابات موظفين حالياً"
+msgstr "There are currently no staff accounts."
+
+msgid "لا توجد دفعات بعد."
+msgstr "No payments yet."
+
+msgid "لا توجد ذمم موردين. تظهر الذمم بعد استلام طلب شراء."
+msgstr "No supplier balances. Balances appear after a purchase order is received."
+
+msgid "لا توجد زيارات مسجَّلة لهذا المريض بعد"
+msgstr "No visits have been recorded for this patient yet"
+
+msgid "لا توجد سجلات للعرض"
+msgstr "There are no records to display"
+
+msgid "لا توجد سجلات متابعة مسجلة لهذا المريض."
+msgstr "No follow-up records have been recorded for this patient."
+
+msgid "لا توجد طلبات أشعة حالياً."
+msgstr "There are no imaging requests at this time."
+
+msgid "لا توجد طلبات بانتظار الاستلام."
+msgstr "No purchase orders are awaiting receipt."
+
+msgid "لا توجد طلبات تحاليل مرتبطة بهذا المريض ضمن صلاحيات حسابك."
+msgstr "There are no laboratory orders for this patient within your account permissions."
+
+msgid "لا توجد طلبات شراء."
+msgstr "No purchase orders found."
+
+msgid "لا توجد طلبات مخبرية حالياً."
+msgstr "There are currently no laboratory orders."
+
+msgid "لا توجد عناصر"
+msgstr "No items"
+
+msgid "لا توجد عناصر بعد."
+msgstr "No items yet."
+
+msgid "لا توجد عيادات"
+msgstr "No clinics available"
+
+msgid "لا توجد عيادات مسجَّلة بعد."
+msgstr "No clinics have been registered yet."
+
+msgid "لا توجد فواتير بعد"
+msgstr "No invoices yet"
+
+msgid "لا توجد فواتير بعد."
+msgstr "No invoices yet."
+
+msgid "لا توجد فواتير لعرضها حالياً."
+msgstr "There are currently no invoices to display."
+
+msgid "لا توجد قياسات تمريضية مسجلة لهذه الزيارة."
+msgstr "No nursing measurements have been recorded for this visit."
+
+msgid "لا توجد متابعات تطابق طريقة العرض المحددة."
+msgstr "No follow-ups match the selected view."
+
+msgid "لا توجد متابعات حالياً"
+msgstr "There are no follow-ups at this time"
+
+msgid "لا توجد متابعات مستحقة اليوم."
+msgstr "No follow-ups are due today."
+
+msgid "لا توجد مصروفات."
+msgstr "No expenses."
+
+msgid "لا توجد ملاحظات فعلية مسجلة في المتابعات."
+msgstr "No clinical notes have been recorded in the follow-ups."
+
+msgid "لا توجد ملفات تمريض."
+msgstr "No nursing profiles have been registered."
+
+msgid "لا توجد مواعيد بعد"
+msgstr "No appointments yet"
+
+msgid "لا توجد مواعيد في هذه الفترة"
+msgstr "No appointments in this period"
+
+msgid "لا توجد مواعيد قادمة حالياً."
+msgstr "There are no upcoming appointments at this time."
+
+msgid "لا توجد مواعيد قادمة في العيادات المسندة إليك."
+msgstr "There are no upcoming appointments in the clinics assigned to you."
+
+msgid "لا توجد مواعيد لعرضها حالياً"
+msgstr "There are no appointments to display at this time"
+
+msgid "لا توجد مواعيد للعيادات بعد"
+msgstr "There are no clinic appointments yet."
+
+msgid "لا توجد مواعيد مسجلة لهذا اليوم."
+msgstr "No appointments are scheduled for today."
+
+msgid "لا توجد نتائج مطابقة لبحثك."
+msgstr "No results match your search."
+
+msgid "لا توجد ورديات مسجلة."
+msgstr "No shifts have been recorded."
+
+msgid "لا توجد وردية صندوق مفتوحة. افتح وردية قبل تسجيل التسوية."
+msgstr "No cash shift is open. Open a shift before recording a settlement."
+
+msgid "لا توجد وصفات مسجلة."
+msgstr "No prescriptions have been recorded."
+
+msgid "لا يمكن إدخال نتيجة قبل سحب العينة أو بعد إلغاء الطلب."
+msgstr "A result cannot be entered before sample collection or after the request is cancelled."
+
+msgid "لا يمكن إدخال نتيجة لطلب ملغى."
+msgstr "A result cannot be entered for a cancelled order."
+
+msgid "لا يمكن إضافة عناصر إلى فاتورة ملغاة."
+msgstr "Items cannot be added to a cancelled invoice."
+
+msgid "لا يمكن إضافة مخزون لدواء غير فعال."
+msgstr "Stock cannot be added for an inactive medication."
+
+msgid "لا يمكن إلغاء الطلب بعد تسجيل سحب العينة أو بدء التحليل."
+msgstr "The request cannot be cancelled after sample collection has been recorded or analysis has started."
+
+msgid "لا يمكن إلغاء طلب مكتمل أو ملغى."
+msgstr "A completed or cancelled request cannot be cancelled."
+
+msgid "لا يمكن إلغاء طلب يحتوي على نتائج مدخلة أو معتمدة."
+msgstr "A request containing entered or approved results cannot be cancelled."
+
+msgid "لا يمكن إنشاء ذمة مورد قبل استلام طلب الشراء بالكامل."
+msgstr "A supplier payable cannot be created before the purchase order has been fully received."
+
+msgid "لا يمكن استلام طلب شراء ليس في حالة مسودة."
+msgstr "Only a draft purchase order can be received."
+
+msgid "لا يمكن اعتماد نتيجة قبل تسجيل سحب العينة أو بعد إلغاء الطلب."
+msgstr "A result cannot be verified before the sample is collected or after the order has been cancelled."
+
+msgid "لا يمكن الإلغاء إذا بدأ سحب العينة أو وُجدت دفعة مالية فعالة."
+msgstr "Cancellation is unavailable after specimen collection has started or an effective payment exists."
+
+msgid "لا يمكن الانتقال من الحالة '%(status)s' إلى '%(to_status)s' — غير مسموح وفق قواعد العمل."
+msgstr "Transition from state '%(status)s' to '%(to_status)s' is not permitted by the business rules."
+
+msgid "لا يمكن بدء هذا الطلب من حالته الحالية."
+msgstr "This request cannot be started from its current state."
+
+msgid "لا يمكن تسجيل الوصول لموعد ملغى أو منتهٍ أو لم يحضر صاحبه."
+msgstr "Arrival cannot be registered for a cancelled, expired, or no-show appointment."
+
+msgid "لا يمكن تسجيل دفعة على فاتورة ملغاة."
+msgstr "A payment cannot be recorded against a cancelled invoice."
+
+msgid "لا يمكن تسجيل سحب العينة إلا للطلب الذي ينتظر السحب."
+msgstr "Sample collection can only be recorded for a request awaiting collection."
+
+msgid "لا يمكن تسجيل مصروف على وردية مغلقة."
+msgstr "An expense cannot be recorded against a closed shift."
+
+msgid "لا يمكن تسوية ذمة طلب شراء غير مستلم."
+msgstr "A payable for a purchase order that has not been received cannot be settled."
+
+msgid "لا يمكن تعديل الفرز بعد دخول المريض للمعاينة."
+msgstr "Triage cannot be changed after the patient has entered the consultation."
+
+msgid "لا يمكن تكرار الدواء نفسه في الوصفة."
+msgstr "The same medication cannot appear more than once in a prescription."
+
+msgid "لا يمكن تكرار الدواء نفسه في طلب الشراء الواحد."
+msgstr "The same medication cannot appear more than once in a purchase order."
+
+msgid "لا يمكن جدولة موعد إلا لتحويل مقبول."
+msgstr "An appointment can only be scheduled for an accepted referral."
+
+msgid "لا يمكن جدولة موعد بتاريخ سابق."
+msgstr "An appointment cannot be scheduled for a past date."
+
+msgid "لا يمكن صرف وصفة ملغاة."
+msgstr "A cancelled prescription cannot be dispensed."
+
+msgid "لا يمكن طلب تشغيلة منتهية أو تنتهي اليوم."
+msgstr "A batch that has expired or expires today cannot be ordered."
+
+msgid "لا يمكنك اعتماد طلب أشعة غير مسند إليك."
+msgstr "You cannot approve a radiology request that is not assigned to you."
+
+msgid "لا يمكنك تعطيل حسابك الحالي."
+msgstr "You cannot deactivate your own account."
+
+msgid "لا يوجد أطباء مسجَّلون بعد."
+msgstr "No doctors have been registered yet."
+
+msgid "لا يوجد إجراء"
+msgstr "No action"
+
+msgid "لا يوجد تغيير صالح لتطبيقه."
+msgstr "There is no valid change to apply."
+
+msgid "لا يوجد سجل تغييرات بعد."
+msgstr "No changes have been recorded yet."
+
+msgid "لا يوجد مرضى مسجلون بعد"
+msgstr "No patients have been registered yet."
+
+msgid "لا يوجد مرضى مسجَّلون بعد."
+msgstr "No patients have been registered yet."
+
+msgid "لا يوجد ملف مرفق لطلب الأشعة هذا."
+msgstr "No file is attached to this radiology request."
+
+msgid "لا يوجد نشاط مسجل بعد."
+msgstr "No activity has been recorded yet."
+
+msgid "لديك موعد جديد مع %(patient_name)s بتاريخ %(date)s الساعة %(start_time)s."
+msgstr "You have a new appointment with %(patient_name)s on %(date)s at %(start_time)s."
+
+msgid "للفاتورة رقم "
+msgstr "For invoice number "
+
+msgid "لم تتم إضافة تحاليل بعد. يمكن للمدير إضافة دليل التحاليل."
+msgstr "No tests have been added yet. An administrator can add tests to the catalog."
+
+msgid "لم تسجل"
+msgstr "Not entered"
+
+msgid "لم تسجل أي تسوية بعد."
+msgstr "No settlements have been recorded yet."
+
+msgid "لم تسجل زيارات بعد."
+msgstr "No visits have been recorded yet."
+
+msgid "لم تُدخل بعد"
+msgstr "Not entered yet"
+
+msgid "لم يتم تحديد سعر بيع صالح لهذا الدواء؛ يجب على الإدارة ضبط السعر قبل الصرف."
+msgstr "No valid selling price is set for this medication. Management must configure a price before it can be dispensed."
+
+msgid "لم يحضر"
+msgstr "No-show"
+
+msgid "لم يُرسَل بعد"
+msgstr "Not sent yet"
+
+msgid "لم يُسجل بعد"
+msgstr "Not recorded yet"
+
+msgid "لوحة الاستقبال"
+msgstr "Reception dashboard"
+
+msgid "لوحة التحكم"
+msgstr "Dashboard"
+
+msgid "لوحة التمريض"
+msgstr "Nursing dashboard"
+
+msgid "لوحة الصيدلية"
+msgstr "Pharmacy dashboard"
+
+msgid "لوحة الطبيب"
+msgstr "Doctor dashboard"
+
+msgid "لوحة المؤشرات الرئيسية"
+msgstr "Key performance indicators"
+
+msgid "لوحة المتابعة"
+msgstr "Follow-up dashboard"
+
+msgid "لوحة المحاسبة"
+msgstr "Accounting dashboard"
+
+msgid "لوحة المختبر"
+msgstr "Laboratory dashboard"
+
+msgid "لوحة متابعة المواعيد ضمن العيادات المسندة إلى حسابك."
+msgstr "Appointment follow-up dashboard for the clinics assigned to your account."
+
+msgid "لوحة مدير النظام"
+msgstr "System Administrator dashboard"
+
+msgid "مؤشر إنجاز مواعيد اليوم"
+msgstr "Today's appointment completion indicator"
+
+msgid "مؤكَّد"
+msgstr "Confirmed"
+
+msgid "ما هي المعلومات الإضافية المطلوبة؟"
+msgstr "What additional information is required?"
+
+msgid "مبلغ التسوية"
+msgstr "Settlement amount"
+
+msgid "مبلغ التسوية يتجاوز المتبقي على المورد (%(balance_due)s)."
+msgstr "The settlement amount exceeds the amount remaining due to the supplier (%(balance_due)s)."
+
+msgid "مبلغ الدفعة"
+msgstr "Payment amount"
+
+msgid "مبلغ تسوية المورد"
+msgstr "Supplier settlement amount"
+
+msgid "متأخرة"
+msgstr "Overdue"
+
+msgid "متابعات اليوم"
+msgstr "Today’s follow-ups"
+
+msgid "متابعات تتطلب الانتباه"
+msgstr "Follow-ups requiring attention"
+
+msgid "متابعات قيد الانتظار مرتبطة بزياراتك"
+msgstr "Pending follow-ups linked to your visits"
+
+msgid "متابعات متأخرة"
+msgstr "Overdue follow-ups"
+
+msgid "متابعات مطلوبة"
+msgstr "Required follow-ups"
+
+msgid "متابعة"
+msgstr "Follow-up"
+
+msgid "متابعة الحجوزات"
+msgstr "Appointment management"
+
+msgid "متابعة الحجوزات ومواعيد الزيارات ضمن صلاحيات حسابك."
+msgstr "Manage bookings and visit appointments within your account permissions."
+
+msgid "متابعة الملف الطبي"
+msgstr "Review medical record"
+
+msgid "متابعة بنود الوصفات والكميات المطلوبة والمصروفة"
+msgstr "Track prescription items and requested and dispensed quantities"
+
+msgid "متابعة ذمم الموردين"
+msgstr "Track supplier balances"
+
+msgid "متابعة رحلة المريض"
+msgstr "Follow the patient journey"
+
+msgid "متابعة طلبات التحاليل وحالاتها"
+msgstr "Track laboratory requests and their statuses"
+
+msgid "متابعة طلبات التصوير وحالات تنفيذها وتقاريرها من مكان واحد."
+msgstr "Track imaging requests, their progress, and reports in one place."
+
+msgid "متابعة فواتير المرضى والأرصدة وحالة السداد"
+msgstr "Track patient invoices, balances, and payment status"
+
+msgid "متابعة للمريض %(name)s بتاريخ %(date)s"
+msgstr "Follow-up for patient %(name)s scheduled on %(date)s"
+
+msgid "متابعة مستمرة"
+msgstr "Ongoing follow-up"
+
+msgid "متابعة منظمة وآمنة للحركات والأرصدة المالية"
+msgstr "Organized, secure tracking of financial transactions and balances"
+
+msgid "متابعة مواعيد المرضى والاطمئنان على استكمال الرعاية"
+msgstr "Monitor patient appointments and ensure continuity of care"
+
+msgid "متابعة وصول المرضى وحالة الانتظار وإجراءات الفرز والمعاينة"
+msgstr "Track patient arrivals, waiting status, triage, and consultations"
+
+msgid "متصل"
+msgstr "Online"
+
+msgid "متوقف"
+msgstr "Inactive"
+
+msgid "مجدول"
+msgstr "Scheduled"
+
+msgid "محتوى الملف لا يطابق امتداده أو أن نوع الملف غير مدعوم."
+msgstr "The file content does not match its extension, or the file type is unsupported."
+
+msgid "مخطط يوضح اتجاه القيم المسجلة خلال الفترة المحددة."
+msgstr "A chart showing the trend of recorded values during the selected period."
+
+msgid "مدفوعة بالكامل"
+msgstr "Paid in full"
+
+msgid "مدفوعة جزئياً"
+msgstr "Partially paid"
+
+msgid "مدير النظام"
+msgstr "System Administrator"
+
+msgid "مراجعة أسعار البيع المعتمدة لكل دواء"
+msgstr "Review the approved sale prices for each medication"
+
+msgid "مراجعة بيانات الدفعة قبل تأكيد الإلغاء"
+msgstr "Review payment details before confirming the void"
+
+msgid "مراجعة حسابات طاقم المركز وحالة تفعيلها. إنشاء الحسابات متاح لمدير النظام فقط."
+msgstr "Review staff accounts and their activation status. Only the system administrator can create accounts."
+
+msgid "مرحباً"
+msgstr "Welcome"
+
+msgid "مرحباً %(name)s,"
+msgstr "Hello %(name)s,"
+
+msgid "مرحباً %(name)s،"
+msgstr "Hello %(name)s,"
+
+msgid "مرحباً بك في لوحة التحكم"
+msgstr "Welcome to the dashboard"
+
+msgid "مرحباً بك في مركزك الطبي"
+msgstr "Welcome to your medical center"
+
+msgid "مرحباً بك في ملفك الصحي"
+msgstr "Welcome to your health record"
+
+msgid "مرضى لديهم موعد اليوم"
+msgstr "Patients with an appointment today"
+
+msgid "مرفوض"
+msgstr "Declined"
+
+msgid "مركز الإشعارات"
+msgstr "Notification center"
+
+msgid "مركزنا الطبي"
+msgstr "Medical Center"
+
+msgid "مركزنا الطبي - نظام إدارة المركز الطبي"
+msgstr "Medical Center - Medical Center Management System"
+
+msgid "مركزنا الطبي · الاستقبال"
+msgstr "Medical Center · Reception"
+
+msgid "مركزنا الطبي · تنظيم استقبال المرضى"
+msgstr "Medical Center · Patient reception management"
+
+msgid "مركزنا الطبي — الرئيسية"
+msgstr "Medical Center — Home"
+
+msgid "مريض"
+msgstr "Patient"
+
+msgid "مساحة المحاسبة"
+msgstr "Accounting workspace"
+
+msgid "مساحة المختبر"
+msgstr "Laboratory workspace"
+
+msgid "مسار التنقل"
+msgstr "Breadcrumb navigation"
+
+msgid "مستعجل"
+msgstr "Urgent"
+
+msgid "مستلمة بالكامل"
+msgstr "Fully received"
+
+msgid "مسددة بالكامل"
+msgstr "Settled in full"
+
+msgid "مسددة جزئياً"
+msgstr "Partially settled"
+
+msgid "مسودة"
+msgstr "Draft"
+
+msgid "مسوَّدة"
+msgstr "Draft"
+
+msgid "مصروف: %(description)s"
+msgstr "Expense: %(description)s"
+
+msgid "مصروفة بالكامل"
+msgstr "Fully dispensed"
+
+msgid "مصروفة جزئياً"
+msgstr "Partially dispensed"
+
+msgid "مضت"
+msgstr "ago"
+
+msgid "مطلوب"
+msgstr "Requested"
+
+msgid "معدل النبض"
+msgstr "Pulse rate"
+
+msgid "معدل النبض خارج النطاق المنطقي."
+msgstr "Pulse rate is outside the expected range."
+
+msgid "معطّل"
+msgstr "Inactive"
+
+msgid "معطّلة"
+msgstr "Inactive"
+
+msgid "معلومات إضافية مطلوبة:"
+msgstr "Additional information requested:"
+
+msgid "معلومات إضافية مطلوبة: %(details)s"
+msgstr "Additional information requested: %(details)s"
+
+msgid "معلومات التسجيل"
+msgstr "Registration information"
+
+msgid "مغلق"
+msgstr "Closed"
+
+msgid "مغلقة"
+msgstr "Closed"
+
+msgid "مفتاح منع التكرار غير صالح."
+msgstr "The idempotency key is invalid."
+
+msgid "مفتاح منع التكرار مستخدم مسبقاً لعملية دفع مختلفة."
+msgstr "The idempotency key has already been used for a different payment operation."
+
+msgid "مفتوح"
+msgstr "Open"
+
+msgid "مفتوحة"
+msgstr "Open"
+
+msgid "مفعّل"
+msgstr "Active"
+
+msgid "مقبول"
+msgstr "Accepted"
+
+msgid "مقروء"
+msgstr "Read"
+
+msgid "مكتمل"
+msgstr "Completed"
+
+msgid "ملء الشاشة"
+msgstr "Full screen"
+
+msgid "ملاحظات"
+msgstr "Notes"
+
+msgid "ملاحظات الطبيب"
+msgstr "Doctor’s notes"
+
+msgid "ملاحظات الفرز"
+msgstr "Triage notes"
+
+msgid "ملاحظات سريرية:"
+msgstr "Clinical notes:"
+
+msgid "ملاحظة الالتزام:"
+msgstr "Note adherence:"
+
+msgid "ملاحظة الالتزام: %(note)s"
+msgstr "Adherence note: %(note)s"
+
+msgid "ملخص الفواتير والتحصيلات المسجلة"
+msgstr "Summary of recorded invoices and collections"
+
+msgid "ملخص النشاط والإحصاءات"
+msgstr "Activity and statistics summary"
+
+msgid "ملخص يوم العمل"
+msgstr "Workday overview"
+
+msgid "ملغاة"
+msgstr "Voided"
+
+msgid "ملغاة: "
+msgstr "Voided: "
+
+msgid "ملغى"
+msgstr "Cancelled"
+
+msgid "ملف الفوترة"
+msgstr "Billing record"
+
+msgid "ملف المريض"
+msgstr "Patient record"
+
+msgid "ملف المريض —"
+msgstr "profile patient —"
+
+msgid "ملف المريض — %(patient)s"
+msgstr "Patient record — %(patient)s"
+
+msgid "ملفات التمريض"
+msgstr "Nursing records"
+
+msgid "ملفات المرضى"
+msgstr "Patient records"
+
+msgid "من"
+msgstr "of"
+
+msgid "من الفوترة محصّل"
+msgstr "Collected from billing"
+
+msgid "من قائمة الأطباء."
+msgstr "from the doctors list."
+
+msgid "منتهٍ"
+msgstr "Completed"
+
+msgid "منتهٍ من"
+msgstr "Completed by"
+
+msgid "منذ"
+msgstr "Since"
+
+msgid "مواعيد آخر 7 أيام"
+msgstr "Appointments in the last 7 days"
+
+msgid "مواعيد الأسبوع"
+msgstr "Appointments this week"
+
+msgid "مواعيد العيادات القادمة"
+msgstr "Upcoming clinic appointments"
+
+msgid "مواعيد العيادات خلال آخر 7 أيام"
+msgstr "Clinic appointments over the last 7 days"
+
+msgid "مواعيد اليوم"
+msgstr "Today’s appointments"
+
+msgid "مواعيد اليوم في عياداتك"
+msgstr "Today’s appointments in your clinics"
+
+msgid "مواعيدي"
+msgstr "My appointments"
+
+msgid "مواعيدي القادمة"
+msgstr "My upcoming appointments"
+
+msgid "مواعيدي خلال آخر 7 أيام"
+msgstr "My appointments in the last 7 days"
+
+msgid "مورد"
+msgstr "Supplier"
+
+msgid "موضع التصوير"
+msgstr "Imaging body site"
+
+msgid "موضع التصوير والاستطباب السريري مطلوبان."
+msgstr "The imaging site and clinical indication are required."
+
+msgid "موظف الاستقبال"
+msgstr "Receptionist"
+
+msgid "موظف المتابعة"
+msgstr "Follow-up Coordinator"
+
+msgid "موعد"
+msgstr "Appointment"
+
+msgid "موعد ضمن جدول اليوم"
+msgstr "appointments on today's schedule"
+
+msgid "موعد في %(clinic)s للمريض %(name)s"
+msgstr "Appointment at %(clinic)s for patient %(name)s"
+
+msgid "موعد للمريض %(name)s"
+msgstr "Appointment for patient %(name)s"
+
+msgid "مُرسَل"
+msgstr "Sent"
+
+msgid "نتائج جزئية"
+msgstr "Partial results"
+
+msgid "نتائج معتمدة"
+msgstr "Approved results"
+
+msgid "نتمنى لك يوماً موفقاً في عملك."
+msgstr "We wish you a successful workday."
+
+msgid "نتيجة المتابعة"
+msgstr "Follow-up outcome"
+
+msgid "نسبة إتمام المواعيد خلال آخر 30 يوماً"
+msgstr "Appointment completion rate over the last 30 days"
+
+msgid "نسبة إتمام المواعيد في العيادات خلال آخر 30 يوماً"
+msgstr "Clinic appointment completion rate over the last 30 days"
+
+msgid "نسبة إكمال طلبات المختبر خلال آخر 30 يوماً"
+msgstr "Laboratory order completion rate over the last 30 days"
+
+msgid "نسبة إنجاز المتابعات خلال آخر 30 يوماً"
+msgstr "Follow-up completion rate over the last 30 days"
+
+msgid "نسبة التحصيل"
+msgstr "Collection rate"
+
+msgid "نسبة التحصيل %(percentage)s٪"
+msgstr "Collection rate %(percentage)s%"
+
+msgid "نسبة التحصيل من إجمالي الفواتير"
+msgstr "Collection rate of total invoiced amount"
+
+msgid "نسبة التحصيل من الفوترة"
+msgstr "Collection rate from billing"
+
+msgid "نسخة غير نهائية، توجد نتائج غير معتمدة"
+msgstr "Draft copy; some results have not been approved"
+
+msgid "نشط"
+msgstr "Active"
+
+msgid "نشطة"
+msgstr "Active"
+
+msgid "نظام إدارة المركز الطبي"
+msgstr "Medical Center Management System"
+
+msgid "نقداً"
+msgstr "Cash"
+
+msgid "نموذج الطلب"
+msgstr "Order form"
+
+msgid "نموذج المريض"
+msgstr "Patient form"
+
+msgid "نوع التصوير"
+msgstr "Imaging modality"
+
+msgid "هذا الأسبوع"
+msgstr "This week"
+
+msgid "هذا التقرير مستخرج من النظام. لا يُعد نهائياً للاستخدام الطبي إلا عند اعتماد جميع النتائج من صاحب الصلاحية وفق سياسة المركز."
+msgstr "This report is generated from the system. It is not final for medical use until all results are approved by an authorized person according to the center’s policy."
+
+msgid "هذا الحساب غير مفعَّل. راجع مدير النظام."
+msgstr "This account is inactive. Contact the system administrator."
+
+msgid "هذا الحساب مرتبط مسبقاً بملف تمريض آخر."
+msgstr "This account is already linked to another nursing profile."
+
+msgid "هذا الحساب مرتبط مسبقاً بملف طبيب آخر."
+msgstr "This account is already linked to another doctor profile."
+
+msgid "هذا حساب داخلي ضمن نظام المركز الطبي، ولا يمثل بوابة مرضى عامة."
+msgstr "This is an internal account within the medical center system, not a public patient portal."
+
+msgid "هذه الدفعة ملغاة مسبقاً."
+msgstr "This payment has already been cancelled."
+
+msgid "هذه العملية تتطلب POST."
+msgstr "This action requires POST."
+
+msgid "هذه العملية متاحة للمحاسب أو مدير النظام فقط."
+msgstr "This operation is available only to accountants or system administrators."
+
+msgid "هذه مساحتك الطبية، وتظهر فيها المواعيد والسجلات المرتبطة بملفك الوظيفي فقط."
+msgstr "This is your clinical workspace. It shows only appointments and records associated with your staff profile."
+
+msgid "هل أنت متأكد من إرسال هذا التحويل للمريض <strong>%(patient)s</strong> إلى تخصص <strong>%(specialty)s</strong>؟"
+msgstr "Are you sure you want to send this referral for patient <strong>%(patient)s</strong> to the <strong>%(specialty)s</strong> specialty?"
+
+msgid "هل أنت متأكد من إلغاء طلب المختبر؟"
+msgstr "Are you sure you want to cancel this laboratory order?"
+
+msgid "هل أنت متأكد من تعطيل هذا الحساب؟"
+msgstr "Are you sure you want to deactivate this account?"
+
+msgid "هل أنت متأكد من تفعيل هذا الحساب؟"
+msgstr "Are you sure you want to activate this account?"
+
+msgid "هل أنت متأكد من حذف التخصص «"
+msgstr "Are you sure you want to delete the specialty “"
+
+msgid "هل أنت متأكد من حذف التخصص «%(name)s»؟ هذا الإجراء لا يمكن التراجع عنه."
+msgstr "Are you sure you want to delete the “%(name)s” specialty? This action cannot be undone."
+
+msgid "وجدنا مريضاً/مرضى بنفس الاسم وتاريخ الميلاد مسجَّلين مسبقاً:"
+msgstr "We found existing patient record(s) with the same name and date of birth:"
+
+msgid "ورديات الصندوق"
+msgstr "Cashier shifts"
+
+msgid "وردية الصندوق #"
+msgstr "Cash shift #"
+
+msgid "وردية الصندوق مغلقة مسبقاً."
+msgstr "The cash shift is already closed."
+
+msgid "وصف المصروف"
+msgstr "Expense description"
+
+msgid "وصف المصروف مطلوب ويجب ألا يتجاوز 255 حرفاً."
+msgstr "The expense description is required and must not exceed 255 characters."
+
+msgid "وصف بند الفاتورة مطلوب ويجب ألا يتجاوز 255 حرفاً."
+msgstr "The invoice item description is required and must not exceed 255 characters."
+
+msgid "وصفة #"
+msgstr "Prescription #"
+
+msgid "وصلنا طلب لإعادة تعيين كلمة المرور لحسابك على نظام مركزنا الطبي."
+msgstr "We received a request to reset the password for your account in the Medical Center system."
+
+msgid "يجب أن تحتوي الوصفة على دواء واحد على الأقل."
+msgstr "A prescription must contain at least one medication."
+
+msgid "يجب أن تكون قيمة الضغط الانقباضي أكبر من الانبساطي."
+msgstr "The systolic blood pressure value must be greater than the diastolic value."
+
+msgid "يجب أن تكون مسجَّل دخولك كطبيب لإنشاء تحويل."
+msgstr "You must be signed in as a doctor to create a referral."
+
+msgid "يجب أن تكون نسبة تشبع الأكسجين بين 1 و100."
+msgstr "Oxygen saturation must be between 1 and 100."
+
+msgid "يجب أن يحتوي طلب الشراء على بند واحد على الأقل."
+msgstr "A purchase order must contain at least one line item."
+
+msgid "يجب أن يكون الطلب قيد التنفيذ قبل رفع المرفق."
+msgstr "The request must be in progress before an attachment can be uploaded."
+
+msgid "يجب أن يكون تاريخ الانتهاء في المستقبل."
+msgstr "The expiration date must be in the future."
+
+msgid "يجب أن يكون تاريخ انتهاء التشغيلة في المستقبل."
+msgstr "The batch expiry date must be in the future."
+
+msgid "يجب أن يكون سعر الوحدة أكبر من صفر."
+msgstr "The unit price must be greater than zero."
+
+msgid "يجب أن يكون مبلغ الدفعة أكبر من صفر."
+msgstr "The payment amount must be greater than zero."
+
+msgid "يجب أن يكون وقت النهاية بعد وقت البداية."
+msgstr "The end time must be later than the start time."
+
+msgid "يجب إدخال النتيجة أولاً، ولا يمكن اعتمادها أكثر من مرة."
+msgstr "The result must be entered first and cannot be approved more than once."
+
+msgid "يجب إدخال تقرير الأشعة قبل اعتماد النتيجة."
+msgstr "The radiology report must be entered before the result can be approved."
+
+msgid "يجب إدخال سبب إلغاء الدفعة."
+msgstr "A reason for cancelling the payment is required."
+
+msgid "يجب إدخال سبب إلغاء طلب الشراء."
+msgstr "A reason for cancelling the purchase order is required."
+
+msgid "يجب إدخال سبب إلغاء طلب المختبر."
+msgstr "A reason for cancelling the laboratory request is required."
+
+msgid "يجب إدخال قيمتي الضغط الانقباضي والانبساطي معاً."
+msgstr "Both systolic and diastolic blood pressure values must be entered."
+
+msgid "يجب إدخال كلا قيمتي ضغط الدم (الانقباضي والانبساطي) معاً."
+msgstr "Both blood pressure values (systolic and diastolic) must be entered together."
+
+msgid "يجب إدخال نتيجة التحليل."
+msgstr "A test result is required."
+
+msgid "يجب إسناد التحويل إلى طبيب قبل جدولة الموعد."
+msgstr "The referral must be assigned to a doctor before scheduling an appointment."
+
+msgid "يجب اختيار تاريخ انتهاء مستقبلي."
+msgstr "Select a future expiration date."
+
+msgid "يجب اختيار تخصص واحد على الأقل للطبيب."
+msgstr "Select at least one specialty for the doctor."
+
+msgid "يجب اختيار حساب مصنف بدور الطبيب."
+msgstr "Select an account assigned to the Doctor role."
+
+msgid "يجب اختيار حساب مصنف بدور ممرض."
+msgstr "Select an account assigned to the Nurse role."
+
+msgid "يجب اختيار عيادة مرتبطة بالطبيب المستقبِل ونشطة."
+msgstr "Select an active clinic associated with the receiving doctor."
+
+msgid "يجب بدء تنفيذ الطلب قبل إكماله."
+msgstr "The request must be started before it can be completed."
+
+msgid "يجب تسجيل سبب الرفض قبل رفض التحويل."
+msgstr "A reason must be recorded before declining the referral."
+
+msgid "يجب تسجيل سبب عدم الحضور عند اعتبار المتابعة فائتة."
+msgstr "A reason for non-attendance is required when a follow-up is marked as missed."
+
+msgid "يجب تسجيل سحب العينة قبل إدخال النتائج."
+msgstr "The specimen must be collected before entering results."
+
+msgid "يجب ذكر سبب الإلغاء."
+msgstr "A cancellation reason is required."
+
+msgid "يجب ربط طلب الطبيب بزيارة تخصه."
+msgstr "The doctor’s request must be linked to a visit belonging to that doctor."
+
+msgid "يجب على كل تطبيق فرعي تنفيذ _filter_queryset_for_user() حسب قواعد الوصول الخاصة به (راجع مصفوفة الصلاحيات في docs/ARCHITECTURE.md)."
+msgstr "Each child application must implement _filter_queryset_for_user() according to its own access rules (see the permissions matrix in docs/ARCHITECTURE.md)."
+
+msgid "يجب فتح وردية صندوق قبل تسوية ذمة المورد."
+msgstr "A cash shift must be open before settling a supplier payable."
+
+msgid "يجب كتابة تقرير العودة للطبيب المحوِّل قبل إكمال التحويل."
+msgstr "A return report for the referring doctor must be written before completing the referral."
+
+msgid "يحتاج معلومات إضافية"
+msgstr "Additional information required"
+
+msgid "يرجى إدخال تقرير الأشعة."
+msgstr "Please enter the radiology report."
+
+msgid "يرجى اختيار ملف صالح للرفع."
+msgstr "Please select a valid file to upload."
+
+msgid "يرجى المحاولة لاحقاً، أو"
+msgstr "Please try again later, or"
+
+msgid "يرجى مراجعة البيانات قبل الحفظ"
+msgstr "Please review the information before saving"
+
+msgid "يرجى مراجعة بيانات الفرز."
+msgstr "Please review the triage details."
+
+msgid "يرجى مراجعة بيانات الموعد وإدخال سبب الإلغاء قبل التأكيد."
+msgstr "Please review the appointment details and enter a cancellation reason before confirming."
+
+msgid "يمثل الجزء الملون نسبة المواعيد المكتملة من إجمالي مواعيد اليوم."
+msgstr "The colored segment represents completed appointments as a proportion of today's total appointments."
+
+msgid "يمكن إدخال حتى 30 دواءً مختلفاً في الطلب. لا تكرر الدواء نفسه ضمن الطلب الواحد."
+msgstr "You can add up to 30 different medications to an order. Do not add the same medication more than once."
+
+msgid "يمكن إلغاء طلب الشراء قبل الاستلام فقط."
+msgstr "A purchase order can only be cancelled before receiving."
+
+msgid "يمكن للطبيب تحديث حالة مراجعيه المرتبطين بمواعيده فقط."
+msgstr "A doctor can update the status only of patients linked to the doctor’s appointments."
+
+msgid "يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة."
+msgstr "You can now sign in using your new password."
+
+msgid "يمكنك متابعة الإشعارات من القائمة الجانبية."
+msgstr "You can view notifications from the sidebar."
+
+msgid "يمكنك مراجعة عناصر الخدمة. تفاصيل التحصيل والأرصدة المالية متاحة للمحاسب ومدير النظام فقط."
+msgstr "You can review the service items. Collection details and financial balances are available only to the accountant and system administrator."
+
+msgid "يوجد دواء غير موجود أو غير فعال ضمن طلب الشراء."
+msgstr "The purchase order contains a medication that does not exist or is inactive."
+
+msgid "يوجد رصيد مستحق يمكن تسجيل دفعة له"
+msgstr "An outstanding balance is available for payment"
+
+msgid "يوجد صندوق مفتوح حالياً؛ تعذر فتح وردية ثانية بالتزامن."
+msgstr "A cash drawer is already open; a second shift cannot be opened concurrently."
+
+msgid "يوجد صندوق مفتوح حالياً؛ يجب إغلاقه قبل فتح وردية جديدة."
+msgstr "A cash drawer is already open; it must be closed before a new shift can be opened."
+
+msgid "يوجد موعد آخر متعارض زمنياً لهذا الطبيب في نفس التاريخ."
+msgstr "Another appointment for this doctor conflicts at the same time on this date."
+
+msgid "يُحدد سعر بيع صريح لكل دواء. لا يُشتق سعر المريض تلقائياً من تكلفة الشراء، وتُسجل كل تعديلات الأسعار في AuditLog."
+msgstr "An explicit selling price must be set for each medication. The patient price is not automatically derived from purchase cost, and every price change is recorded in the AuditLog."
+
+msgid "٪"
+msgstr "%"
+
+msgid "٪ ("
+msgstr "% ("
+
+msgid "＋ تسجيل مريض جديد"
+msgstr "+ Register new patient"
+
+msgid "＋ تسجيل وصول مريض"
+msgstr "+ Register patient arrival"
+
+msgid "＋ طلب تصوير جديد"
+msgstr "+ New imaging request"
+
+msgid "إضافة"
+msgstr "Add"
+
+msgid "تأكيد"
+msgstr "Confirm"
+
+msgid "أُلغي إلزام تغيير كلمة المرور."
+msgstr "The password-change requirement was removed."
+
+msgid "تم إنهاء جلسات المستخدم النشطة."
+msgstr "The user's active sessions were ended."
+
+msgid "لا تملك صلاحية إدارة كلمة مرور هذا الحساب."
+msgstr "You do not have permission to manage this account's password."
+
+msgid "لا يمكنك تنفيذ هذا الإجراء على حسابك. استخدم صفحة تغيير كلمة المرور."
+msgstr "You cannot perform this action on your own account. Use the change password page."
+
+msgid "تم تجاوز عدد المحاولات المسموح. انتظر 15 دقيقة ثم أعد المحاولة."
+msgstr "Too many attempts. Wait 15 minutes and try again."
+
+msgid "كلمة مرور المدير غير صحيحة. لم يُنفَّذ أي إجراء."
+msgstr "The administrator password is incorrect. No action was taken."
+
+msgid "أدخل كلمة مرور المدير لتأكيد الإجراء."
+msgstr "Enter the administrator password to confirm the action."
+
+msgid "تم تعيين كلمة المرور وإنهاء جلسات المستخدم."
+msgstr "The password was set and the user's sessions were ended."
+
+msgid "سيُطلب من المستخدم تغيير كلمة المرور عند دخوله التالي."
+msgstr "The user will be required to change the password at next sign-in."
+
+msgid "إدارة كلمة المرور | المركز الطبي"
+msgstr "Password Management | Medical Center"
+
+msgid "تغيير كلمة المرور مطلوب"
+msgstr "Password change required"
+
+msgid "كلمة المرور المؤقتة"
+msgstr "Temporary password"
+
+msgid "تُعرض مرة واحدة"
+msgstr "Shown once"
+
+msgid "سلّم هذه الكلمة للمستخدم بطريقة آمنة. لن تظهر مرة أخرى، وسيُطلب منه تغييرها عند أول دخول."
+msgstr "Hand this password to the user securely. It will not be shown again, and the user must change it at first sign-in."
+
+msgid "هذا حسابك. لتغيير كلمة مرورك استخدم صفحة تغيير كلمة المرور."
+msgstr "This is your own account. To change your password, use the change password page."
+
+msgid "توليد كلمة مرور مؤقتة"
+msgstr "Generate temporary password"
+
+msgid "تُولَّد كلمة عشوائية قوية وتُعرض لك مرة واحدة، ويُلزَم المستخدم بتغييرها."
+msgstr "A strong random password is generated and shown to you once; the user is required to change it."
+
+msgid "توليد كلمة مؤقتة"
+msgstr "Generate temporary password"
+
+msgid "إلزام تغيير كلمة المرور"
+msgstr "Require password change"
+
+msgid "إلغاء الإلزام"
+msgstr "Remove requirement"
+
+msgid "إلزام بالتغيير عند الدخول التالي"
+msgstr "Require change at next sign-in"
+
+msgid "إنهاء الجلسات"
+msgstr "End sessions"
+
+msgid "يُخرَج المستخدم من كل الأجهزة فوراً."
+msgstr "The user is signed out of all devices immediately."
+
+msgid "إنهاء كل الجلسات"
+msgstr "End all sessions"
+
+msgid "آخر الإجراءات على هذا الحساب"
+msgstr "Recent actions on this account"
+
+msgid "المنفِّذ"
+msgstr "Performed by"
+
+msgid "عنوان IP"
+msgstr "IP address"
+
+msgid "لا توجد إجراءات مسجّلة بعد."
+msgstr "No actions recorded yet."
+
+msgid "العودة إلى القائمة"
+msgstr "Back to list"
+
+msgid "إدارة كلمات المرور | المركز الطبي"
+msgstr "Password Management | Medical Center"
+
+msgid "إدارة كلمات المرور"
+msgstr "Password management"
+
+msgid "تعيين كلمة مرور مؤقتة، إلزام التغيير، وإنهاء الجلسات. كل إجراء يتطلب تأكيد كلمة مرورك ويُسجَّل في سجل التدقيق."
+msgstr "Set a temporary password, require a change, and end sessions. Every action requires your password and is recorded in the audit log."
+
+msgid "بحث"
+msgstr "Search"
+
+msgid "اسم المستخدم أو الاسم أو البريد"
+msgstr "Username, name or email"
+
+msgid "كل الأدوار"
+msgstr "All roles"
+
+msgid "المطلوب منهم التغيير فقط"
+msgstr "Only those required to change"
+
+msgid "تطبيق"
+msgstr "Apply"
+
+msgid "حسابات الطاقم"
+msgstr "Staff accounts"
+
+msgid "آخر دخول"
+msgstr "Last sign-in"
+
+msgid "إدارة كلمة المرور"
+msgstr "Manage password"
+
+msgid "لا توجد حسابات مطابقة للبحث."
+msgstr "No accounts match the search."
+
+msgid "كلمة مرور المدير الحالية"
+msgstr "Your current administrator password"
+
+msgid "إلزام المستخدم بتغييرها عند أول دخول"
+msgstr "Require the user to change it at first sign-in"
+
+msgid "يجب أن تختلف كلمة المرور الجديدة عن كلمة المرور المؤقتة."
+msgstr "The new password must differ from the temporary password."
+
+msgid "كلمة مرور المدير غير صحيحة."
+msgstr "The administrator password is incorrect."
+
+msgid "كلمتا المرور غير متطابقتين."
+msgstr "The two passwords do not match."
+
+msgid "يجب تغيير كلمة المرور قبل متابعة استخدام النظام."
+msgstr "You must change your password before continuing to use the system."
+
+msgid "فرض مدير النظام تغيير كلمة مرورك. اختر كلمة جديدة مختلفة عن المؤقتة للمتابعة."
+msgstr "The system administrator requires you to change your password. Choose a new password different from the temporary one to continue."
+
+msgid "كلمات المرور"
+msgstr "Passwords"
+
+msgid "إدارة كلمة مرور"
+msgstr "Password management"
+
+msgid "تعيين كلمة مرور"
+msgstr "Password set"
+
+msgid "إلغاء إلزام تغيير كلمة المرور"
+msgstr "Password change requirement removed"
+
+msgid "إنهاء جلسات المستخدم"
+msgstr "User sessions ended"
+
+msgid "فشل تأكيد كلمة مرور المدير"
+msgstr "Administrator password confirmation failed"
+
+msgid "حجب مؤقت بسبب كثرة المحاولات"
+msgstr "Temporarily blocked: too many attempts"
+
+msgid "محاولة غير مصرّح بها"
+msgstr "Unauthorized attempt"
+
+msgid "كلمة المرور قصيرة جداً. يجب أن تتكوّن من %(min_length)d أحرف على الأقل."
+msgstr "This password is too short. It must contain at least %(min_length)d characters."
+
+msgid "يجب أن تتكوّن كلمة المرور من %(min_length)d أحرف على الأقل."
+msgstr "Your password must contain at least %(min_length)d characters."
+
+msgid "كلمة المرور هذه شائعة جداً. اختر كلمة أصعب في التخمين."
+msgstr "This password is too common. Choose one that is harder to guess."
+
+msgid "يجب ألا تكون كلمة المرور من كلمات المرور الشائعة."
+msgstr "Your password can't be a commonly used password."
+
+msgid "كلمة المرور لا يجوز أن تتكوّن من أرقام فقط."
+msgstr "This password can't be entirely numeric."
+
+msgid "يجب ألا تتكوّن كلمة المرور من أرقام فقط."
+msgstr "Your password can't be entirely numeric."
+
+msgid "كلمة المرور تشبه بيانات حسابك (%(verbose_name)s) كثيراً."
+msgstr "The password is too similar to your account details (%(verbose_name)s)."
+
+msgid "يجب ألا تشبه كلمة المرور بيانات حسابك الشخصية كثيراً."
+msgstr "Your password can't be too similar to your other personal information."
+
+msgid "بيانات العيادة"
+msgstr "Clinic details"
+
+msgid "العيادات المتاحة في المركز وحالتها"
+msgstr "Clinics available at the center and their status"
+
+msgid "سجل العيادات"
+msgstr "Clinics register"
+
+msgid "بيانات الطبيب"
+msgstr "Doctor details"
+
+msgid "لا توجد تخصصات بعد. أنشئ تخصصاً أولاً ثم ارجع لإكمال ملف الطبيب."
+msgstr "No specialties yet. Create a specialty first, then come back to complete the doctor profile."
+
+msgid "ملفات الأطباء وتخصصاتهم والعيادات المسندة إليهم"
+msgstr "Doctor profiles, their specialties and assigned clinics"
+
+msgid "سجل الأطباء"
+msgstr "Doctors register"
+
+msgid "بيانات الممرض"
+msgstr "Nurse details"
+
+msgid "لا توجد عيادات بعد. يمكنك إضافتها الآن أو لاحقاً."
+msgstr "No clinics yet. You can add them now or later."
+
+msgid "ملفات الممرضين والعيادات المسندة إليهم"
+msgstr "Nurse profiles and their assigned clinics"
+
+msgid "سجل التمريض"
+msgstr "Nursing register"
+
+msgid "بيانات التخصص"
+msgstr "Specialty details"
+
+msgid "التخصصات التي يُسند إليها الأطباء"
+msgstr "Specialties assigned to doctors"
+
+msgid "سجل التخصصات"
+msgstr "Specialties register"
+
+msgid "بيانات جدول العمل"
+msgstr "Work schedule details"
+
+msgid "البيانات الشخصية"
+msgstr "Personal information"
+
+msgid "لم تُسجَّل جهة اتصال للطوارئ."
+msgstr "No emergency contact has been recorded."
+
+msgid "مسح"
+msgstr "Clear"
+
+msgid "القياسات"
+msgstr "Measurements"
+
+msgid "بيانات التحويل"
+msgstr "Referral details"
+
+msgid "إنشاء تحويل جديد"
+msgstr "Create new referral"
+
+msgid "سجل التحويلات"
+msgstr "Referrals register"
+
+msgid "بيانات الإجراء"
+msgstr "Action details"
+
+msgid "بيانات النتيجة"
+msgstr "Result details"
+
+msgid "بيانات التحليل"
+msgstr "Test details"
+
+msgid "بيانات الطلب"
+msgstr "Order details"
+
+msgid "إدارة خدمات المختبر"
+msgstr "Laboratory services management"
+
+msgid "إدارة الفواتير"
+msgstr "Manage invoices"
+
+msgid "طلب غير صالح — 400"
+msgstr "Bad request — 400"
+
+msgid "تعذّر فهم الطلب. تحقّق من البيانات المُرسلة وأعد المحاولة."
+msgstr "The request could not be understood. Check the submitted data and try again."
+
+msgid "إن استمرت المشكلة، يمكنك"
+msgstr "If the problem persists, you can"
+
+msgid "يرجى المحاولة لاحقاً."
+msgstr "Please try again later."
+
+msgid "إن استمرت المشكلة فتواصل مع مدير النظام."
+msgstr "If the problem persists, contact the system administrator."
+
+msgid "الحركات"
+msgstr "Motion"
+
+msgid "جارٍ تسجيل الخروج…"
+msgstr "Signing out…"
+
+msgid "جارٍ الحفظ…"
+msgstr "Saving…"
+
+msgid "الملف الشخصي | مركزنا الطبي"
+msgstr "Profile | Our Medical Center"
+
+msgid "حسابي"
+msgstr "My account"
+
+msgid "صورتك الشخصية اختيارية، وتظهر بجانب اسمك في الشريط العلوي."
+msgstr "Your profile photo is optional and appears next to your name in the top bar."
+
+msgid "الصورة الشخصية"
+msgstr "Profile photo"
+
+msgid "JPG أو PNG أو WebP، حتى 2 ميغابايت."
+msgstr "JPG, PNG or WebP, up to 2 MB."
+
+msgid "حفظ الصورة"
+msgstr "Save photo"
+
+msgid "إزالة الصورة الحالية"
+msgstr "Remove current photo"
+
+msgid "امتداد الملف غير مدعوم. المسموح: JPG أو PNG أو WebP."
+msgstr "Unsupported file type. Allowed: JPG, PNG or WebP."
+
+msgid "حجم الصورة كبير. الحد الأقصى 2 ميغابايت."
+msgstr "The image is too large. Maximum size is 2 MB."
+
+msgid "الملف ليس صورة صالحة."
+msgstr "The file is not a valid image."
+
+msgid "اختر صورة أولاً أو فعّل إزالة الصورة الحالية."
+msgstr "Choose a photo first, or tick remove current photo."
+
+msgid "تم تحديث صورتك الشخصية."
+msgstr "Your profile photo was updated."
+
+msgid "تمت إزالة صورتك الشخصية."
+msgstr "Your profile photo was removed."
+
+msgid "أُلغي موعد %(patient)s بتاريخ %(date)s الساعة %(time)s."
+msgstr "Appointment of %(patient)s on %(date)s at %(time)s was cancelled."
+
+msgid "طلب تحليل جديد للمريض %(patient)s (الأولوية: %(priority)s)."
+msgstr "New lab order for patient %(patient)s (priority: %(priority)s)."
+
+msgid "اكتملت نتائج التحليل للمريض %(patient)s."
+msgstr "Lab results are complete for patient %(patient)s."
+
+msgid "طلب أشعة جديد للمريض %(patient)s."
+msgstr "New radiology order for patient %(patient)s."
+
+msgid "اكتملت دراسة الأشعة للمريض %(patient)s."
+msgstr "Radiology study completed for patient %(patient)s."
+
+msgid "وصفة جديدة بانتظار الصرف للمريض %(patient)s."
+msgstr "New prescription awaiting dispensing for patient %(patient)s."
+
+msgid "المخزون منخفض للدواء %(name)s (الكمية المتاحة %(qty)s)."
+msgstr "Low stock for %(name)s (available quantity %(qty)s)."
+
+msgid "فاتورة جديدة رقم %(number)s للمريض %(patient)s."
+msgstr "New invoice no. %(number)s for patient %(patient)s."
+
+msgid "سجل النشاط"
+msgstr "Activity log"
+
+msgid "من فعل ماذا ومتى على السجلات الحساسة. للمدير فقط."
+msgstr "Who did what and when on sensitive records. Admin only."
+
+msgid "تصفية السجل"
+msgstr "Filter log"
+
+msgid "النموذج"
+msgstr "Model"
+
+msgid "المستخدم"
+msgstr "User"
+
+msgid "من تاريخ"
+msgstr "From date"
+
+msgid "إلى تاريخ"
+msgstr "To date"
+
+msgid "بحث نصي"
+msgstr "Text search"
+
+msgid "السجل"
+msgstr "Log"
+
+msgid "المعرّف"
+msgstr "ID"
+
+msgid "لا توجد سجلات مطابقة"
+msgstr "No matching records"
+
+msgid "تصدير CSV"
+msgstr "Export CSV"
+
+msgid "بحث عام"
+msgstr "Global search"
+
+msgid "نتائج البحث"
+msgstr "Search results"
+
+msgid "اكتب كلمة للبحث"
+msgstr "Type something to search"
+
+msgid "يبحث في المرضى والفواتير والأدوية حسب صلاحياتك."
+msgstr "Searches patients, invoices and medications according to your permissions."
+
+msgid "اكتب حرفين على الأقل"
+msgstr "Type at least 2 characters"
+
+msgid "لا توجد نتائج مطابقة"
+msgstr "No matching results"
+
+msgid "قائمة الأدوية"
+msgstr "Medication list"
+
+msgid "ابحث… (Ctrl+K)"
+msgstr "Search… (Ctrl+K)"
+
+msgid "الأدوية"
+msgstr "Medications"
+
+msgid "محاولات فاشلة كثيرة. حاول مجدداً بعد 15 دقيقة."
+msgstr "Too many failed attempts. Try again in 15 minutes."
+
+msgid "انتهت جلستك بسبب عدم النشاط. سجّل الدخول من جديد."
+msgstr "Your session expired due to inactivity. Please sign in again."
+
+msgid "تصدير Excel"
+msgstr "Export Excel"
+
+msgid "تنبيه صلاحية الأدوية: %(expired)s تشغيلة منتهية و%(soon)s تنتهي خلال %(days)s يوماً."
+msgstr "Medication expiry alert: %(expired)s batch(es) expired and %(soon)s expiring within %(days)s days."
+
+msgid "تذكير: لديك موعد في مركزنا الطبي مع %(doctor)s بتاريخ %(date)s الساعة %(time)s."
+msgstr "Reminder: you have an appointment at our medical center with %(doctor)s on %(date)s at %(time)s."
+
+msgid "دورك يتطلب تفعيل التحقق بخطوتين قبل المتابعة."
+msgstr "Your role requires two-factor authentication before you can continue."
+
+msgid "رمز التحقق (6 أرقام)"
+msgstr "Verification code (6 digits)"
+
+msgid "الرمز غير صحيح. تأكد من ساعة هاتفك وحاول مجدداً."
+msgstr "Incorrect code. Check your phone's clock and try again."
+
+msgid "الرمز غير صحيح."
+msgstr "Incorrect code."
+
+msgid "كلمة المرور أو الرمز غير صحيح."
+msgstr "Incorrect password or code."
+
+msgid "تم تفعيل التحقق بخطوتين."
+msgstr "Two-factor authentication enabled."
+
+msgid "محاولات كثيرة. سجّل الدخول من جديد بعد 15 دقيقة."
+msgstr "Too many attempts. Sign in again after 15 minutes."
+
+msgid "تم تعطيل التحقق بخطوتين."
+msgstr "Two-factor authentication disabled."
+
+msgid "التحقق بخطوتين"
+msgstr "Two-factor authentication"
+
+msgid "غير مفعّل"
+msgstr "Not enabled"
+
+msgid "رمز إضافي من هاتفك عند تسجيل الدخول لحماية حسابك."
+msgstr "An extra code from your phone at sign-in to protect your account."
+
+msgid "إدارة التحقق بخطوتين"
+msgstr "Manage two-factor authentication"
+
+msgid "تفعيل التحقق بخطوتين"
+msgstr "Enable two-factor authentication"
+
+msgid "التحقق بخطوتين | مركزنا الطبي"
+msgstr "Two-factor authentication | Our Medical Center"
+
+msgid "الأمان"
+msgstr "Security"
+
+msgid "طبقة حماية إضافية: رمز من تطبيق المصادقة على هاتفك عند كل تسجيل دخول."
+msgstr "An extra layer of protection: a code from your authenticator app at every sign-in."
+
+msgid "التحقق بخطوتين يعمل"
+msgstr "Two-factor is active"
+
+msgid "لتعطيله أدخل كلمة مرورك والرمز الحالي من التطبيق."
+msgstr "To disable it, enter your password and the current code from the app."
+
+msgid "تعطيل التحقق بخطوتين"
+msgstr "Disable two-factor authentication"
+
+msgid "ثبّت تطبيق مصادقة على هاتفك (Google Authenticator أو Microsoft Authenticator أو Authy)."
+msgstr "Install an authenticator app on your phone (Google Authenticator, Microsoft Authenticator or Authy)."
+
+msgid "أضف حساباً جديداً وأدخل هذا المفتاح يدوياً (نوع: زمني/Time-based):"
+msgstr "Add a new account and enter this key manually (type: Time-based):"
+
+msgid "من الهاتف نفسه يمكنك أيضاً فتح التطبيق مباشرة:"
+msgstr "From the phone itself you can also open the app directly:"
+
+msgid "فتح في تطبيق المصادقة"
+msgstr "Open in authenticator app"
+
+msgid "أدخل الرمز المكوّن من 6 أرقام الذي يعرضه التطبيق لتأكيد التفعيل:"
+msgstr "Enter the 6-digit code shown by the app to confirm:"
+
+msgid "أدخل رمز التحقق"
+msgstr "Enter verification code"
+
+msgid "افتح تطبيق المصادقة على هاتفك وأدخل الرمز المكوّن من 6 أرقام."
+msgstr "Open the authenticator app on your phone and enter the 6-digit code."
+
+msgid "فقدت هاتفك؟ اطلب من مدير النظام تعطيل التحقق بخطوتين لحسابك."
+msgstr "Lost your phone? Ask the system administrator to disable two-factor for your account."
+
+msgid "أقرب المواعيد"
+msgstr "Nearest appointments"
+
+msgid "أنشئ حساباً ليتمكن المريض من رؤية مواعيده ونتائجه وفواتيره."
+msgstr "Create an account so the patient can see their appointments, results and invoices."
+
+msgid "إلغاء الحساب؟"
+msgstr "Cancel the account?"
+
+msgid "إلغاء حساب البوابة"
+msgstr "Cancel portal account"
+
+msgid "إلغاء حساب بوابة المريض"
+msgstr "Patient portal account cancelled"
+
+msgid "إنشاء الحساب"
+msgstr "Create account"
+
+msgid "إنشاء حساب بوابة المريض"
+msgstr "Patient portal account created"
+
+msgid "اسم المستخدم فارغ أو مستخدم مسبقاً."
+msgstr "Username is empty or already taken."
+
+msgid "الأطباء الأكثر ازدحاماً (30 يوماً)"
+msgstr "Busiest doctors (30 days)"
+
+msgid "التغيّر"
+msgstr "Change"
+
+msgid "التقارير"
+msgstr "Reports"
+
+msgid "التقارير والمقارنات"
+msgstr "Reports and comparisons"
+
+msgid "التقرير الشهري"
+msgstr "Monthly report"
+
+msgid "التقرير اليومي"
+msgstr "Daily report"
+
+msgid "الحساب المرتبط"
+msgstr "Linked account"
+
+msgid "الشهر الحالي"
+msgstr "This month"
+
+msgid "الشهر الحالي مقابل السابق"
+msgstr "This month vs last month"
+
+msgid "الشهر السابق"
+msgstr "Last month"
+
+msgid "القيمة"
+msgstr "Value"
+
+msgid "المؤشر"
+msgstr "Indicator"
+
+msgid "المبلغ المحصّل"
+msgstr "Amount collected"
+
+msgid "المحصّل"
+msgstr "Collected"
+
+msgid "النتائج المعتمدة من المختبر فقط."
+msgstr "Only results verified by the lab."
+
+msgid "بوابة المريض"
+msgstr "Patient portal"
+
+msgid "بوابتي"
+msgstr "My portal"
+
+msgid "تحليلات"
+msgstr "Analytics"
+
+msgid "تقرير شهري"
+msgstr "Monthly report"
+
+msgid "تقرير للطباعة"
+msgstr "Printable report"
+
+msgid "تقرير يومي"
+msgstr "Daily report"
+
+msgid "تم إلغاء حساب البوابة."
+msgstr "Portal account cancelled."
+
+msgid "تم إنشاء الحساب. سلّم المريض هذه البيانات الآن؛ لن تظهر كلمة المرور مرة أخرى، وسيُطلب منه تغييرها عند أول دخول."
+msgstr "Account created. Hand these details to the patient now; the password will not be shown again and must be changed at first sign-in."
+
+msgid "حساب البوابة"
+msgstr "Portal account"
+
+msgid "حساب بوابة المريض"
+msgstr "Patient portal account"
+
+msgid "حسابك غير مرتبط بملف مريض بعد"
+msgstr "Your account is not linked to a patient file yet"
+
+msgid "رصيد مستحق"
+msgstr "Balance due"
+
+msgid "ساعات الذروة (30 يوماً)"
+msgstr "Peak hours (30 days)"
+
+msgid "سجل مواعيدك السابقة والقادمة."
+msgstr "Your past and upcoming appointments."
+
+msgid "طلبات مخبرية"
+msgstr "Lab orders"
+
+msgid "عرض الشهري"
+msgstr "View monthly"
+
+msgid "عرض اليومي"
+msgstr "View daily"
+
+msgid "عودة إلى الملف"
+msgstr "Back to file"
+
+msgid "فواتير"
+msgstr "Invoices"
+
+msgid "فواتيرك والمبالغ المدفوعة والمتبقية."
+msgstr "Your invoices, amounts paid and remaining."
+
+msgid "فواتيري"
+msgstr "My invoices"
+
+msgid "لا توجد بيانات كافية."
+msgstr "Not enough data."
+
+msgid "لا توجد فواتير."
+msgstr "No invoices."
+
+msgid "لا توجد مواعيد قادمة."
+msgstr "No upcoming appointments."
+
+msgid "لا توجد مواعيد."
+msgstr "No appointments."
+
+msgid "لا توجد نتائج معتمدة بعد."
+msgstr "No verified results yet."
+
+msgid "مرحباً بك في بوابتك"
+msgstr "Welcome to your portal"
+
+msgid "مرضى جدد"
+msgstr "New patients"
+
+msgid "مقارنة الشهر الحالي بالسابق، والأطباء الأكثر ازدحاماً وساعات الذروة."
+msgstr "Compare this month with last, plus busiest doctors and peak hours."
+
+msgid "ملخص سريع لمواعيدك ونتائجك وفواتيرك."
+msgstr "A quick summary of your appointments, results and invoices."
+
+msgid "مواعيد"
+msgstr "Appointments"
+
+msgid "مواعيد (غير ملغاة)"
+msgstr "Appointments (not cancelled)"
+
+msgid "مواعيد قادمة"
+msgstr "Upcoming appointments"
+
+msgid "مواعيد مكتملة"
+msgstr "Completed appointments"
+
+msgid "مواعيد ملغاة"
+msgstr "Cancelled appointments"
+
+msgid "نتائج التحاليل"
+msgstr "Lab results"
+
+msgid "نتائج تحاليل جاهزة"
+msgstr "Lab results ready"
+
+msgid "يرجى مراجعة الاستقبال لربط حسابك بملفك الطبي."
+msgstr "Please visit reception to link your account to your medical file."
+
+msgid "احفظ رموز الاسترداد الآن"
+msgstr "Save your recovery codes now"
+
+msgid "استُخدم رمز استرداد. تبقّى %(n)d رمز."
+msgstr "A recovery code was used. %(n)d code(s) remaining."
+
+msgid "تُعرض مرة واحدة فقط. كل رمز يُستخدم مرة واحدة إذا فقدت هاتفك. خزّنها في مكان آمن."
+msgstr "Shown only once. Each code can be used once if you lose your phone. Store them somewhere safe."
+
+msgid "رمز التحقق (6 أرقام) أو رمز استرداد"
+msgstr "Verification code (6 digits) or recovery code"
+
+msgid "فقدت هاتفك؟ أدخل أحد رموز الاسترداد بدل الرمز، أو اطلب من مدير النظام تعطيل التحقق بخطوتين لحسابك."
+msgstr "Lost your phone? Enter a recovery code instead, or ask the system administrator to disable two-factor for your account."
+
+msgid "إزالة الشعار الحالي"
+msgstr "Remove current logo"
+
+msgid "الإعدادات"
+msgstr "Settings"
+
+msgid "الاسم والشعار وبيانات التواصل تظهر في الواجهة والمطبوعات."
+msgstr "Name, logo and contact details appear in the interface and printouts."
+
+msgid "الدفعات"
+msgstr "Payments"
+
+msgid "الشعار الحالي"
+msgstr "Current logo"
+
+msgid "الصيغ المسموحة: PNG وJPG وWebP."
+msgstr "Allowed formats: PNG, JPG and WebP."
+
+msgid "المجموع"
+msgstr "Total"
+
+msgid "تعديل هوية المركز"
+msgstr "Clinic identity updated"
+
+msgid "تم حفظ هوية المركز."
+msgstr "Clinic identity saved."
+
+msgid "حجم الشعار يتجاوز 2 ميغابايت."
+msgstr "Logo exceeds 2 MB."
+
+msgid "طباعة الفاتورة"
+msgstr "Print invoice"
+
+msgid "هوية المركز"
+msgstr "Clinic identity"
+
+msgid "ألغاه المريض من البوابة"
+msgstr "Cancelled by the patient from the portal"
+
+msgid "احجز موعداً"
+msgstr "Book an appointment"
+
+msgid "اختر الطبيب ثم اليوم والوقت المناسب لك."
+msgstr "Choose a doctor, then the day and time that suit you."
+
+msgid "اختر اليوم"
+msgstr "Choose a day"
+
+msgid "بيانات الحجز غير صالحة."
+msgstr "Invalid booking data."
+
+msgid "تعذّر الحجز، قد يكون الوقت حُجز للتو. اختر وقتاً آخر."
+msgstr "Booking failed; the time may have just been taken. Choose another time."
+
+msgid "تقارير جاهزة للطباعة أو الحفظ PDF"
+msgstr "Reports ready to print or save as PDF"
+
+msgid "تم إلغاء الموعد."
+msgstr "Appointment cancelled."
+
+msgid "تم حجز موعدك بتاريخ %(date)s الساعة %(time)s."
+msgstr "Your appointment is booked for %(date)s at %(time)s."
+
+msgid "عرض المواعيد"
+msgstr "View times"
+
+msgid "لا توجد أوقات متاحة في هذا اليوم."
+msgstr "No times available on this day."
+
+msgid "لا يمكن إلغاء هذا الموعد."
+msgstr "This appointment cannot be cancelled."
+
+msgid "لا يمكن الإلغاء قبل الموعد بأقل من %(h)d ساعة. يرجى الاتصال بالمركز."
+msgstr "Cancellation is not possible less than %(h)d hours before the appointment. Please call the center."
+
+msgid "لا يوجد أطباء متاحون للحجز حالياً."
+msgstr "No doctors are available for booking right now."
+
+msgid "لديك %(n)d مواعيد قادمة، وهو الحد الأقصى. ألغِ أحدها أو راجع الاستقبال."
+msgstr "You have %(n)d upcoming appointments, the maximum. Cancel one or contact reception."
+
+msgid "نتائج تحاليلك جاهزة. يمكنك الاطلاع عليها من بوابتك."
+msgstr "Your lab results are ready. You can view them in your portal."
+
+msgid "هذا الموعد لم يعد متاحاً. اختر وقتاً آخر."
+msgstr "This time is no longer available. Choose another time."
+
+msgid "هل تريد إلغاء هذا الموعد؟"
+msgstr "Do you want to cancel this appointment?"
+
+msgid "(مع دواء في وصفة مفتوحة سابقة)"
+msgstr "(with a drug in a previous open prescription)"
+
+msgid "أمراض مزمنة:"
+msgstr "Chronic conditions:"
+
+msgid "تداخل %(sev)s: %(a)s + %(b)s%(where)s. %(note)s"
+msgstr "%(sev)s interaction: %(a)s + %(b)s%(where)s. %(note)s"
+
+msgid "تكرار علاجي: «%(drug)s» موصوف مسبقاً للمريض في وصفة مفتوحة."
+msgstr "Therapeutic duplication: “%(drug)s” is already prescribed to this patient in an open prescription."
+
+msgid "تكرار علاجي: مادة «%(g)s» موصوفة مسبقاً بدواء آخر."
+msgstr "Therapeutic duplication: “%(g)s” is already prescribed under another drug."
+
+msgid "تنبيهات الحساسية والتداخل والتكرار مساعدة فقط ولا تغني عن الحكم السريري؛ يجب على الطبيب والصيدلي مراجعة الوصفة قبل الصرف."
+msgstr "Allergy, interaction and duplication alerts are advisory only and do not replace clinical judgement; the doctor and pharmacist must review the prescription before dispensing."
+
+msgid "تنبيهات سريرية — راجعها قبل المتابعة:"
+msgstr "Clinical alerts — review before continuing:"
+
+msgid "حساسية:"
+msgstr "Allergy:"
+
+msgid "حساسية: المريض مسجَّل لديه «%(allergy)s» والدواء «%(drug)s» قد يسببها."
+msgstr "Allergy: the patient is recorded as allergic to “%(allergy)s” and the drug “%(drug)s” may cause it."
+
+msgid "راجعت التنبيهات وأتحمل مسؤولية الوصف، وأؤكد المتابعة."
+msgstr "I reviewed the alerts, accept responsibility for prescribing, and confirm to continue."
+
+msgid "أشعة"
+msgstr "Imaging"
+
+msgid "الخط الزمني"
+msgstr "Timeline"
+
+msgid "الخط الزمني للمريض"
+msgstr "Patient timeline"
+
+msgid "تحليل"
+msgstr "Lab test"
+
+msgid "لا توجد أحداث بعد."
+msgstr "No events yet."
+
+msgid "وصفة"
+msgstr "Prescription"
+
+msgid "اختر تقييماً من 1 إلى 5."
+msgstr "Choose a rating from 1 to 5."
+
+msgid "التقييم"
+msgstr "Rating"
+
+msgid "تقييم"
+msgstr "rating(s)"
+
+msgid "رضا المرضى (آخر 90 يوماً)"
+msgstr "Patient satisfaction (last 90 days)"
+
+msgid "سبق أن قيّمت هذه الزيارة."
+msgstr "You have already rated this visit."
+
+msgid "شكراً لتقييمك."
+msgstr "Thank you for your feedback."
+
+msgid "قيّم"
+msgstr "Rate"
+
+msgid "لا توجد تقييمات بعد."
+msgstr "No ratings yet."
+
+msgid "افتراضي"
+msgstr "Default"
+
+msgid "الافتراضي: جزئي"
+msgstr "Default: partial"
+
+msgid "الافتراضي: كامل"
+msgstr "Default: full"
+
+msgid "الافتراضي: لا وصول"
+msgstr "Default: no access"
+
+msgid "السجلات الطبية والزيارات"
+msgstr "Medical records and visits"
+
+msgid "تعديل صلاحيات الوحدات"
+msgstr "Module permissions updated"
+
+msgid "تم تقييد وصول دورك إلى هذه الوحدة من قِبل مدير النظام."
+msgstr "Your role's access to this module has been restricted by the system administrator."
+
+msgid "تم حفظ الصلاحيات (%(n)s تعديل)."
+msgstr "Permissions saved (%(n)s change(s))."
+
+msgid "تنبيه: منح وحدة سريرية (مثل السجلات الطبية أو المختبر) يتيح للدور رؤية بيانات مرضى حقيقيين، فامنح بقدر الحاجة فقط."
+msgstr "Warning: granting a clinical module (such as medical records or the laboratory) lets the role see real patient data, so grant only what is needed."
+
+msgid "حدّد لكل دور وظيفي أي الوحدات يصل إليها. الافتراضي هو سلوك النظام الأصلي."
+msgstr "Choose which modules each job role can access. Default is the system's original behavior."
+
+msgid "حفظ الصلاحيات"
+msgstr "Save permissions"
+
+msgid "صلاحيات الأدوار"
+msgstr "Role permissions"
+
+msgid "كيف تعمل الصلاحيات"
+msgstr "How permissions work"
+
+msgid "لا توجد تعديلات."
+msgstr "No changes."
+
+msgid "مدير النظام والمريض خارج هذه الصفحة: المدير يصل لكل شيء، والمريض يستخدم بوابته فقط. كل تعديل يُسجَّل في سجل النشاط."
+msgstr "The system administrator and the patient are outside this page: the administrator can reach everything and the patient only uses their portal. Every change is recorded in the activity log."
+
+msgid "مسموح"
+msgstr "Allowed"
+
+msgid "ممنوع"
+msgstr "Denied"
+
+msgid "يبقى الدور على سلوكه الأصلي. تحت كل خانة يظهر الوصول الافتراضي: كامل، أو جزئي (صفحات محدودة)، أو لا وصول."
+msgstr "The role keeps its original behavior. Under each cell the default access is shown: full, partial (limited pages), or no access."
+
+msgid "يُحجب الدور عن كل صفحات الوحدة فوراً، حتى لو كان الوصول افتراضياً."
+msgstr "The role is blocked from every page of the module immediately, even if access is the default."
+
+msgid "يُمنح الدور الوصول إلى الصفحات التشغيلية المشتركة في الوحدة. صفحات «المدير فقط» تبقى للمدير، وبعض الصفحات المرتبطة بسجل المستخدم نفسه قد لا تتأثر."
+msgstr "The role gets access to the shared operational pages of the module. Administrator-only pages stay with the administrator, and some pages tied to the user's own record may not be affected."
+
+msgid "لا يمكن تعطيل الفرع الرئيسي."
+msgstr "The main branch cannot be deactivated."
+
+msgid "تم حفظ الفرع."
+msgstr "Branch saved."
+
+msgid "حفظ بيانات فرع: %(name)s"
+msgstr "Branch saved: %(name)s"
+
+msgid "تعديل فرع"
+msgstr "Edit branch"
+
+msgid "بيانات الفرع تظهر في مبدّل الفروع وفي السجلات."
+msgstr "Branch details appear in the branch switcher and in records."
+
+msgid "فروع المركز"
+msgstr "Center branches"
+
+msgid "أضف فروع المركز وحدد الفرع الرئيسي. يُعطَّل الفرع ولا يُحذف للحفاظ على السجلات."
+msgstr "Add the center's branches. A branch is deactivated, never deleted, to preserve records."
+
+msgid "إضافة فرع"
+msgstr "Add branch"
+
+msgid "الفرع"
+msgstr "Branch"
+
+msgid "رئيسي"
+msgstr "Main"
+
+msgid "لا توجد فروع."
+msgstr "No branches."
+
+msgid "الفروع"
+msgstr "Branches"
+
+msgid "الفرع الحالي"
+msgstr "Current branch"
+
+msgid "كل الفروع"
+msgstr "All branches"
+
+msgid "هذه الصفحة لمدير النظام فقط."
+msgstr "This page is for the system administrator only."
+
+msgid "الرقم الوطني يجب أن يتكون من 8 إلى 15 رقماً."
+msgstr "The national ID must be 8 to 15 digits."
+
+msgid "هذا الرقم الوطني مسجّل مسبقاً لمريض آخر. ابحث عنه بالرقم الوطني بدل تسجيله من جديد."
+msgstr "This national ID is already registered for another patient. Search for the patient by national ID instead of registering again."
+
+msgid "تمت إضافة المريض إلى فرعك."
+msgstr "The patient was added to your branch."
+
+msgid "ضمّ المريض إلى فرع: %(name)s"
+msgstr "Patient added to branch: %(name)s"
+
+msgid "الرقم الوطني"
+msgstr "National ID"
+
+msgid "الرقم الوطني أو الرقم الطبي أو الاسم أو الهاتف"
+msgstr "National ID, medical number, name or phone"
+
+msgid "اسم الأم"
+msgstr "Mother's name"
+
+msgid "مريض مسجّل في فرع آخر"
+msgstr "Patient registered in another branch"
+
+msgid "وُجدت مطابقة دقيقة في السجل المشترك. لا تسجّل المريض من جديد؛ أضفه إلى فرعك ليظهر ملفه وسجله الطبي."
+msgstr "An exact match was found in the shared registry. Do not register the patient again; add them to your branch so their file and medical history appear."
+
+msgid "إضافة لفرعي"
+msgstr "Add to my branch"
+
+msgid "بحث دقيق في سجل المرضى"
+msgstr "Exact search in the patient registry"
+
+msgid "بحث دقيق عن مريض"
+msgstr "Exact patient lookup"
+
+msgid "السجل المشترك"
+msgstr "Shared registry"
+
+msgid "ابحث بالرقم الوطني أو الرقم الطبي، أو للطفل: الاسم الثلاثي مع اسم الأم وتاريخ الميلاد. لا تظهر قائمة مرضى."
+msgstr "Search by national ID or medical number, or for a child: three-part name with mother's name and birth date. No patient list is shown."
+
+msgid "الرقم الوطني / الرقم الطبي / الاسم الثلاثي"
+msgstr "National ID / medical number / three-part name"
+
+msgid "اسم الأم (للبحث بالاسم)"
+msgstr "Mother's name (for name search)"
+
+msgid "تاريخ الميلاد (للبحث بالاسم)"
+msgstr "Birth date (for name search)"
+
+msgid "تجاوزت الحد المسموح لعمليات البحث. حاول بعد قليل."
+msgstr "You exceeded the allowed number of searches. Try again shortly."
+
+msgid "فتح الملف"
+msgstr "Open file"
+
+msgid "لا توجد مطابقة دقيقة. تأكد من البيانات."
+msgstr "No exact match. Check the data."
+
+msgid "اختر فرعاً واحداً على الأقل لمدير الفرع."
+msgstr "Select at least one branch for the branch manager."
+
+msgid "لا تملك صلاحية إنشاء مدير فرع."
+msgstr "You are not allowed to create a branch manager."
+
+msgid "لوحة مدير الفرع"
+msgstr "Branch manager dashboard"
+
+msgid "بيانات فرعك فقط: المرضى والمواعيد والفواتير والصندوق والموظفون."
+msgstr "Your branch only: patients, appointments, invoices, cash and staff."
+
+msgid "مرضى الفرع"
+msgstr "Branch patients"
+
+msgid "في قائمة الانتظار"
+msgstr "In the waiting queue"
+
+msgid "فواتير غير مسددة"
+msgstr "Unpaid invoices"
+
+msgid "صندوق الفرع مفتوح"
+msgstr "Branch cash drawer is open"
+
+msgid "لا توجد وردية صندوق مفتوحة"
+msgstr "No open cash session"
+
+msgid "موظفو الفرع"
+msgstr "Branch staff"
+
+msgid "مدير فرع"
+msgstr "Branch manager"
+
+msgid "اختر فرعاً واحداً على الأقل للموظف."
+msgstr "Select at least one branch for the staff member."
+
+msgid "البيانات أو الرمز غير صحيحة أو منتهية. راجع الاستقبال لإصدار رمز جديد."
+msgstr "The details or code are incorrect or expired. Ask reception to issue a new code."
+
+msgid "إصدار رمز تفعيل لبوابة المريض"
+msgstr "Patient portal activation code issued"
+
+msgid "تفعيل حساب بوابة المريض برمز التفعيل"
+msgstr "Patient portal account activated with an activation code"
+
+msgid "محاولات كثيرة. حاول مجدداً بعد 15 دقيقة."
+msgstr "Too many attempts. Try again in 15 minutes."
+
+msgid "تم تفعيل حسابك. سجّل الدخول الآن."
+msgstr "Your account is activated. Sign in now."
+
+msgid "رابط الحجز"
+msgstr "Booking link"
+
+msgid "سلّم المريض هذا الرمز مطبوعاً. لن يظهر مرة أخرى وينتهي بعد 7 أيام ويُستخدم مرة واحدة."
+msgstr "Hand this code to the patient on paper. It will not be shown again, expires in 7 days and works once."
+
+msgid "يفعّل المريض حسابه من رابط بوابة المريض بالرقم الوطني أو الرقم الطبي مع هذا الرمز."
+msgstr "The patient activates the account from the patient portal link using the national ID or medical number with this code."
+
+msgid "الأفضل: أصدر رمز تفعيل للمريض ليفعّل حسابه بنفسه من بيته."
+msgstr "Recommended: issue an activation code so the patient activates the account themselves."
+
+msgid "إصدار رمز تفعيل"
+msgstr "Issue activation code"
+
+msgid "أو أنشئ الحساب مباشرة بكلمة مرور مؤقتة:"
+msgstr "Or create the account directly with a temporary password:"
+
+msgid "تفعيل حساب المريض"
+msgstr "Activate patient account"
+
+msgid "تفعيل الحساب"
+msgstr "Activate account"
+
+msgid "أدخل الرمز المطبوع الذي سلّمك إياه الاستقبال"
+msgstr "Enter the printed code given to you by reception"
+
+msgid "الرقم الوطني أو الرقم الطبي"
+msgstr "National ID or medical number"
+
+msgid "رمز التفعيل"
+msgstr "Activation code"
+
+msgid "عندي حساب بالفعل"
+msgstr "I already have an account"
+
+msgid "اختر هذا الفرع"
+msgstr "Choose this branch"
+
+msgid "تغيير الفرع"
+msgstr "Change branch"
+
+msgid "بوابة المريض | تسجيل الدخول"
+msgstr "Patient portal | Sign in"
+
+msgid "احجز موعدك وتابع ملفك من بيتك"
+msgstr "Book your appointment and follow your file from home"
+
+msgid "تسجيل الدخول"
+msgstr "Sign in"
+
+msgid "دخول"
+msgstr "Sign in"
+
+msgid "لأول مرة؟"
+msgstr "First time?"
+
+msgid "فعّل حسابك برمز الاستقبال"
+msgstr "Activate your account with the reception code"
+
+msgid "دخول الموظفين"
+msgstr "Staff sign in"
+
+msgid "رقم الهاتف مستخدم لحساب آخر."
+msgstr "This phone number is used by another account."
+
+msgid "رقم الهاتف المسجّل لحسابك"
+msgstr "The phone number registered to your account"
+
+msgid "استعادة كلمة المرور عبر الرسائل النصية غير مفعّلة حالياً. راجع مدير النظام."
+msgstr "Password recovery by text message is not enabled right now. Contact the system administrator."
+
+msgid "رمز استعادة كلمة المرور: %(code)s (صالح 5 دقائق). لا تشاركه مع أحد."
+msgstr "Password reset code: %(code)s (valid for 5 minutes). Do not share it with anyone."
+
+msgid "رمز تفعيل حسابك في بوابة المريض: %(code)s (صالح %(m)d دقائق). لا تشاركه مع أحد."
+msgstr "Your patient portal activation code: %(code)s (valid for %(m)d minutes). Do not share it with anyone."
+
+msgid "إرسال رمز تفعيل البوابة برسالة نصية"
+msgstr "Portal activation code sent by text message"
+
+msgid "إن كانت البيانات صحيحة ولديك رقم هاتف مسجّل فستصلك رسالة برمز التفعيل."
+msgstr "If the details are correct and you have a registered phone number, you will receive a text message with the activation code."
+
+msgid "تحقّق من رسائلك النصية"
+msgstr "Check your text messages"
+
+msgid "تمت معالجة الطلب دون كشف ما إذا كان الرقم مرتبطاً بحساب. إن كان مسجّلاً ستصل رسالة نصية برمز صالح لمدة 5 دقائق."
+msgstr "The request was processed without revealing whether the number belongs to an account. If it is registered, a text message with a code valid for 5 minutes will arrive."
+
+msgid "أدخل رقم هاتفك المسجّل في حسابك وسنرسل رمز تحقق من 6 أرقام برسالة نصية."
+msgstr "Enter the phone number registered to your account and we will text you a 6-digit verification code."
+
+msgid "ما عندك رمز؟"
+msgstr "No code yet?"
+
+msgid "أرسل لي الرمز برسالة نصية"
+msgstr "Send me the code by text message"
+
+msgid "تفعيل الحساب برسالة نصية"
+msgstr "Activate account by text message"
+
+msgid "التفعيل برسالة نصية غير متاح حالياً. راجع الاستقبال للحصول على رمز مطبوع."
+msgstr "Text message activation is not available right now. Ask reception for a printed code."
+
+msgid "سنرسل الرمز إلى رقم الهاتف المسجّل في ملفك بالمركز"
+msgstr "We will send the code to the phone number registered in your file at the center"
+
+msgid "إرسال الرمز"
+msgstr "Send code"
+
+msgid "عندي رمز بالفعل"
+msgstr "I already have a code"
+
+msgid "إدارة موظفي الفرع"
+msgstr "Branch staff management"
+
+msgid "اختر فرعاً واحداً على الأقل لمدير الفرع، أو اكتب اسم فرع جديد."
+msgstr "Choose at least one branch for the branch manager, or type a new branch name."
+
+msgid "اسم الفرع / المشفى الجديد"
+msgstr "New branch / hospital name"
+
+msgid "اسم الفرع الجديد يُستخدم مع دور مدير فرع فقط."
+msgstr "A new branch name can only be used with the branch manager role."
+
+msgid "الأطباء والعيادات والتمريض"
+msgstr "Doctors, clinics and nursing"
+
+msgid "البحث العام"
+msgstr "Global search"
+
+msgid "الكتالوجات (تخصصات، تحاليل، أسعار، موردون)"
+msgstr "Catalogs (specialties, lab tests, prices, suppliers)"
+
+msgid "المريض خارج هذه الصفحة ويستخدم بوابته فقط. كل تعديل يُسجَّل في سجل النشاط."
+msgstr "Patients are outside this page and use their portal only. Every change is recorded in the audit log."
+
+msgid "الميزة"
+msgstr "Feature"
+
+msgid "تعديل صلاحيات مدراء الفروع"
+msgstr "Edit branch managers permissions"
+
+msgid "تم حفظ صلاحيات مدراء الفروع (%(n)s مدير)."
+msgstr "Branch managers permissions saved (%(n)s managers)."
+
+msgid "توجد عيادة بهذا الاسم في هذا الفرع."
+msgstr "A clinic with this name already exists in this branch."
+
+msgid "حدّد لكل مدير فرع ما يراه ويفعله. كل ميزة مفعّلة افتراضياً، وبياناته تبقى محصورة بفرعه دائماً."
+msgstr "Set what each branch manager can see and do. Every feature is on by default, and their data always stays limited to their own branch."
+
+msgid "صلاحيات أدوار الفرع"
+msgstr "Branch role permissions"
+
+msgid "صلاحيات مدراء الفروع"
+msgstr "Branch managers permissions"
+
+msgid "كلمات مرور موظفي الفرع"
+msgstr "Branch staff passwords"
+
+msgid "لا تملك صلاحية الوصول إلى هذه الصفحة."
+msgstr "You do not have permission to access this page."
+
+msgid "لا يوجد مدراء فروع بعد. أنشئ مدير فرع من إدارة المستخدمين (الدور: مدير فرع)."
+msgstr "No branch managers yet. Create one from user management (role: branch manager)."
+
+msgid "لمدير الفرع فقط: يُنشأ هذا الفرع ويُسند له تلقائياً (بدون الحاجة لصفحة فروع)."
+msgstr "Branch manager only: this branch is created and assigned automatically (no branches page needed)."
+
+msgid "هذه الصلاحيات خاصة بموظفي هذا الفرع فقط."
+msgstr "These permissions apply to this branch staff only."
+
+msgid "هوية الفرع"
+msgstr "Branch identity"
+
+msgid "هوية الفرع (الاسم والشعار)"
+msgstr "Branch identity (name and logo)"
+
+msgid "يوجد تحليل بهذا الاسم في هذا الفرع."
+msgstr "A lab test with this name already exists in this branch."
+
+msgid "يوجد تحليل بهذا الرمز في هذا الفرع."
+msgstr "A lab test with this code already exists in this branch."
+
+msgid "يوجد تخصص بهذا الاسم في هذا الفرع."
+msgstr "A specialty with this name already exists in this branch."
+
+msgid "يوجد فرع بهذا الاسم."
+msgstr "A branch with this name already exists."
+
+msgid "نظرة مدير النظام على كل الفروع"
+msgstr "System admin overview of all branches"
+
+msgid "حسابات الموظفين (كل الفروع)"
+msgstr "Staff accounts (all branches)"
+
+msgid "إجمالي المرضى (كل الفروع)"
+msgstr "Total patients (all branches)"
+
+msgid "حسابات مدراء الفروع"
+msgstr "Branch manager accounts"
+
+msgid "عدد الفروع"
+msgstr "Number of branches"
+
+msgid "مدير الفرع"
+msgstr "Branch manager"
+
+msgid "لا يوجد"
+msgstr "None"
+
+msgid "عرض لوحة هذا الفرع"
+msgstr "View this branch dashboard"
+
+msgid "تعرض هذا الفرع بصفتك مدير النظام."
+msgstr "You are viewing this branch as the system admin."
+
+msgid "مدير الفرع:"
+msgstr "Branch manager:"
+
+msgid "العودة لنظرة كل الفروع"
+msgstr "Back to all-branches overview"
+
+msgid "لهذا الفرع مدير فرع بالفعل (%(user)s). لكل فرع مدير واحد فقط."
+msgstr "This branch already has a manager (%(user)s). Each branch has only one manager."
+
+msgid "لا يمكن إنشاء مدير نظام ثانٍ: يوجد مدير نظام واحد فقط."
+msgstr "A second system admin cannot be created: there is only one system admin."
+
+msgid "الموظفون"
+msgstr "Staff"
+
+msgid "أضف مشافي كل محافظة، ثم أنشئ لكل مشفى حساب مدير فرع واحداً من إدارة المستخدمين."
+msgstr "Add the hospitals of each governorate, then create one branch manager account per hospital from user management."
+
+msgid "إضافة مشفى"
+msgstr "Add hospital"
+
+msgid "إضافة مشفى جديد"
+msgstr "Add a new hospital"
+
+msgid "اختر المشفى الذي سيديره مدير الفرع."
+msgstr "Choose the hospital this branch manager will run."
+
+msgid "الرئيسي"
+msgstr "Main"
+
+msgid "المحافظة"
+msgstr "Governorate"
+
+msgid "المشافي"
+msgstr "Hospitals"
+
+msgid "المشافي والمحافظات"
+msgstr "Hospitals and governorates"
+
+msgid "المشفى"
+msgstr "Hospital"
+
+msgid "المشفى يُحدَّد مع دور مدير فرع فقط."
+msgstr "A hospital can only be set with the branch manager role."
+
+msgid "بدون محافظة"
+msgstr "No governorate"
+
+msgid "بلا مدير بعد"
+msgstr "No manager yet"
+
+msgid "بيانات المشفى"
+msgstr "Hospital details"
+
+msgid "تعديل مشفى"
+msgstr "Edit hospital"
+
+msgid "تم حفظ المشفى."
+msgstr "Hospital saved."
+
+msgid "لا توجد مشافي بعد."
+msgstr "No hospitals yet."
+
+msgid "لا يمكن تحويل حساب موجود إلى مدير فرع؛ أنشئ حساب مدير فرع جديداً."
+msgstr "An existing account cannot be turned into a branch manager; create a new branch manager account."
+
+msgid "لمدير الفرع فقط: اختر المحافظة ثم المشفى (تُضاف المشافي من صفحة «المشافي والمحافظات»)."
+msgstr "Branch manager only: choose the governorate then the hospital (hospitals are added from the Hospitals page)."
+
+msgid "محافظة"
+msgstr "Governorate"
+
+msgid "يوجد مشفى بهذا الاسم."
+msgstr "A hospital with this name already exists."
+
+msgid "دمشق"
+msgstr "Damascus"
+
+msgid "ريف دمشق"
+msgstr "Rural Damascus"
+
+msgid "حلب"
+msgstr "Aleppo"
+
+msgid "حمص"
+msgstr "Homs"
+
+msgid "حماة"
+msgstr "Hama"
+
+msgid "اللاذقية"
+msgstr "Latakia"
+
+msgid "طرطوس"
+msgstr "Tartus"
+
+msgid "إدلب"
+msgstr "Idlib"
+
+msgid "درعا"
+msgstr "Daraa"
+
+msgid "السويداء"
+msgstr "As-Suwayda"
+
+msgid "القنيطرة"
+msgstr "Quneitra"
+
+msgid "دير الزور"
+msgstr "Deir ez-Zor"
+
+msgid "الرقة"
+msgstr "Raqqa"
+
+msgid "الحسكة"
+msgstr "Al-Hasakah"
+
+msgid "تم إلغاء طلب الشراء رقم %(order_id)s."
+msgstr "Purchase order %(order_id)s was cancelled."
+
+msgid "تأكيد إلغاء طلب الشراء؟ لا يمكن التراجع."
+msgstr "Cancel this purchase order? This cannot be undone."
+
+msgid "سبب الإلغاء"
+msgstr "Cancellation reason"
+
+msgid "إلغاء الطلب"
+msgstr "Cancel order"
+
+msgid "لا يمكن تعيين موظف على فروع تتبع مستشفيات مختلفة."
+msgstr "A staff member cannot be assigned to branches of different hospitals."
+
+msgid "لمدير المستشفى فقط: اختر المحافظة ثم المستشفى (تُضاف المستشفيات من صفحة «المشافي والمحافظات»)."
+msgstr "For the hospital manager only: choose the governorate, then the hospital (hospitals are added from the Hospitals and Governorates page)."
+
+msgid "لا تملك صلاحية إنشاء مدير مساعد."
+msgstr "You do not have permission to create an assistant manager."
+
+msgid "لا يمكن تحويل حساب موجود إلى مدير مساعد؛ أنشئ حساباً جديداً."
+msgstr "An existing account cannot be converted to an assistant manager; create a new account."
+
+msgid "اختر المستشفى الذي سيديره المدير الأساسي."
+msgstr "Choose the hospital the primary manager will run."
+
+msgid "المستشفى يُحدَّد مع دور مدير مستشفى فقط."
+msgstr "The hospital is set only with the hospital manager role."
+
+msgid "المدير الأساسي"
+msgstr "Primary manager"
+
+msgid "مدير مساعد"
+msgstr "Assistant manager"
+
+msgid "أُرسل طلب الدفع وسيؤكده مالك المنصة."
+msgstr "The payment request was sent and the platform owner will confirm it."
+
+msgid "إدارة الباقات والأسعار"
+msgstr "Manage plans and prices"
+
+msgid "إرسال دفعة"
+msgstr "Submit a payment"
+
+msgid "إرسال للتأكيد"
+msgstr "Send for confirmation"
+
+msgid "إضافة باقة"
+msgstr "Add plan"
+
+msgid "إضافة مدخل سريري"
+msgstr "Add clinical entry"
+
+msgid "إضافة مستشفى"
+msgstr "Add hospital"
+
+msgid "إنشاء المستشفى"
+msgstr "Create hospital"
+
+msgid "إيقاف (قراءة فقط)"
+msgstr "Suspend (read-only)"
+
+msgid "اسم الفرع الرئيسي"
+msgstr "Main branch name"
+
+msgid "اسم المستخدم مستخدم من قبل."
+msgstr "This username is already taken."
+
+msgid "اسم المستشفى"
+msgstr "Hospital name"
+
+msgid "اسم ولي الأمر (للقاصر)"
+msgstr "Guardian name (for minors)"
+
+msgid "اشتراك المستشفى"
+msgstr "Hospital subscription"
+
+msgid "اكتب سبب الطوارئ بوضوح (15 حرفاً على الأقل)."
+msgstr "State the emergency reason clearly (at least 15 characters)."
+
+msgid "الأسعار"
+msgstr "Prices"
+
+msgid "الاسم بالإنجليزية"
+msgstr "English name"
+
+msgid "الاشتراك"
+msgstr "Subscription"
+
+msgid "الباقات"
+msgstr "Plans"
+
+msgid "الباقات والأسعار"
+msgstr "Plans and prices"
+
+msgid "الباقة"
+msgstr "Plan"
+
+msgid "الباقة (اختياري؛ تبدأ تجربة 14 يوماً في كل الأحوال)"
+msgstr "Plan (optional; a 14-day trial starts in all cases)"
+
+msgid "الخطوة"
+msgstr "Step"
+
+msgid "الدخول لإدارة هذا المستشفى"
+msgstr "Enter to manage this hospital"
+
+msgid "الدورة"
+msgstr "Period"
+
+msgid "السجل الطبي الموحّد"
+msgstr "Unified medical record"
+
+msgid "السجل الموحّد"
+msgstr "Unified record"
+
+msgid "السعر بالدولار"
+msgstr "Price in USD"
+
+msgid "السعر بالليرة السورية"
+msgstr "Price in SYP"
+
+msgid "الشدة"
+msgstr "Severity"
+
+msgid "الغرض"
+msgstr "Purpose"
+
+msgid "الفرع الرئيسي"
+msgstr "Main branch"
+
+msgid "الفروع:"
+msgstr "Branches:"
+
+msgid "المدخلات السريرية"
+msgstr "Clinical entries"
+
+msgid "المدراء والفروع"
+msgstr "Managers and branches"
+
+msgid "المرجع"
+msgstr "Reference"
+
+msgid "المستشفى"
+msgstr "Hospital"
+
+msgid "المستشفى المستلم"
+msgstr "Receiving hospital"
+
+msgid "المستشفيات والاشتراكات"
+msgstr "Hospitals and subscriptions"
+
+msgid "المصدر"
+msgstr "Source"
+
+msgid "المعلومات المسموح بمشاركتها"
+msgstr "Information allowed to be shared"
+
+msgid "النطاق"
+msgstr "Scope"
+
+msgid "الوصف الصحيح"
+msgstr "Correct description"
+
+msgid "انتهى اشتراك المستشفى: النظام بوضع القراءة فقط. بياناتكم محفوظة؛ تواصلوا مع إدارة المنصة لتجديد الاشتراك."
+msgstr "The hospital subscription has ended: the system is read-only. Your data is safe; contact the platform administration to renew."
+
+msgid "انتهى الاشتراك وأنتم الآن في فترة السماح (7 أيام) قبل التحويل إلى القراءة فقط."
+msgstr "The subscription has ended and you are now in the 7-day grace period before the system becomes read-only."
+
+msgid "باقة"
+msgstr "Plan"
+
+msgid "بيانات الباقة"
+msgstr "Plan details"
+
+msgid "بيانات التصحيح غير صالحة."
+msgstr "The correction data is invalid."
+
+msgid "بيانات المدخل غير صالحة."
+msgstr "The entry data is invalid."
+
+msgid "بيانات الموافقة غير صالحة."
+msgstr "The consent data is invalid."
+
+msgid "تجربة مجانية"
+msgstr "Free trial"
+
+msgid "تسجيل الموافقة"
+msgstr "Record consent"
+
+msgid "تسجيل موافقة جديدة"
+msgstr "Record a new consent"
+
+msgid "تشمل معلومات مشاركة بموافقة المريض"
+msgstr "Includes information shared with patient consent"
+
+msgid "تصحيح"
+msgstr "Correct"
+
+msgid "تصحيح:"
+msgstr "Correction:"
+
+msgid "تعذّر إنشاء المستشفى؛ لم يُحفظ شيء. راجع البيانات وأعد المحاولة."
+msgstr "The hospital could not be created; nothing was saved. Review the data and try again."
+
+msgid "تم إنشاء المستشفى وبدأت تجربته المجانية."
+msgstr "The hospital was created and its free trial has started."
+
+msgid "تم التصحيح مع حفظ النسخة السابقة."
+msgstr "Corrected; the previous version was kept."
+
+msgid "تم تأكيد الدفعة وتمديد الاشتراك."
+msgstr "The payment was confirmed and the subscription extended."
+
+msgid "تم تسجيل موافقة المشاركة."
+msgstr "The sharing consent was recorded."
+
+msgid "تم حفظ الباقة."
+msgstr "The plan was saved."
+
+msgid "تم رفض الدفعة."
+msgstr "The payment was rejected."
+
+msgid "تم سحب الموافقة."
+msgstr "The consent was withdrawn."
+
+msgid "تمت إضافة المدخل السريري."
+msgstr "The clinical entry was added."
+
+msgid "تنتهي التجربة في"
+msgstr "Trial ends on"
+
+msgid "تنتهي الموافقة في"
+msgstr "Consent expires on"
+
+msgid "جارٍ الإنشاء…"
+msgstr "Creating…"
+
+msgid "جارٍ التأكيد…"
+msgstr "Confirming…"
+
+msgid "حتى"
+msgstr "Until"
+
+msgid "حدّد سعراً واحداً على الأقل (دولار أو ليرة)."
+msgstr "Set at least one price (USD or SYP)."
+
+msgid "حفظ التصحيح"
+msgstr "Save correction"
+
+msgid "دفعات بانتظار التأكيد: %(pending_total)s"
+msgstr "Payments awaiting confirmation: %(pending_total)s"
+
+msgid "دفعات معلّقة"
+msgstr "Pending payments"
+
+msgid "دفعاتي"
+msgstr "My payments"
+
+msgid "رفع الإيقاف"
+msgstr "Lift suspension"
+
+msgid "سبب التصحيح"
+msgstr "Correction reason"
+
+msgid "سبب الوصول الطارئ"
+msgstr "Emergency access reason"
+
+msgid "سجل الأحداث"
+msgstr "Event log"
+
+msgid "سحب"
+msgstr "Withdraw"
+
+msgid "سيُنشأ كل شيء دفعة واحدة وتبدأ تجربة مجانية 14 يوماً. يُطلب من المدير تغيير كلمة المرور عند أول دخول."
+msgstr "Everything is created at once and a 14-day free trial starts. The manager must change the password on first sign-in."
+
+msgid "طريقة أخذ الموافقة"
+msgstr "Consent method"
+
+msgid "عدد الموظفين:"
+msgstr "Staff count:"
+
+msgid "عملة الدفع"
+msgstr "Payment currency"
+
+msgid "فتح وصول طارئ"
+msgstr "Open emergency access"
+
+msgid "فترة سماح"
+msgstr "Grace period"
+
+msgid "فعّال"
+msgstr "Active"
+
+msgid "فعّالة"
+msgstr "Active"
+
+msgid "فُتح وصول طارئ لمدة ساعتين وسيُراجع من مدير المستشفى."
+msgstr "Emergency access was opened for two hours and will be reviewed by the hospital manager."
+
+msgid "قراءة فقط"
+msgstr "Read-only"
+
+msgid "لا باقات بعد."
+msgstr "No plans yet."
+
+msgid "لا توجد مستشفيات بعد."
+msgstr "No hospitals yet."
+
+msgid "لا دفعات."
+msgstr "No payments."
+
+msgid "لا مدخلات سريرية بعد."
+msgstr "No clinical entries yet."
+
+msgid "لا موافقات."
+msgstr "No consents."
+
+msgid "لا يوجد سعر لهذه الباقة بهذه العملة."
+msgstr "This plan has no price in this currency."
+
+msgid "لديك دفعات معلّقة كثيرة؛ انتظر تأكيدها."
+msgstr "You have many pending payments; wait for their confirmation."
+
+msgid "للحالات الطارئة فقط: يُفتح لمدة ساعتين، ويُسجَّل ويراجعه مدير المستشفى."
+msgstr "For emergencies only: opened for two hours, logged and reviewed by the hospital manager."
+
+msgid "لوحة مالك المنصة"
+msgstr "Platform owner console"
+
+msgid "مالك المنصة"
+msgstr "Platform owner"
+
+msgid "مدفوع حتى"
+msgstr "Paid until"
+
+msgid "مراجعة وتأكيد"
+msgstr "Review and confirm"
+
+msgid "مرجع الدفع/الحوالة"
+msgstr "Payment or transfer reference"
+
+msgid "مستشفى"
+msgstr "Hospital"
+
+msgid "مسحوبة"
+msgstr "Withdrawn"
+
+msgid "ملاحظة"
+msgstr "Note"
+
+msgid "من مستشفاك فقط"
+msgstr "From your hospital only"
+
+msgid "موافقات المشاركة الصادرة"
+msgstr "Outgoing sharing consents"
+
+msgid "موقوف يدوياً"
+msgstr "Manually suspended"
+
+msgid "هذه الصفحة لمالك المنصة فقط."
+msgstr "This page is for the platform owner only."
+
+msgid "هذه الصفحة لمدير المستشفى."
+msgstr "This page is for the hospital manager."
+
+msgid "وصول طارئ"
+msgstr "Emergency access"
+
+msgid "وصول طارئ مفتوح"
+msgstr "Emergency access open"
+
+msgid "يوجد مستشفى بهذا الاسم."
+msgstr "A hospital with this name already exists."
+
+msgid "الحساسية"
+msgstr "Allergies"
+
+msgid "الأمراض المزمنة"
+msgstr "Chronic conditions"
+
+msgid "الأدوية الحالية"
+msgstr "Current medications"
+
+msgid "استمرارية الرعاية"
+msgstr "Continuity of care"
+
+msgid "رأي طبي ثانٍ"
+msgstr "Second medical opinion"
+
+msgid "موافقة خطية موقّعة"
+msgstr "Signed written consent"
+
+msgid "موافقة شفهية موثَّقة"
+msgstr "Documented verbal consent"
+
+msgid "موافقة ولي الأمر"
+msgstr "Guardian consent"
+
+msgid "حساسية"
+msgstr "Allergy"
+
+msgid "مرض مزمن"
+msgstr "Chronic condition"
+
+msgid "دواء حالي"
+msgstr "Current medication"
+
+msgid "شهري"
+msgstr "Monthly"
+
+msgid "سنوي"
+msgstr "Yearly"
+
+msgid "دولار أمريكي"
+msgstr "US dollar"
+
+msgid "ليرة سورية"
+msgstr "Syrian pound"
+
+msgid "معلّقة"
+msgstr "Pending"
+
+msgid "مؤكَّدة"
+msgstr "Confirmed"
+
+msgid "مرفوضة"
+msgstr "Rejected"
+
+msgid "مدير أساسي"
+msgstr "Primary manager"
+
+msgid "موظف"
+msgstr "Staff"
+
+msgid "مالك المنصة لا يصل إلى البيانات السريرية للمستشفيات."
+msgstr "The platform owner cannot access hospitals' clinical data."
+
+msgid "بدأت التجربة المجانية لهذا المستشفى."
+msgstr "The free trial has started for this hospital."
+
+msgid "بحاجة لمراجعة المالك: لا تجربة ولا اشتراك معتمد لهذا المستشفى القائم (قراءة فقط حتى تقرر)."
+msgstr "Needs owner review: no trial or approved subscription for this existing hospital (read-only until you decide)."
+
+msgid "بدء التجربة المجانية (14 يوماً)"
+msgstr "Start free trial (14 days)"
+
+msgid "إدارة المستشفى"
+msgstr "Hospital administration"
+
+msgid "إضافة مدير مساعد"
+msgstr "Add assistant manager"
+
+msgid "اتركها فارغة للإبقاء على كلمة المرور الحالية."
+msgstr "Leave empty to keep the current password."
+
+msgid "اسم المستخدم مستخدم مسبقاً."
+msgstr "This username is already taken."
+
+msgid "الصلاحيات الإدارية"
+msgstr "Administrative permissions"
+
+msgid "الصلاحيات الإدارية الممنوحة"
+msgstr "Granted administrative permissions"
+
+msgid "الفروع المسموحة"
+msgstr "Allowed branches"
+
+msgid "الكنية"
+msgstr "Last name"
+
+msgid "المدير المساعد يُنشأ من واجهة المديرين المساعدين."
+msgstr "Assistant managers are created from the assistant managers page."
+
+msgid "المديرون المساعدون"
+msgstr "Assistant managers"
+
+msgid "بلا فروع"
+msgstr "No branches"
+
+msgid "بيانات المدير المساعد"
+msgstr "Assistant manager details"
+
+msgid "تم حفظ المدير المساعد."
+msgstr "Assistant manager saved."
+
+msgid "كلمة المرور مطلوبة."
+msgstr "Password is required."
+
+msgid "لا شيء مفعّل افتراضياً: امنح فقط ما يلزم."
+msgstr "Nothing is enabled by default: grant only what is needed."
+
+msgid "لا مديرين مساعدين بعد."
+msgstr "No assistant managers yet."
+
+msgid "هذه الصفحة للمدير الأساسي للمستشفى فقط."
+msgstr "This page is for the hospital primary manager only."
+
+msgid "إنشاء المستشفى يتم من معالج لوحة المنصة فقط."
+msgstr "Hospitals are created only from the platform console wizard."
+
+msgid "يُنشأ المستشفى من معالج لوحة المنصة (5 خطوات) مع مديره الأساسي وفرعه الرئيسي واشتراكه."
+msgstr "Hospitals are created from the platform console wizard (5 steps) together with their primary manager, main branch and subscription."
+
+msgid "عدد الأيام"
+msgstr "Number of days"
+
+msgid "مدة التمديد بالأيام"
+msgstr "Extension duration in days"
+
+msgid "الهوية الموحّدة"
+msgstr "Unified identity"
+
+msgid "المشاركة بين المستشفيات معطّلة حالياً؛ الربط يُسجَّل ولا يكشف أي بيانات."
+msgstr "Cross-hospital sharing is currently disabled; linking is logged and exposes no data."
+
+msgid "فكّ الربط (دون حذف أي سجل طبي)"
+msgstr "Unlink (no medical record is deleted)"
+
+msgid "ربط بهوية موجودة"
+msgstr "Link to an existing identity"
+
+msgid "رقم الهوية الموحّدة (يقدّمه المريض)"
+msgstr "Unified identity number (provided by the patient)"
+
+msgid "أساس التحقق من الهوية"
+msgstr "Identity verification basis"
+
+msgid "أساس موافقة المريض على الربط"
+msgstr "Basis of the patient's consent to the link"
+
+msgid "سبب فكّ الربط"
+msgstr "Reason for unlinking"
+
+msgid "بطاقة شخصية / هوية وطنية"
+msgstr "ID card / national identity"
+
+msgid "جواز سفر"
+msgstr "Passport"
+
+msgid "دفتر العائلة"
+msgstr "Family book"
+
+msgid "مستند رسمي آخر"
+msgstr "Other official document"
+
+msgid "تم ربط ملف المريض بهويته الموحّدة وتسجيل العملية."
+msgstr "The patient file was linked to the unified identity and the operation was logged."
+
+msgid "تم فكّ الربط دون حذف أي سجل طبي."
+msgstr "Unlinked without deleting any medical record."
+
+msgid "بيانات الربط غير صالحة."
+msgstr "Invalid link data."
+
+msgid "اكتب سبب فكّ الربط."
+msgstr "Write the reason for unlinking."
+
+msgid "تعذّر التحقق: رقم الهوية الموحّدة أو البيانات غير مطابقة."
+msgstr "Verification failed: the unified identity number or data do not match."
+
+msgid "اختر أساس التحقق من الهوية."
+msgstr "Choose the identity verification basis."
+
+msgid "وثّق أساس موافقة المريض على الربط (مثلاً: حضر شخصياً ووافق خطياً)."
+msgstr "Document the basis of the patient's consent to the link (e.g. attended in person and consented in writing)."
+
+msgid "ملف المريض غير مرتبط بملفات في مستشفيات أخرى."
+msgstr "The patient file is not linked to files in other hospitals."
+
+msgid "ملف المريض مرتبط أصلاً بهوية تضم ملفات أخرى؛ يلزم فكّ الربط أولاً."
+msgstr "The patient file is already linked to an identity with other files; unlink first."
+
+msgid "لا يُحفظ مريض بلا مستشفى (لا يُخمَّن المستشفى)."
+msgstr "A patient cannot be saved without a hospital (the hospital is never guessed)."
+
+msgid "فرع المريض يجب أن يتبع مستشفاه."
+msgstr "The patient's branch must belong to the patient's hospital."
+
+msgid "لا يمكن ضمّ مريض إلى فرع تابع لمستشفى آخر؛ المشاركة بين المستشفيات عبر السجل الموحّد بموافقة فقط."
+msgstr "A patient cannot be added to a branch of another hospital; cross-hospital sharing is only via the unified record with consent."
+
+msgid "لا مدة معتمدة للباقة: أدخل عدد الأيام (إلزامي)"
+msgstr "No approved duration for this plan: enter the number of days (required)"
+
+msgid "المدة المهيّأة للباقة: %(d)s يوماً (اتركه فارغاً لاعتمادها، أو أدخل مدة أخرى)"
+msgstr "Configured plan duration: %(d)s days (leave empty to use it, or enter another duration)"
+
+msgid "طريقة توثيق موافقة المريض"
+msgstr "Patient consent documentation method"
+
+msgid "نموذج موافقة ورقي موقّع"
+msgstr "Signed paper consent form"
+
+msgid "توقيع إلكتروني موثّق"
+msgstr "Verified electronic signature"
+
+msgid "رقم نموذج/مرجع الموافقة"
+msgstr "Consent form number / reference"
+
+msgid "أؤكد أن المريض نفسه وافق على الربط بعد التحقق من هويته"
+msgstr "I confirm the patient personally consented to the link after identity verification"
+
+msgid "وثّق موافقة المريض: الطريقة ومرجع النموذج وتأكيد الموافقة (نص حر وحده لا يكفي)."
+msgstr "Document the patient's consent: method, form reference and confirmation (free text alone is not enough)."
+
+msgid "لا صلاحيات إدارية ممنوحة"
+msgstr "No administrative permissions granted"
+
+msgid "مراجعة الوصول الطارئ"
+msgstr "Emergency access review"
+
+msgid "السجل الموحّد"
+msgstr "Unified record"
+
+msgid "المستخدم"
+msgstr "User"
+
+msgid "السبب"
+msgstr "Reason"
+
+msgid "الوقت"
+msgstr "Time"
+
+msgid "الحالة"
+msgstr "Status"
+
+msgid "تمت المراجعة"
+msgstr "Reviewed"
+
+msgid "بانتظار المراجعة"
+msgstr "Pending review"
+
+msgid "تسجيل المراجعة"
+msgstr "Record review"
+
+msgid "لا توجد حالات وصول طارئ."
+msgstr "No emergency access cases."
+
+msgid "سُجّلت مراجعة الوصول الطارئ."
+msgstr "Emergency access review recorded."
+
+msgid "بوابة المريض مخصصة لحساب المريض نفسه."
+msgstr "The patient portal is for the patient's own account only."
+
+msgid "اختر مستشفى من لوحة المنصة أولاً لعرض بياناته وإدارتها."
+msgstr "Choose a hospital from the platform dashboard first to view and manage its data."
+
+msgid "اختر فرعاً محدداً من الشريط العلوي قبل إجراء أي تعديل."
+msgstr "Choose a specific branch from the top bar before making any change."
+
+msgid "المستشفى غير موجود أو غير فعّال."
+msgstr "The hospital does not exist or is not active."
+
+msgid "سياق مالك المنصة"
+msgstr "Platform owner context"
+
+msgid "نوع الحساب"
+msgstr "Account type"
+
+msgid "اختيار مستشفى آخر"
+msgstr "Choose another hospital"
+
+msgid "العودة إلى لوحة المنصة"
+msgstr "Back to the platform dashboard"
+
+msgid "المستشفيات"
+msgstr "Hospitals"
+
+msgid "اشتراكات فعّالة"
+msgstr "Active subscriptions"
+
+msgid "اشتراكات موقوفة (قراءة فقط)"
+msgstr "Suspended subscriptions (read-only)"
+
+msgid "إجمالي الإيرادات"
+msgstr "Total revenue"
+
+msgid "طلبات الأشعة"
+msgstr "Radiology orders"
+
+msgid "وصفات الصيدلية"
+msgstr "Pharmacy prescriptions"
+
+msgid "آخر نشاط للمالك"
+msgstr "Latest owner activity"
+
+msgid "لفتح بقية الواجهات (المرضى، المواعيد، الفواتير، الأطباء…) اضغط «إدارة المستشفى» في صف المستشفى المطلوب؛ بعدها تملك صلاحيات كاملة داخله."
+msgstr "To open the other pages (patients, appointments, invoices, doctors…) press «Hospital administration» on the hospital row; you then have full permissions inside it."
+
+msgid "سلة المحذوفات"
+msgstr "Trash"
+
+msgid "سلة المحذوفات | المركز الطبي"
+msgstr "Trash | Medical Center"
+
+msgid "الحسابات المنقولة للسلة معطّلة ولا يمكنها الدخول. يمكنك استعادتها في أي وقت."
+msgstr "Accounts in the trash are disabled and cannot sign in. You can restore them at any time."
+
+msgid "الحذف النهائي لمالك المنصة فقط، ولا يتم إلا لحساب بلا سجلات مرتبطة."
+msgstr "Permanent deletion is for the platform owner only and applies only to accounts with no linked records."
+
+msgid "العودة إلى المستخدمين"
+msgstr "Back to users"
+
+msgid "الحسابات المحذوفة"
+msgstr "Deleted accounts"
+
+msgid "تاريخ النقل للسلة"
+msgstr "Moved to trash on"
+
+msgid "نُقل بواسطة"
+msgstr "Moved by"
+
+msgid "سيُستعاد هذا الحساب ويُفعَّل. هل أنت متأكد؟"
+msgstr "This account will be restored and activated. Are you sure?"
+
+msgid "حذف نهائي لا رجعة فيه. هل أنت متأكد؟"
+msgstr "Permanent deletion cannot be undone. Are you sure?"
+
+msgid "استعادة"
+msgstr "Restore"
+
+msgid "حذف نهائي"
+msgstr "Delete permanently"
+
+msgid "السلة فارغة"
+msgstr "The trash is empty"
+
+msgid "سيُنقل هذا الحساب إلى سلة المحذوفات ويُعطَّل فوراً. هل أنت متأكد؟"
+msgstr "This account will be moved to the trash and disabled immediately. Are you sure?"
+
+msgid "نقل إلى السلة"
+msgstr "Move to trash"
+
+msgid "لا يمكنك حذف حسابك الحالي."
+msgstr "You cannot delete your own account."
+
+msgid "لا يمكن حذف حساب مالك المنصة."
+msgstr "The platform owner account cannot be deleted."
+
+msgid "لا يمكن حذف حساب مدير. غيّر دوره أولاً أو تواصل مع مالك المنصة."
+msgstr "A manager account cannot be deleted. Change its role first or contact the platform owner."
+
+msgid "تم نقل الحساب إلى سلة المحذوفات."
+msgstr "The account was moved to the trash."
+
+msgid "تمت استعادة الحساب وتفعيله."
+msgstr "The account was restored and activated."
+
+msgid "الحذف النهائي لمالك المنصة فقط."
+msgstr "Permanent deletion is for the platform owner only."
+
+msgid "للحساب سجلات مرتبطة، لذلك يبقى مؤرشفاً في السلة ولا يُحذف نهائياً."
+msgstr "This account has linked records, so it stays archived in the trash and is not permanently deleted."
+
+msgid "تم حذف الحساب نهائياً."
+msgstr "The account was permanently deleted."
+
+msgid "نُقل للسلة بواسطة"
+msgstr "Moved to trash by"
+
+msgid "نقل %(username)s إلى سلة المحذوفات"
+msgstr "Move %(username)s to trash"

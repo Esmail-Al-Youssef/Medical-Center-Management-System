@@ -1,0 +1,10 @@
+{% load i18n %}
+{# بطاقة إحصاء: value, label, icon, tone، واختيارياً change وnote وanimate #}
+<div class="mc-stat-card mc-stat-{{ tone }}"{% if note %} title="{{ note }}"{% endif %}>
+    <span class="mc-stat-icon" aria-hidden="true"><svg class="mc-i mc-i-lg"><use href="#i-{{ icon }}"/></svg></span>
+    <div>
+        <div class="mc-stat-value"{% if animate %} data-count="{{ value }}"{% if count_decimals %} data-count-decimals="{{ count_decimals }}"{% endif %}{% endif %}>{{ value }}{% if suffix %}<span class="mc-stat-suffix">{{ suffix }}</span>{% endif %}</div>
+        <div class="mc-stat-label">{{ label }}</div>
+        {% if change %}<div class="mc-stat-change mc-change-{{ change.direction }}">{% if change.direction == "up" %}↑{% elif change.direction == "down" %}↓{% else %}→{% endif %} {{ change.value }}{% trans "٪" %}</div>{% endif %}
+    </div>
+</div>

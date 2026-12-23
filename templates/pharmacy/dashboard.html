@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "الصيدلية | المركز الطبي" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+<section class="mc-hero" aria-label="{% trans 'الصيدلية' %}">
+  <svg class="mc-hero-pulse" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60h120l18-38 26 78 22-44 14 4h200" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="mc-hero-chip"><svg class="mc-i"><use href="#i-pill"/></svg>{{ medication_count }}{% trans " دواء فعال" %}</span>
+  <h1>{% trans "إدارة الصيدلية" %}</h1>
+  <p>{% trans "الأدوية والمخزون والوصفات والصرف" %}</p>
+</section>
+<nav class="mc-quick" aria-label="{% trans 'إجراءات الصيدلية' %}">
+  <a href="{% url 'pharmacy:medication_list' %}"><svg class="mc-i"><use href="#i-pill"/></svg>{% trans "دليل الأدوية والمخزون" %}</a>
+  <a href="{% url 'pharmacy:prescription_list' %}"><svg class="mc-i"><use href="#i-record"/></svg>{% trans "الوصفات الطبية والصرف" %}</a>
+  <a href="{% url 'pharmacy:stock_receive' %}"><svg class="mc-i"><use href="#i-box"/></svg>{% trans "استلام مخزون" %}</a>
+  <a href="{% url 'pharmacy:prescription_create' %}"><svg class="mc-i"><use href="#i-plus"/></svg>{% trans "إنشاء وصفة طبية" %}</a>
+  <a href="{% url 'pharmacy:purchase_order_list' %}"><svg class="mc-i"><use href="#i-truck"/></svg>{% trans "المشتريات والموردون" %}</a>
+</nav>
+<div class="row g-4">
+  <div class="col-lg-6"><section class="mc-panel"><div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-box"/></svg>{% trans "تنبيهات انخفاض المخزون" %}</h2></div><div class="mc-panel-body">{% if low_stock %}<ul class="list-group list-group-flush">{% for medication in low_stock %}<li class="list-group-item d-flex justify-content-between px-0"><span>{{ medication.name }}</span><span class="mc-badge mc-badge-warning">{% trans "المتاح " %}{{ medication.stock_qty|default:0 }}{% trans " / الحد " %}{{ medication.reorder_level }}</span></li>{% endfor %}</ul>{% else %}<div class="mc-empty-state"><svg class="mc-i"><use href="#i-shield"/></svg><strong>{% trans "لا توجد أدوية تحت حد إعادة الطلب." %}</strong></div>{% endif %}</div></section></div>
+  <div class="col-lg-6"><section class="mc-panel"><div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-calendar"/></svg>{% trans "أقرب التشغيلات انتهاءً" %}</h2></div><div class="mc-panel-body">{% if expiring_batches %}<ul class="list-group list-group-flush">{% for batch in expiring_batches %}<li class="list-group-item d-flex justify-content-between px-0"><span>{{ batch.medication.name }} · {{ batch.batch_number }}</span><span class="mc-badge mc-badge-muted">{{ batch.expiry_date }} ({{ batch.quantity }})</span></li>{% endfor %}</ul>{% else %}<div class="mc-empty-state"><svg class="mc-i"><use href="#i-box"/></svg><strong>{% trans "لا توجد تشغيلات مسجلة." %}</strong></div>{% endif %}</div></section></div>
+</div>
+<section class="mc-panel mt-4"><div class="mc-panel-head"><h2><svg class="mc-i"><use href="#i-truck"/></svg>{% trans "طلبات الشراء بانتظار الاستلام" %}</h2><a class="btn btn-sm btn-outline-primary" href="{% url 'pharmacy:purchase_order_list' %}">{% trans "عرض الكل" %}</a></div><div class="mc-panel-body">{% if draft_purchase_orders %}<ul class="list-group list-group-flush">{% for order in draft_purchase_orders %}<li class="list-group-item d-flex justify-content-between px-0"><span>{% trans "طلب #" %}{{ order.pk }} · {{ order.supplier.name }}</span><span class="mc-badge mc-badge-warning">{% trans "مسودة" %}</span></li>{% endfor %}</ul>{% else %}<div class="mc-empty-state"><svg class="mc-i"><use href="#i-truck"/></svg><strong>{% trans "لا توجد طلبات بانتظار الاستلام." %}</strong></div>{% endif %}</div></section>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% load humanize i18n static ui_i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+{% trans "غير محدد" as unknown_label %}
+{% trans "غير مسجل" as unrecorded_label %}
+{% trans "لم تُدخل بعد" as not_entered_label %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANGUAGE }}" dir="{% if CURRENT_LANGUAGE == 'ar' %}rtl{% else %}ltr{% endif %}" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{% static 'css/mc-tokens.css' %}">
+<script type="module" src="{% static 'js/mc-theme-init.js' %}" defer></script>
+<script type="module" src="{% static 'js/print.js' %}" defer></script>
+{% with order_number=order.pk %}<title>{% blocktrans with number=order_number %}تقرير مخبري - الطلب رقم {{ number }}{% endblocktrans %}</title>{% endwith %}
+<style>
+body{font-family:Tahoma,Arial,sans-serif;color:var(--ink);margin:28px;line-height:1.8;background:var(--surface-strong)}
+.header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--line);padding:0 0 16px;margin-bottom:22px;background:var(--surface-soft);color:var(--ink);padding:22px;border-radius:14px}
+h1{font-size:22px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:18px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-top:18px;background:var(--surface-strong);border-radius:12px;overflow:hidden}th,td{border:1px solid var(--line);padding:9px;text-align:end}th{background:var(--surface-soft);color:var(--ink)}
+.status{font-weight:bold;padding:4px 8px;border-radius:4px}.final{color:var(--emerald)}.draft{color:var(--danger)}
+.footer{margin-top:36px;border-top:2px solid var(--line);padding-top:12px;font-size:12px;color:var(--muted)}
+.actions{margin-bottom:18px}.actions button{background:var(--mc-banner);border:0;color:var(--ink);border-radius:8px;padding:9px 16px;font-weight:bold;cursor:pointer}/* Printer-only monochrome token overrides: preserve legibility on white paper. */
+@media print{:root{--page:var(--mc-print-page);--page-2:var(--mc-print-page);--surface:var(--mc-print-surface);--surface-strong:var(--mc-print-surface);--surface-soft:var(--mc-print-surface-soft);--line:var(--mc-print-line);--line-strong:var(--mc-print-line-strong);--ink:var(--mc-print-ink);--muted:var(--mc-print-muted);--teal:var(--mc-print-ink);--cyan:var(--mc-print-ink);--emerald:var(--mc-print-ink);--danger:var(--mc-print-ink);--mc-banner:var(--mc-print-surface)}html,body{margin:12mm;background:var(--mc-print-page);color:var(--mc-print-ink)}.header{print-color-adjust:exact}.actions{display:none}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.header{display:block}}
+</style>
+</head>
+<body>
+<div class="actions"><button type="button" data-print-trigger>{% trans "طباعة التقرير" %}</button></div>
+<header class="header"><div>{% if clinic.has_logo %}<img src="{% url 'clinic_logo' %}?b={{ clinic.branch_id }}" alt="" style="max-height:56px;max-width:160px"><br>{% endif %}<h1>{% trans "تقرير نتائج مخبرية" %}</h1><div class="muted">{{ clinic.display_name }}{% if clinic.phone %} · <span dir="ltr">{{ clinic.phone }}</span>{% endif %}</div></div><div>{% trans "رقم الطلب:" %} <strong>#{{ order.pk }}</strong><br>{% trans "التاريخ:" %} {{ order.created_at|date:"Y-m-d H:i" }}</div></header>
+<div class="grid">
+<div><strong>{% trans "اسم المريض:" %}</strong> {{ order.patient.full_name }}</div>
+<div><strong>{% trans "الرقم الطبي:" %}</strong> {{ order.patient.medical_number }}</div>
+<div><strong>{% trans "الطبيب الطالب:" %}</strong> {{ order.ordered_by|default:unknown_label }}</div>
+<div><strong>{% trans "الأولوية:" %}</strong> {{ order.get_priority_display|choice_label }}</div>
+<div><strong>{% trans "حالة الطلب:" %}</strong> {{ order.get_status_display|choice_label }}</div>
+<div><strong>{% trans "سحب العينة:" %}</strong> {{ order.collected_at|date:"Y-m-d H:i"|default:unrecorded_label }}</div>
+</div>
+<p><strong>{% trans "حالة التقرير:" %}</strong> {% if is_final %}<span class="status final">{% trans "نتائج معتمدة" %}</span>{% else %}<span class="status draft">{% trans "نسخة غير نهائية، توجد نتائج غير معتمدة" %}</span>{% endif %}</p>
+<table><thead><tr><th>{% trans "التحليل" %}</th><th>{% trans "النتيجة" %}</th><th>{% trans "الوحدة" %}</th><th>{% trans "المجال المرجعي" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "اعتماد النتيجة" %}</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.test.name }}</td><td>{{ item.result_value|default:not_entered_label }}</td><td>{{ item.unit_snapshot|default:"-" }}</td><td>{{ item.reference_range_snapshot|default:"-" }}</td><td>{{ item.get_status_display|choice_label }}</td><td>{% if item.verified_by %}{{ item.verified_by.get_full_name|default:item.verified_by.username }}<br>{{ item.verified_at|date:"Y-m-d H:i" }}{% else %}{% trans "غير معتمدة" %}{% endif %}</td></tr>{% empty %}<tr><td colspan="6">{% trans "لا توجد تحاليل ضمن هذا الطلب." %}</td></tr>{% endfor %}
+</tbody></table>
+{% if order.clinical_notes and not patient_view %}<p><strong>{% trans "ملاحظات سريرية:" %}</strong> {{ order.clinical_notes|linebreaksbr }}</p>{% endif %}
+<footer class="footer">{% trans "هذا التقرير مستخرج من النظام. لا يُعد نهائياً للاستخدام الطبي إلا عند اعتماد جميع النتائج من صاحب الصلاحية وفق سياسة المركز." %}</footer>
+</body></html>

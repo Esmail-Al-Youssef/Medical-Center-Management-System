@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "بحث دقيق عن مريض" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "السجل المشترك" as page_chip %}{% trans "بحث دقيق عن مريض" as page_title %}{% trans "ابحث بالرقم الوطني أو الرقم الطبي، أو للطفل: الاسم الثلاثي مع اسم الأم وتاريخ الميلاد. لا تظهر قائمة مرضى." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow">
+  <form method="get" role="search" class="mc-panel-body" autocomplete="off">
+    <div class="mc-form-grid">
+      <div class="mc-form-span"><label for="lk-q">{% trans "الرقم الوطني / الرقم الطبي / الاسم الثلاثي" %}</label><input type="search" id="lk-q" name="q" value="{{ request.GET.q }}" class="form-control" required></div>
+      <div><label for="lk-mother">{% trans "اسم الأم (للبحث بالاسم)" %}</label><input type="search" id="lk-mother" name="mother" value="{{ request.GET.mother }}" class="form-control"></div>
+      <div><label for="lk-birth">{% trans "تاريخ الميلاد (للبحث بالاسم)" %}</label><input type="date" id="lk-birth" name="birth" value="{{ request.GET.birth }}" class="form-control"></div>
+    </div>
+    <div class="mt-3"><button type="submit" class="btn btn-primary px-4">{% trans "بحث" %}</button></div>
+  </form>
+</section>
+{% if throttled %}
+<div class="alert alert-warning mt-3" role="alert">{% trans "تجاوزت الحد المسموح لعمليات البحث. حاول بعد قليل." %}</div>
+{% elif searched %}
+<section class="mc-panel mt-3"><div class="mc-panel-body">
+  {% if result %}
+  <p class="mb-2"><strong>{{ result.full_name }}</strong> <span dir="ltr">{{ result.medical_number }}</span> — {{ result.birth_date }}</p>
+  {% if can_open %}<a class="btn btn-primary" href="{% url 'patients:patient_detail' result.pk %}">{% trans "فتح الملف" %}</a>
+  {% else %}
+  <form method="post" action="{% url 'patients:patient_share' result.pk %}">{% csrf_token %}
+    <input type="hidden" name="q" value="{{ request.GET.q }}"><input type="hidden" name="mother" value="{{ request.GET.mother }}"><input type="hidden" name="birth" value="{{ request.GET.birth }}">
+    <button type="submit" class="btn btn-primary">{% trans "إضافة لفرعي" %}</button>
+  </form>
+  {% endif %}
+  {% else %}
+  <p class="mb-0">{% trans "لا توجد مطابقة دقيقة. تأكد من البيانات." %}</p>
+  {% endif %}
+</div></section>
+{% endif %}
+</div>
+{% endblock %}

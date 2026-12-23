@@ -1,0 +1,236 @@
+{% load static i18n %}
+{% if is_system_overview %}
+<section class="mc-panel mb-3" aria-labelledby="sysOverviewTitle"><div class="mc-panel-body">
+  <h2 class="h5 mb-3" id="sysOverviewTitle">{% trans "نظرة مدير النظام على كل الفروع" %}</h2>
+  <div class="mc-role-kpi-grid">
+    {% trans "حسابات الموظفين (كل الفروع)" as s1 %}{% trans "إجمالي المرضى (كل الفروع)" as s2 %}{% trans "حسابات مدراء الفروع" as s3 %}{% trans "عدد الفروع" as s4 %}
+    <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=sys_staff_count label=s1 icon="users" tone="blue" %}</div>
+    <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=sys_patient_count label=s2 icon="users" tone="green" %}</div>
+    <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=sys_manager_count label=s3 icon="shield" tone="purple" %}</div>
+    <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=sys_branch_count label=s4 icon="queue" tone="teal" %}</div>
+  </div>
+  <div class="table-responsive mt-3"><table class="table mc-table align-middle">
+    <thead><tr><th>{% trans "الفرع" %}</th><th>{% trans "مدير الفرع" %}</th><th>{% trans "الموظفون" %}</th><th>{% trans "المرضى" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for row in sys_branch_rows %}
+      <tr>
+        <td>{{ row.branch.name }}</td>
+        <td>{% for m in row.managers %}{{ m.get_full_name|default:m.username }}{% if not forloop.last %}، {% endif %}{% empty %}<span class="text-muted">{% trans "لا يوجد" %}</span>{% endfor %}</td>
+        <td>{{ row.staff_count }}</td>
+        <td>{{ row.patients_count }}</td>
+        <td><form method="post" action="{% url 'dashboard:switch_branch' %}" data-no-busy>{% csrf_token %}
+          <input type="hidden" name="branch" value="{{ row.branch.pk }}"><input type="hidden" name="next" value="{% url 'dashboard:home' %}">
+          <button type="submit" class="btn btn-sm btn-primary">{% trans "عرض لوحة هذا الفرع" %}</button></form></td>
+      </tr>
+    {% endfor %}
+    </tbody></table></div>
+</div></section>
+{% endif %}
+{% trans "إجمالي المرضى" as total_patients_label %}
+{% trans "تغيّر تسجيلات المرضى الجدد خلال آخر 30 يوماً مقارنة بالـ30 يوماً السابقة" as patients_change_note %}
+{% trans "إجمالي الزيارات" as total_visits_label %}
+{% trans "تغيّر الزيارات المسجلة خلال آخر 30 يوماً مقارنة بالـ30 يوماً السابقة" as visits_change_note %}
+{% trans "الأطباء" as doctors_label %}
+{% trans "التخصصات الطبية" as specialties_label %}
+{% trans "مواعيد آخر 7 أيام" as appointments_week_label %}
+{% trans "تغيّر عدد المواعيد غير الملغاة في آخر 7 أيام مقارنة بالـ7 أيام السابقة" as appointments_change_note %}
+{% trans "تحويلات مفتوحة" as open_referrals_label %}
+{% trans "متابعات متأخرة" as overdue_followups_label %}
+{% trans "طلبات المختبر قيد العمل" as lab_pending_label %}
+{% trans "إجمالي الفوترة" as billed_total_label %}
+{% trans "إجمالي التحصيل" as collected_total_label %}
+{% trans "الرصيد المستحق" as outstanding_balance_label %}
+{% trans "المواعيد خلال آخر 7 أيام" as daily_appointments_title %}
+{% trans "مرحباً بك في مركزك الطبي" as welcome_title %}
+{% trans "ملخص يوم العمل" as focus_kicker %}
+{% trans "تركيز اليوم" as focus_title %}
+{% trans "إنجاز مواعيد اليوم" as focus_svg_title %}
+{% trans "يمثل الجزء الملون نسبة المواعيد المكتملة من إجمالي مواعيد اليوم." as focus_svg_description %}
+{% trans "مكتمل" as completed_label %}
+{% trans "موعد ضمن جدول اليوم" as appointments_today_note %}
+{% trans "لا توجد مواعيد مسجلة لهذا اليوم." as no_appointments_today %}
+{% trans "إجراءات سريعة" as quick_actions_label %}
+{% trans "المرضى" as patients_action_label %}
+{% trans "المواعيد" as appointments_action_label %}
+{% trans "الاستقبال والانتظار" as reception_action_label %}
+{% trans "المتابعات" as followups_action_label %}
+{% trans "التحويلات" as referrals_action_label %}
+{% trans "إدارة المستخدمين" as staff_action_label %}
+{% trans "فواتير المرضى" as invoices_action_label %}
+{% trans "التقارير المالية" as financial_action_label %}
+{% trans "المحاسبة والصندوق" as accounting_action_label %}
+{% trans "لوحة المؤشرات الرئيسية" as kpi_section_label %}
+{% trans "المواعيد حسب التخصص" as specialty_chart_title %}
+{% trans "توزيع المواعيد حسب التخصص" as specialty_chart_description %}
+{% trans "لا توجد مواعيد بعد" as no_specialty_appointments %}
+{% trans "سيظهر التوزيع عند تسجيل مواعيد." as specialty_empty_note %}
+{% trans "لا توجد أنشطة بعد" as no_activities_title %}
+{% trans "ستظهر هنا أحدث السجلات المنشأة." as no_activities_note %}
+{% trans "لا توجد مواعيد للعيادات بعد" as no_clinic_appointments %}
+{% trans "توزيع المرضى حسب الجنس" as gender_chart_title %}
+{% trans "ذكور" as male_label %}
+{% trans "إناث" as female_label %}
+{% trans "لا يوجد مرضى مسجلون بعد" as no_registered_patients %}
+{% trans "نسبة التحصيل من الفوترة" as collection_chart_title %}
+{% trans "لا توجد فواتير بعد" as no_invoices_title %}
+{% trans "ستظهر نسبة التحصيل هنا عند تسجيل فواتير ودفعات." as no_collection_note %}
+{% trans "من الفوترة محصّل" as collected_share_label %}
+{% trans "المحصّل:" as collected_legend_label %}
+{% trans "المستحق:" as outstanding_legend_label %}
+{% trans "الإجمالي المفوتر:" as billed_legend_label %}
+{% trans "موعد" as appointment_unit %}
+{% trans "مريض" as patient_unit %}
+{% trans "منتهٍ من" as clinic_completed_label %}
+{% trans "أحدث الأنشطة" as activities_title %}
+{% trans "أداء العيادات" as clinic_performance_title %}
+{% trans "المرضى حسب الجنس" as patients_gender_title %}
+
+<div class="mc-admin-dashboard" data-dashboard-root>
+  <div class="mc-admin-overview">
+    <section class="mc-admin-hero" aria-labelledby="mc-admin-hero-title" data-reveal>
+      <div class="mc-admin-hero-content">
+        <div class="mc-admin-hero-meta">
+          <span class="mc-admin-hero-kicker"><svg class="mc-i" aria-hidden="true"><use href="#i-pulse"/></svg>{{ current_role_label }}</span>
+          <span class="mc-admin-hero-separator" aria-hidden="true">·</span>
+          <time datetime="{% now 'Y-m-d' %}">{% now "Y-m-d" %}</time>
+        </div>
+        <h1 id="mc-admin-hero-title">{{ welcome_title }}</h1>
+        <p>{{ dashboard_user_name }}</p>
+      </div>
+      <svg class="mc-admin-hero-pulse" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60h120l18-38 26 78 22-44 14 4h200" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </section>
+
+    <section class="mc-panel mc-admin-focus" aria-labelledby="mc-admin-focus-title" data-reveal>
+      <div class="mc-admin-focus-heading">
+        <div><p class="mc-admin-kicker">{{ focus_kicker }}</p><h2 id="mc-admin-focus-title">{{ focus_title }}</h2></div>
+        <span class="mc-admin-focus-icon" aria-hidden="true"><svg class="mc-i"><use href="#i-calendar"/></svg></span>
+      </div>
+      {% if today_appointments_total %}
+      <div class="mc-admin-focus-body">
+        <div class="mc-focus-ring">
+          <svg viewBox="0 0 120 120" role="img" aria-labelledby="mc-focus-svg-title mc-focus-svg-description">
+            <title id="mc-focus-svg-title">{{ focus_svg_title }}</title>
+            <desc id="mc-focus-svg-description">{{ focus_svg_description }}</desc>
+            <circle class="mc-focus-ring-track" cx="60" cy="60" r="48" pathLength="100"/>
+            <circle class="mc-focus-ring-progress" cx="60" cy="60" r="48" pathLength="100" stroke-dasharray="{{ today_appointments_completion }} 100" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="mc-focus-ring-center"><strong>{{ today_appointments_completed }}</strong><span>{{ completed_label }}</span></div>
+        </div>
+        <div class="mc-admin-focus-summary"><strong>{{ today_appointments_total }}</strong><span>{{ appointments_today_note }}</span><span class="mc-badge mc-badge-success">{{ today_appointments_completion }}{% trans "٪" %}</span></div>
+      </div>
+      {% else %}
+      <div class="mc-admin-focus-empty"><svg class="mc-i" aria-hidden="true"><use href="#i-calendar"/></svg><p>{{ no_appointments_today }}</p></div>
+      {% endif %}
+    </section>
+  </div>
+
+  <nav class="mc-quick mc-admin-quick" aria-label="{{ quick_actions_label }}" data-reveal>
+    <a href="{% url 'patients:patient_list' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-users"/></svg>{{ patients_action_label }}</a>
+    <a href="{% url 'appointments:appointment_list' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-calendar"/></svg>{{ appointments_action_label }}</a>
+    <a href="{% url 'reception:queue' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-queue"/></svg>{{ reception_action_label }}</a>
+    <a href="{% url 'followups:followup_list' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-followup"/></svg>{{ followups_action_label }}</a>
+    <a href="{% url 'referrals:referral_list' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-refer"/></svg>{{ referrals_action_label }}</a>
+    <a href="{% url 'accounts:staff_list' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-gear"/></svg>{{ staff_action_label }}</a>
+    <a href="{% url 'billing:invoice_list' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-invoice"/></svg>{{ invoices_action_label }}</a>
+    <a href="{% url 'billing:financial_report' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-chart"/></svg>{{ financial_action_label }}</a>
+    <a href="{% url 'accounting:session_list' %}"><svg class="mc-i" aria-hidden="true"><use href="#i-wallet"/></svg>{{ accounting_action_label }}</a>
+  </nav>
+
+  <section aria-label="{{ kpi_section_label }}">
+    <div class="mc-admin-kpi-grid">
+      {% if total_patients is not None %}<div class="mc-admin-kpi" data-reveal>{% include "includes/stat_card.html" with value=total_patients label=total_patients_label icon="users" tone="purple" change=patients_change note=patients_change_note animate=1 only %}</div>{% endif %}
+      {% if total_visits is not None %}<div class="mc-admin-kpi" data-reveal>{% include "includes/stat_card.html" with value=total_visits label=total_visits_label icon="record" tone="teal" change=visits_change note=visits_change_note animate=1 only %}</div>{% endif %}
+      {% if appointments_week is not None %}<div class="mc-admin-kpi" data-reveal>{% include "includes/stat_card.html" with value=appointments_week label=appointments_week_label icon="calendar" tone="green" change=appointments_change note=appointments_change_note animate=1 only %}</div>{% endif %}
+      {% if total_doctors is not None %}<div class="mc-admin-kpi" data-reveal>{% include "includes/stat_card.html" with value=total_doctors label=doctors_label icon="steth" tone="blue" animate=1 only %}</div>{% endif %}
+      {% if total_specialties is not None %}<div class="mc-admin-kpi" data-reveal>{% include "includes/stat_card.html" with value=total_specialties label=specialties_label icon="building" tone="purple" animate=1 only %}</div>{% endif %}
+      {% if open_referrals is not None %}<div class="mc-admin-kpi" data-reveal>{% include "includes/stat_card.html" with value=open_referrals label=open_referrals_label icon="refer" tone="orange" animate=1 only %}</div>{% endif %}
+      {% if overdue_followups is not None %}<div class="mc-admin-kpi" data-reveal>{% include "includes/stat_card.html" with value=overdue_followups label=overdue_followups_label icon="followup" tone="red" animate=1 only %}</div>{% endif %}
+      {% if lab_pending_orders is not None %}<div class="mc-admin-kpi" data-reveal>{% include "includes/stat_card.html" with value=lab_pending_orders label=lab_pending_label icon="flask" tone="teal" animate=1 only %}</div>{% endif %}
+    </div>
+  </section>
+
+  {% if total_doctors is not None %}
+  <section class="mc-admin-chart-grid" aria-label="{{ kpi_section_label }}">
+    <section class="mc-panel mc-admin-panel mc-admin-span-8" aria-labelledby="mc-admin-appointments-chart-title" data-reveal>
+      <div class="mc-panel-head"><h2 id="mc-admin-appointments-chart-title"><svg class="mc-i" aria-hidden="true"><use href="#i-pulse"/></svg>{% trans "المواعيد خلال آخر 7 أيام" %}</h2></div>
+      <div class="mc-panel-body">{% include "includes/line_chart.html" with series=daily_appointments title=daily_appointments_title only %}</div>
+    </section>
+
+    {% if billed_total is not None %}
+    <section class="mc-panel mc-admin-panel mc-admin-span-4" aria-labelledby="mc-admin-collection-title" data-reveal>
+      <div class="mc-panel-head"><h2 id="mc-admin-collection-title"><svg class="mc-i" aria-hidden="true"><use href="#i-wallet"/></svg>{{ collection_chart_title }}</h2></div>
+      <div class="mc-panel-body mc-d3-finance">
+        {% if billed_total %}
+        <div class="mc-donut-wrap mc-admin-donut-wrap"><div class="mc-donut">
+          <svg viewBox="0 0 36 36" role="img" aria-labelledby="mc-collection-svg-title mc-collection-svg-description">
+            <title id="mc-collection-svg-title">{{ collection_chart_title }}</title><desc id="mc-collection-svg-description">{{ collected_share_label }}</desc>
+            <defs><linearGradient id="mcCollectionGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--seg-1)"/><stop offset="1" stop-color="var(--cyan)"/></linearGradient></defs>
+            <circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" stroke="url(#mcCollectionGradient)" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="{{ collection_ring_pct }} 100"/>
+          </svg><div class="mc-donut-center"><b>{{ collection_pct }}{% trans "٪" %}</b><span>{{ collected_share_label }}</span></div>
+        </div></div>
+        <ul class="mc-d3-finance-list">
+          <li><span><i class="mc-d3-dot mc-d3-dot-collected" aria-hidden="true"></i>{{ collected_legend_label }}</span><b>{{ collected_total|floatformat:2 }}</b></li>
+          <li><span><i class="mc-d3-dot mc-d3-dot-outstanding" aria-hidden="true"></i>{{ outstanding_legend_label }}</span><b>{{ outstanding_balance|floatformat:2 }}</b></li>
+          <li><span><i class="mc-d3-dot mc-d3-dot-billed" aria-hidden="true"></i>{{ billed_legend_label }}</span><b>{{ billed_total|floatformat:2 }}</b></li>
+        </ul>
+        {% else %}<div class="mc-empty-state"><svg class="mc-i" aria-hidden="true"><use href="#i-chart"/></svg><strong>{{ no_invoices_title }}</strong><span>{{ no_collection_note }}</span></div>{% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="mc-panel mc-admin-panel mc-admin-span-4" aria-labelledby="mc-admin-specialty-title" data-reveal>
+      <div class="mc-panel-head"><h2 id="mc-admin-specialty-title"><svg class="mc-i" aria-hidden="true"><use href="#i-building"/></svg>{{ specialty_chart_title }}</h2></div>
+      <div class="mc-panel-body">
+        {% if specialty_segments %}
+        <div class="mc-donut-wrap mc-admin-donut-wrap">
+          <div class="mc-donut">
+            <svg viewBox="0 0 36 36" role="img" aria-labelledby="mc-specialty-svg-title mc-specialty-svg-description">
+              <title id="mc-specialty-svg-title">{{ specialty_chart_title }}</title><desc id="mc-specialty-svg-description">{{ specialty_chart_description }}</desc>
+              <circle class="bg" cx="18" cy="18" r="15"/>
+              {% for seg in specialty_segments %}<circle class="seg" cx="18" cy="18" r="15" pathLength="100" stroke="{{ seg.color }}" stroke-dasharray="{{ seg.pct }} 100" stroke-dashoffset="-{{ seg.offset }}"/>{% endfor %}
+            </svg>
+            <div class="mc-donut-center"><b>{{ specialty_total }}</b><span>{{ appointment_unit }}</span></div>
+          </div>
+          <ul class="mc-legend">{% for seg in specialty_segments %}<li><i style="background:{{ seg.color }}" aria-hidden="true"></i><span>{{ seg.label }} · {{ seg.pct_label }}{% trans "٪" %} ({{ seg.count }})</span></li>{% endfor %}</ul>
+        </div>
+        {% else %}<div class="mc-empty-state"><svg class="mc-i" aria-hidden="true"><use href="#i-chart"/></svg><strong>{{ no_specialty_appointments }}</strong><span>{{ specialty_empty_note }}</span></div>{% endif %}
+      </div>
+    </section>
+
+    <section class="mc-panel mc-admin-panel mc-admin-span-4" aria-labelledby="mc-admin-clinics-title" data-reveal>
+      <div class="mc-panel-head"><h2 id="mc-admin-clinics-title"><svg class="mc-i" aria-hidden="true"><use href="#i-building"/></svg>{{ clinic_performance_title }}</h2></div>
+      <div class="mc-panel-body mc-admin-clinic-list">
+        {% for c in clinic_performance %}
+        <div class="mc-admin-clinic-row"><div class="mc-admin-clinic-heading"><strong>{{ c.name }}</strong><b>{{ c.rate }}{% trans "٪" %}</b></div><div class="mc-progress" role="progressbar" aria-label="{{ c.name }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ c.rate }}"><span style="width:{{ c.rate }}%"></span></div><small>{{ c.completed }} {{ clinic_completed_label }} {{ c.total }} {{ appointment_unit }}</small></div>
+        {% empty %}<div class="mc-empty-state"><svg class="mc-i" aria-hidden="true"><use href="#i-building"/></svg><strong>{{ no_clinic_appointments }}</strong></div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="mc-panel mc-admin-panel mc-admin-span-4" aria-labelledby="mc-admin-gender-title" data-reveal>
+      <div class="mc-panel-head"><h2 id="mc-admin-gender-title"><svg class="mc-i" aria-hidden="true"><use href="#i-users"/></svg>{{ gender_chart_title }}</h2></div>
+      <div class="mc-panel-body">
+        {% if gender_split %}
+        <div class="mc-donut-wrap mc-admin-donut-wrap"><div class="mc-donut">
+          <svg viewBox="0 0 36 36" role="img" aria-labelledby="mc-gender-svg-title mc-gender-svg-description">
+            <title id="mc-gender-svg-title">{{ patients_gender_title }}</title><desc id="mc-gender-svg-description">{{ gender_chart_title }}</desc>
+            <circle class="bg" cx="18" cy="18" r="15"/><circle class="seg" cx="18" cy="18" r="15" pathLength="100" stroke="var(--seg-2)" stroke-dasharray="{{ gender_split.male_pct }} 100"/><circle class="seg" cx="18" cy="18" r="15" pathLength="100" stroke="var(--seg-5)" stroke-dasharray="{{ gender_split.female_pct }} 100" stroke-dashoffset="-{{ gender_split.male_pct }}"/>
+          </svg><div class="mc-donut-center"><b>{{ gender_split.total }}</b><span>{{ patient_unit }}</span></div>
+        </div><ul class="mc-legend mc-admin-legend"><li><i class="mc-admin-legend-male" aria-hidden="true"></i><span>{{ male_label }} · {{ gender_split.male_pct }}{% trans "٪" %} ({{ gender_split.male }})</span></li><li><i class="mc-admin-legend-female" aria-hidden="true"></i><span>{{ female_label }} · {{ gender_split.female_pct }}{% trans "٪" %} ({{ gender_split.female }})</span></li></ul></div>
+        {% else %}<div class="mc-empty-state"><svg class="mc-i" aria-hidden="true"><use href="#i-users"/></svg><strong>{{ no_registered_patients }}</strong></div>{% endif %}
+      </div>
+    </section>
+
+    <section class="mc-panel mc-admin-panel mc-admin-span-12" aria-labelledby="mc-admin-activities-title" data-reveal>
+      <div class="mc-panel-head"><h2 id="mc-admin-activities-title"><svg class="mc-i" aria-hidden="true"><use href="#i-followup"/></svg>{{ activities_title }}</h2></div>
+      <div class="mc-panel-body mc-admin-activity-list">
+        {% for a in recent_activities %}
+        <div class="mc-activity"><span class="mc-activity-icon k-{{ a.kind }}" aria-hidden="true"><svg class="mc-i">{% if a.kind == "patient" %}<use href="#i-user"/>{% elif a.kind == "appointment" %}<use href="#i-calendar"/>{% elif a.kind == "visit" %}<use href="#i-record"/>{% elif a.kind == "referral" %}<use href="#i-refer"/>{% else %}<use href="#i-followup"/>{% endif %}</svg></span><span class="mc-activity-text">{{ a.text }}</span><small>{% trans "منذ" %} {{ a.when|timesince }}</small></div>
+        {% empty %}<div class="mc-empty-state"><svg class="mc-i" aria-hidden="true"><use href="#i-followup"/></svg><strong>{% trans "لا توجد أنشطة بعد" %}</strong><span>{{ no_activities_note }}</span></div>
+        {% endfor %}
+      </div>
+    </section>
+
+  </section>
+  {% endif %}
+</div>

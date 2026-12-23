@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "مراجعة الوصول الطارئ" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "السجل الموحّد" as page_chip %}{% trans "مراجعة الوصول الطارئ" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle="" %}
+<div class="table-responsive-mc">
+  <table class="table align-middle mc-table-stack">
+    <thead><tr><th>{% trans "المستخدم" %}</th><th>{% trans "السبب" %}</th><th>{% trans "الوقت" %}</th><th>{% trans "الحالة" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for e in events %}<tr>
+      <td data-label="{% trans 'المستخدم' %}">{{ e.user.get_full_name|default:e.user.username }}</td>
+      <td data-label="{% trans 'السبب' %}">{{ e.reason }}</td>
+      <td data-label="{% trans 'الوقت' %}">{{ e.created_at|date:"Y-m-d H:i" }}</td>
+      <td data-label="{% trans 'الحالة' %}">{% if e.reviewed_at %}{% trans "تمت المراجعة" %}{% else %}{% trans "بانتظار المراجعة" %}{% endif %}</td>
+      <td class="text-end">{% if not e.reviewed_at %}<form method="post" action="{% url 'unified_record:emergency_review' e.pk %}">{% csrf_token %}<button class="btn btn-sm btn-primary" type="submit">{% trans "تسجيل المراجعة" %}</button></form>{% endif %}</td>
+    </tr>{% empty %}<tr><td colspan="5" class="text-center text-muted">{% trans "لا توجد حالات وصول طارئ." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+</div>
+{% endblock %}

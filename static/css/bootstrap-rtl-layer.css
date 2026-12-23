@@ -1,0 +1,2 @@
+@layer bs-fix, vendor, reset, tokens, base, layout, components, utilities, overrides, legacy, system;
+@import url("../vendor/bootstrap/bootstrap.rtl.min.css") layer(vendor);

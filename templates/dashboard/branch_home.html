@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "لوحة مدير الفرع" %}{% endblock %}
+{% block content %}
+<div class="mc-role-dashboard">
+{% trans "لوحة مدير الفرع" as h1 %}{% trans "بيانات فرعك فقط: المرضى والمواعيد والفواتير والصندوق والموظفون." as h2 %}
+{% include "includes/role_hero.html" with hero_chip=h1 hero_text=h2 %}
+<p class="mb-3"><strong>{{ branch_name }}</strong></p>
+{% if viewing_as_admin %}
+<section class="mc-panel mb-3"><div class="mc-panel-body d-flex flex-wrap align-items-center gap-2 justify-content-between">
+  <div>{% trans "تعرض هذا الفرع بصفتك مدير النظام." %}
+    {% trans "مدير الفرع:" %} {% for m in branch_managers %}<strong>{{ m.get_full_name|default:m.username }}</strong>{% if not forloop.last %}، {% endif %}{% empty %}{% trans "لا يوجد" %}{% endfor %}</div>
+  <form method="post" action="{% url 'dashboard:switch_branch' %}" data-no-busy>{% csrf_token %}
+    <input type="hidden" name="branch" value="all"><input type="hidden" name="next" value="{% url 'dashboard:home' %}">
+    <button type="submit" class="btn btn-outline-primary btn-sm">{% trans "العودة لنظرة كل الفروع" %}</button></form>
+</div></section>
+{% endif %}
+<div class="mc-role-kpi-grid">
+  {% trans "مرضى الفرع" as l1 %}{% trans "مواعيد اليوم" as l2 %}{% trans "في قائمة الانتظار" as l3 %}{% trans "فواتير غير مسددة" as l4 %}{% trans "تحصيل اليوم" as l5 %}{% trans "موظفو الفرع" as l6 %}
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=branch_patients label=l1 icon="users" tone="blue" %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=branch_today_appointments label=l2 icon="calendar" tone="green" %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=branch_waiting label=l3 icon="queue" tone="purple" %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=branch_unpaid label=l4 icon="invoice" tone="teal" %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=branch_collected_today label=l5 icon="wallet" tone="green" %}</div>
+  <div class="mc-admin-kpi">{% include "includes/stat_card.html" with value=branch_staff_count label=l6 icon="users" tone="blue" %}</div>
+</div>
+<section class="mc-panel mt-3"><div class="mc-panel-body">
+  {% if branch_open_session %}<span class="mc-badge mc-badge-info">{% trans "صندوق الفرع مفتوح" %}</span>{% else %}<span class="mc-badge">{% trans "لا توجد وردية صندوق مفتوحة" %}</span>{% endif %}
+</div></section>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "الباقات" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "مالك المنصة" as page_chip %}{% trans "الباقات والأسعار" as page_title %}{% trans "إضافة باقة" as add_label %}{% url 'platform_console:plan_add' as add_url %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title action_url=add_url action_label=add_label %}
+<section class="mc-panel"><div class="table-responsive-mc"><table class="table align-middle mc-table-stack">
+<thead><tr><th>{% trans "الباقة" %}</th><th>{% trans "الدورة" %}</th><th>{% trans "الأسعار" %}</th><th>{% trans "الحالة" %}</th><th></th></tr></thead>
+<tbody>{% for p in plans %}<tr><td data-label="{% trans 'الباقة' %}">{{ p.name }}</td><td data-label="{% trans 'الدورة' %}">{{ p.get_period_display|choice_label }}</td>
+<td data-label="{% trans 'الأسعار' %}">{% for pr in p.prices.all %}<span dir="ltr">{{ pr.amount }} {{ pr.currency }}</span>{% if not forloop.last %} | {% endif %}{% endfor %}</td>
+<td data-label="{% trans 'الحالة' %}">{% if p.is_active %}{% trans "فعّالة" %}{% else %}{% trans "معطّلة" %}{% endif %}</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'platform_console:plan_edit' p.pk %}">{% trans "تعديل" %}</a></td></tr>
+{% empty %}<tr><td colspan="5" class="text-muted">{% trans "لا باقات بعد." %}</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}

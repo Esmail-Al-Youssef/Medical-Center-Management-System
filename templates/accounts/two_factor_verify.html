@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "التحقق بخطوتين | مركزنا الطبي" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "الأمان" as page_chip %}{% trans "أدخل رمز التحقق" as page_title %}{% trans "افتح تطبيق المصادقة على هاتفك وأدخل الرمز المكوّن من 6 أرقام." as page_sub %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow">
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">{% include "includes/form_field.html" with field=form.code %}</div>
+        {% url 'accounts:logout' as dummy %}{% trans "تأكيد" as save_text %}<div class="mc-form-foot"><button type="submit" class="btn btn-primary px-4">{{ save_text }}</button></div>
+    </form>
+    <div class="mc-panel-body border-top"><small class="text-muted">{% trans "فقدت هاتفك؟ أدخل أحد رموز الاسترداد بدل الرمز، أو اطلب من مدير النظام تعطيل التحقق بخطوتين لحسابك." %}</small></div>
+</section>
+</div>
+{% endblock %}

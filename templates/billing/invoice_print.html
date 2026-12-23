@@ -1,0 +1,16 @@
+{% extends "dashboard/print_base.html" %}
+{% load i18n ui_i18n %}
+{% block print_title %}{% trans "فاتورة" %} #{{ invoice.pk }}{% endblock %}
+{% block print_header %}{% trans "فاتورة" %} #{{ invoice.pk }}{% endblock %}
+{% block print_content %}
+<p>{% trans "المريض:" %} <strong>{{ invoice.patient.full_name }}</strong> · <span dir="ltr">{{ invoice.patient.medical_number }}</span><br>{% trans "التاريخ:" %} {{ invoice.created_at|date:"Y-m-d" }} · {% trans "الحالة:" %} {{ invoice.get_status_display|choice_label }}</p>
+<table><thead><tr><th>{% trans "الوصف" %}</th><th>{% trans "الكمية" %}</th><th>{% trans "سعر الوحدة" %}</th><th>{% trans "المجموع" %}</th></tr></thead><tbody>
+{% for item, line in rows %}<tr><td>{{ item.description }}</td><td>{{ item.quantity }}</td><td>{{ item.unit_price }}</td><td>{{ line }}</td></tr>{% endfor %}
+</tbody><tfoot>
+<tr><th colspan="3">{% trans "الإجمالي" %}</th><th>{{ total }}</th></tr>
+<tr><th colspan="3">{% trans "المدفوع" %}</th><th>{{ paid }}</th></tr>
+<tr><th colspan="3">{% trans "المتبقي" %}</th><th>{{ due }}</th></tr>
+</tfoot></table>
+{% if payments %}<h3>{% trans "الدفعات" %}</h3><table><thead><tr><th>{% trans "التاريخ" %}</th><th>{% trans "الطريقة" %}</th><th>{% trans "المبلغ" %}</th></tr></thead><tbody>
+{% for p in payments %}<tr><td>{{ p.paid_at|date:"Y-m-d H:i" }}</td><td>{{ p.get_method_display|choice_label }}</td><td>{{ p.amount }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% endblock %}

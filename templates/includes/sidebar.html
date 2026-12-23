@@ -1,0 +1,70 @@
+{% load i18n ui_i18n %}
+{# الشريط الجانبي: يتطلب السياق nav_app_name من core.context_processors #}
+<aside id="appSidebar" class="mc-sidebar collapse" aria-label="{% trans 'القائمة الجانبية الرئيسية' %}">
+    <div class="mc-sidebar-inner">
+        <div class="mc-brand-row">
+            <a class="d-flex align-items-center gap-2 text-decoration-none" href="{% url 'dashboard:home' %}">
+                {% if clinic.has_logo %}<img class="mc-logo" src="{% url 'clinic_logo' %}?b={{ clinic.branch_id }}" alt="" style="object-fit:contain">{% else %}<svg class="mc-logo" aria-hidden="true"><use href="#i-logo"/></svg>{% endif %}
+                <span><span class="mc-brand-name d-block">{{ clinic.display_name }}</span><span class="mc-brand-sub">{% trans "نظام إدارة المركز الطبي" %}</span></span>
+            </a>
+            <button class="mc-sidebar-close" type="button" data-bs-toggle="collapse" data-bs-target="#appSidebar" aria-label="{% trans 'إغلاق القائمة' %}"><svg class="mc-i"><use href="#i-close"/></svg></button>
+        </div>
+
+        <div class="mc-user-card">
+            <a class="mc-user-avatar mc-user-avatar--lg" href="{% url 'accounts:profile' %}" title="{% trans 'الملف الشخصي' %}" aria-label="{% trans 'الملف الشخصي' %}">{% if user.avatar %}<img src="{% url 'accounts:avatar' user.pk %}?v={{ user.avatar.name|urlencode }}" alt="">{% else %}{{ user.get_full_name|default:user.username|slice:":1"|upper }}{% endif %}</a>
+            <div class="mc-user-name">{{ user.get_full_name|default:user.username }}</div>
+            <div class="mc-user-role">{{ user.get_role_display|choice_label }}</div>
+            <span class="mc-online">{% trans "متصل" %}</span>
+        </div>
+
+        <div class="mc-sidebar-heading">{% trans "القائمة الرئيسية" %}</div>
+        <nav><ul class="nav flex-column gap-1">
+            <li class="nav-item"><a class="nav-link {% if nav_app_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard:home' %}"><svg class="mc-i"><use href="#i-home"/></svg>{% trans "لوحة التحكم" %}</a></li>
+            {% if request.user.role == "PATIENT" %}
+            <li class="nav-item"><a class="nav-link {% if nav_app_name == 'portal' %}active{% endif %}" href="{% url 'portal:home' %}"><svg class="mc-i"><use href="#i-users"/></svg>{% trans "بوابتي" %}</a></li>
+            {% endif %}
+            {% if mod_nav.patients %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'patients' %}active{% endif %}" href="{% url 'patients:patient_list' %}"><svg class="mc-i"><use href="#i-users"/></svg>{% trans "المرضى" %}</a></li>{% endif %}
+            {% if request.user.role == "DOCTOR" %}<li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'patient_lookup' %}active{% endif %}" href="{% url 'patients:patient_lookup' %}"><svg class="mc-i"><use href="#i-search"/></svg>{% trans "بحث عن مريض" %}</a></li>{% endif %}
+            {% if mod_nav.appointments %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'appointments' %}active{% endif %}" href="{% url 'appointments:appointment_list' %}"><svg class="mc-i"><use href="#i-calendar"/></svg>{% if request.user.role == "DOCTOR" or request.user.role == "NURSE" %}{% trans "مواعيدي" %}{% else %}{% trans "المواعيد" %}{% endif %}</a></li>{% endif %}
+            {% if mod_nav.referrals %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'referrals' %}active{% endif %}" href="{% url 'referrals:referral_list' %}"><svg class="mc-i"><use href="#i-refer"/></svg>{% trans "التحويلات" %}</a></li>{% endif %}
+            {% if mod_nav.followups %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'followups' %}active{% endif %}" href="{% url 'followups:followup_list' %}"><svg class="mc-i"><use href="#i-followup"/></svg>{% trans "المتابعات" %}</a></li>{% endif %}
+            {% if mod_nav.laboratory %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'laboratory' %}active{% endif %}" href="{% url 'laboratory:order_list' %}"><svg class="mc-i"><use href="#i-flask"/></svg>{% trans "المختبر" %}</a></li>{% endif %}
+            {% if mod_nav.pharmacy %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'pharmacy' %}active{% endif %}" href="{% url 'pharmacy:dashboard' %}"><svg class="mc-i"><use href="#i-pill"/></svg>{% trans "الصيدلية" %}</a></li>{% endif %}
+            {% if mod_nav.radiology %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'radiology' %}active{% endif %}" href="{% url 'radiology:order_list' %}"><svg class="mc-i"><use href="#i-scan"/></svg>{% trans "الأشعة" %}</a></li>{% endif %}
+            {% if mod_nav.reception %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'reception' %}active{% endif %}" href="{% url 'reception:queue' %}"><svg class="mc-i"><use href="#i-queue"/></svg>{% trans "الاستقبال والانتظار" %}</a></li>{% endif %}
+            {% if mod_nav.billing or mod_nav.accounting %}
+            <li class="mc-sidebar-divider"></li><li class="mc-sidebar-label">{% trans "المالية" %}</li>
+            {% if mod_nav.billing %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'billing' %}active{% endif %}" href="{% url 'billing:invoice_list' %}"><svg class="mc-i"><use href="#i-invoice"/></svg>{% trans "فواتير المرضى" %}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'billing:financial_report' %}"><svg class="mc-i"><use href="#i-chart"/></svg>{% trans "التقارير المالية" %}</a></li>{% endif %}
+            {% if mod_nav.accounting %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'accounting' %}active{% endif %}" href="{% url 'accounting:session_list' %}"><svg class="mc-i"><use href="#i-wallet"/></svg>{% trans "المحاسبة والصندوق" %}</a></li>
+            {% if not is_branch_mgr or mgr_feat.catalogs %}<li class="nav-item"><a class="nav-link" href="{% url 'accounting:supplier_bill_list' %}"><svg class="mc-i"><use href="#i-truck"/></svg>{% trans "ذمم الموردين" %}</a></li>{% endif %}{% endif %}
+            {% if mod_nav.billing and not is_branch_mgr or mod_nav.billing and mgr_feat.catalogs %}<li class="nav-item"><a class="nav-link" href="{% url 'pharmacy:medication_pricing_list' %}"><svg class="mc-i"><use href="#i-tag"/></svg>{% trans "تسعير الأدوية" %}</a></li>{% endif %}
+            {% endif %}
+            {% if request.user.role == "ADMIN" %}
+            <li class="mc-sidebar-divider"></li><li class="mc-sidebar-label">{% trans "الإدارة" %}</li>
+            {% if not is_branch_mgr or mgr_feat.departments %}
+            <li class="nav-item"><a class="nav-link {% if nav_app_name == 'departments' %}active{% endif %}" href="{% url 'departments:doctor_list' %}"><svg class="mc-i"><use href="#i-steth"/></svg>{% trans "الأطباء والأقسام" %}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'departments:nurse_list' %}"><svg class="mc-i"><use href="#i-user"/></svg>{% trans "ملفات التمريض" %}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'departments:clinic_list' %}"><svg class="mc-i"><use href="#i-building"/></svg>{% trans "العيادات" %}</a></li>
+            {% endif %}
+            {% if not is_branch_mgr or mgr_feat.catalogs %}<li class="nav-item"><a class="nav-link" href="{% url 'departments:specialty_list' %}"><svg class="mc-i"><use href="#i-record"/></svg>{% trans "التخصصات" %}</a></li>{% endif %}
+            {% if not is_branch_mgr or mgr_feat.staff %}<li class="nav-item"><a class="nav-link" href="{% url 'accounts:staff_list' %}"><svg class="mc-i"><use href="#i-gear"/></svg>{% if is_branch_mgr %}{% trans "موظفو الفرع" %}{% else %}{% trans "إدارة المستخدمين" %}{% endif %}</a></li>{% endif %}
+            {% if not is_branch_mgr or mgr_feat.staff %}<li class="nav-item"><a class="nav-link" href="{% url 'accounts:staff_trash' %}"><svg class="mc-i"><use href="#i-trash"/></svg>{% trans "سلة المحذوفات" %}</a></li>{% endif %}
+            {% if not is_branch_mgr or mgr_feat.passwords %}<li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'password_admin_list' or request.resolver_match.url_name == 'password_admin_detail' %}active{% endif %}" href="{% url 'accounts:password_admin_list' %}"><svg class="mc-i"><use href="#i-key"/></svg>{% trans "كلمات المرور" %}</a></li>{% endif %}
+            {% if not is_branch_mgr or mgr_feat.audit %}<li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'audit_log' %}active{% endif %}" href="{% url 'dashboard:audit_log' %}"><svg class="mc-i"><use href="#i-clock"/></svg>{% trans "سجل النشاط" %}</a></li>{% endif %}
+            {% if not is_branch_mgr %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'platform_console' %}active{% endif %}" href="{% url 'platform_console:overview' %}"><svg class="mc-i"><use href="#i-building"/></svg>{% trans "لوحة مالك المنصة" %}</a></li>{% else %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'subscriptions' %}active{% endif %}" href="{% url 'subscriptions:my_subscription' %}"><svg class="mc-i"><use href="#i-badge"/></svg>{% trans "اشتراك المستشفى" %}</a></li>{% if is_primary_manager %}<li class="nav-item"><a class="nav-link {% if nav_app_name == 'tenancy' %}active{% endif %}" href="{% url 'tenancy:assistant_list' %}"><svg class="mc-i"><use href="#i-users"/></svg>{% trans "المديرون المساعدون" %}</a></li>{% endif %}{% endif %}
+            {% if not is_branch_mgr %}<li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'hospital_list' or request.resolver_match.url_name == 'hospital_add' or request.resolver_match.url_name == 'hospital_edit' %}active{% endif %}" href="{% url 'dashboard:hospital_list' %}"><svg class="mc-i"><use href="#i-hospital"/></svg>{% trans "المشافي والمحافظات" %}</a></li>{% endif %}
+            {% if not is_branch_mgr or mgr_feat.identity %}<li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'clinic_settings' %}active{% endif %}" href="{% url 'dashboard:clinic_settings' %}"><svg class="mc-i"><use href="#i-badge"/></svg>{% if is_branch_mgr %}{% trans "هوية الفرع" %}{% else %}{% trans "هوية المركز" %}{% endif %}</a></li>{% endif %}
+            {% if not is_branch_mgr or mgr_feat.permissions %}<li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'role_permissions' %}active{% endif %}" href="{% url 'dashboard:role_permissions' %}"><svg class="mc-i"><use href="#i-sliders"/></svg>{% if is_branch_mgr %}{% trans "صلاحيات الأدوار" %}{% else %}{% trans "صلاحيات مدراء الفروع" %}{% endif %}</a></li>{% endif %}
+            {% endif %}
+            {% if request.user.role == "ADMIN" and not is_branch_mgr or is_branch_mgr and mgr_feat.reports or request.user.role == "ACCOUNTANT" %}<li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}" href="{% url 'dashboard:reports' %}"><svg class="mc-i"><use href="#i-pulse"/></svg>{% trans "التقارير" %}</a></li>{% endif %}
+            <li class="nav-item"><a class="nav-link {% if nav_app_name == 'notifications' %}active{% endif %}" href="{% url 'notifications:notification_list' %}"><svg class="mc-i"><use href="#i-bell"/></svg>{% trans "الإشعارات" %}</a></li>
+        </ul></nav>
+
+        <div class="mc-sidebar-foot">
+            <a class="nav-link" href="{% url 'accounts:password_change' %}"><svg class="mc-i"><use href="#i-shield"/></svg>{% trans "تغيير كلمة المرور" %}</a>
+            <form method="post" action="{% url 'accounts:logout' %}" data-logout data-logout-text="{% trans 'جارٍ تسجيل الخروج…' %}">{% csrf_token %}<button type="submit" class="mc-logout-btn"><svg class="mc-i"><use href="#i-logout"/></svg>{% trans "تسجيل الخروج" %}</button></form>
+        </div>
+    </div>
+</aside>
+<div class="mc-sidebar-backdrop" data-bs-toggle="collapse" data-bs-target="#appSidebar" aria-hidden="true"></div>

@@ -1,0 +1,13 @@
+{% load i18n %}
+{# حقل اختيار متعدد على شكل شرائح. field = حقل ModelMultipleChoiceField بعنصر CheckboxSelectMultiple. #}
+{# عند خلو القائمة: empty_text + empty_url + empty_label تظهر رسالة برابط للإضافة. #}
+<div class="mc-field{% if field.errors %} has-error{% endif %}">
+    <label id="{{ field.auto_id }}_label">{{ field.label }}{% if field.field.required %}<span class="mc-field-required" aria-hidden="true">*</span>{% endif %}</label>
+    {% if field.field.queryset.exists %}
+    <div class="mc-chip-grid" role="group" aria-labelledby="{{ field.auto_id }}_label">{% for choice in field %}<label class="mc-chip" for="{{ choice.id_for_label }}">{{ choice.tag }}<span>{{ choice.choice_label }}</span></label>{% endfor %}</div>
+    {% else %}
+    <div class="mc-chip-empty" role="status"><span>{{ empty_text }}</span>{% if empty_url %}<a class="btn btn-sm btn-primary" href="{{ empty_url }}">{{ empty_label }}</a>{% endif %}</div>
+    {% endif %}
+    {% if field.help_text %}<div class="mc-field-help">{{ field.help_text }}</div>{% endif %}
+    {% for error in field.errors %}<div class="mc-field-error" role="alert">{{ error }}</div>{% endfor %}
+</div>

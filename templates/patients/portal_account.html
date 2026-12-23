@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% trans "حساب بوابة المريض" %}{% endblock %}
+{% block content %}
+<div class="mc-module-page">
+{% trans "بوابة المريض" as page_chip %}{% trans "حساب بوابة المريض" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=patient.full_name %}
+<section class="mc-panel mc-form-panel mc-form-panel--narrow">
+  <div class="mc-panel-body">
+  {% if temp_password %}
+    <div class="alert alert-warning">
+      <p>{% trans "تم إنشاء الحساب. سلّم المريض هذه البيانات الآن؛ لن تظهر كلمة المرور مرة أخرى، وسيُطلب منه تغييرها عند أول دخول." %}</p>
+      <p>{% trans "اسم المستخدم" %}: <strong dir="ltr">{{ new_username }}</strong></p>
+      <p>{% trans "كلمة المرور المؤقتة" %}: <strong class="mc-secret" dir="ltr">{{ temp_password }}</strong></p>
+    </div>
+  {% elif activation_code %}
+    <div class="alert alert-warning">
+      <p>{% trans "سلّم المريض هذا الرمز مطبوعاً. لن يظهر مرة أخرى وينتهي بعد 7 أيام ويُستخدم مرة واحدة." %}</p>
+      <p>{% trans "الرمز" %}: <strong class="mc-secret" dir="ltr" style="font-size:1.6rem;letter-spacing:.15em">{{ activation_code }}</strong></p>
+      <p>{% trans "يفعّل المريض حسابه من رابط بوابة المريض بالرقم الوطني أو الرقم الطبي مع هذا الرمز." %}</p>
+      <button type="button" class="btn btn-outline-secondary" data-print-trigger>{% trans "طباعة" %}</button>
+    </div>
+  {% elif patient.user %}
+    <p>{% trans "الحساب المرتبط" %}: <strong dir="ltr">{{ patient.user.username }}</strong></p>
+    <form method="post" data-confirm="{% trans 'إلغاء الحساب؟' %}">{% csrf_token %}<input type="hidden" name="action" value="unlink"><button class="btn btn-outline-danger">{% trans "إلغاء حساب البوابة" %}</button></form>
+  {% else %}
+    <p class="text-muted">{% trans "أنشئ حساباً ليتمكن المريض من رؤية مواعيده ونتائجه وفواتيره." %}</p>
+    <form method="post" class="mb-4">{% csrf_token %}<input type="hidden" name="action" value="code">
+      <p>{% trans "الأفضل: أصدر رمز تفعيل للمريض ليفعّل حسابه بنفسه من بيته." %}</p>
+      <button class="btn btn-primary">{% trans "إصدار رمز تفعيل" %}</button></form>
+    <hr>
+    <p class="text-muted">{% trans "أو أنشئ الحساب مباشرة بكلمة مرور مؤقتة:" %}</p>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="create">
+      <label for="pu">{% trans "اسم المستخدم" %}</label><input id="pu" name="username" class="form-control mb-3" dir="ltr" required maxlength="150">
+      <button class="btn btn-primary">{% trans "إنشاء الحساب" %}</button></form>
+  {% endif %}
+  <a class="btn btn-link mt-3" href="{% url 'patients:patient_detail' patient.pk %}">{% trans "عودة إلى الملف" %}</a>
+  </div>
+</section>
+</div>
+{% endblock %}
+{% block extra_js %}<script type="module" src="{% static 'js/print.js' %}" defer></script>{% endblock %}

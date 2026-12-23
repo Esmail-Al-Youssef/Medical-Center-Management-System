@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "جدولة موعد التحويل" %}{% endblock %}
+{% block content %}
+<div class="referrals-page mc-module-page">
+{% trans "التحويلات الطبية" as page_chip %}{% trans "جدولة موعد التحويل" as page_title %}{% with i18n_patient=referral.patient.full_name i18n_doctor=referral.target_doctor %}{% blocktrans with patient=i18n_patient doctor=i18n_doctor asvar page_sub %}المريض: {{ patient }} · الطبيب المستقبِل: {{ doctor }}{% endblocktrans %}{% endwith %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title subtitle=page_sub %}
+<div class="alert alert-info" role="note">{% trans "سيتم إنشاء الموعد وربطه بالتحويل تلقائياً. لا يمكن تغيير المريض أو الطبيب أو التخصص من هذه الصفحة." %}</div>
+<section class="mc-panel mc-form-panel">
+    <div class="mc-panel-head"><h2>{% trans "بيانات الموعد" %}</h2></div>
+    <form method="post" novalidate class="mc-panel-body">{% csrf_token %}
+        {% include "includes/form_errors.html" %}
+        <div class="mc-form-grid">{% for field in form %}<div>{% include "includes/form_field.html" %}</div>{% endfor %}</div>
+        <div class="mc-form-foot"><button type="submit" class="btn btn-primary px-4">{% trans "إنشاء الموعد وربطه بالتحويل" %}</button><a href="{% url 'referrals:referral_detail' referral.pk %}" class="btn btn-outline-secondary">{% trans "رجوع" %}</a></div>
+    </form>
+</section>
+</div>
+{% endblock %}

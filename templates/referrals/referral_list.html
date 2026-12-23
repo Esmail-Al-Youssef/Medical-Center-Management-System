@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n ui_i18n %}
+{% block title %}{% trans "التحويلات الطبية" %}{% endblock %}
+{% block content %}
+<div class="referrals-page mc-module-page">
+{% trans "التحويلات الطبية" as page_chip %}{% trans "التحويلات الطبية" as page_title %}
+{% include "includes/page_header.html" with chip=page_chip title=page_title %}
+<section class="mc-panel">
+    <div class="mc-panel-head"><h2>{% trans "سجل التحويلات" %}</h2></div>
+    {% if referrals %}
+    <div class="table-responsive-mc">
+        <table class="table table-hover align-middle mc-table-stack">
+            <thead><tr><th>{% trans "المريض" %}</th><th>{% trans "الطبيب المحوِّل" %}</th><th>{% trans "التخصص المطلوب" %}</th><th>{% trans "الحالة" %}</th><th>{% trans "الأولوية" %}</th><th class="text-end"><span class="visually-hidden">{% trans "الإجراء" %}</span></th></tr></thead>
+            <tbody>
+            {% for referral in referrals %}
+                <tr>
+                    <td data-label="{% trans 'المريض' %}"><strong>{{ referral.patient.full_name }}</strong></td>
+                    <td data-label="{% trans 'الطبيب المحوِّل' %}">{{ referral.referring_doctor }}</td>
+                    <td data-label="{% trans 'التخصص المطلوب' %}">{{ referral.target_specialty }}</td>
+                    <td data-label="{% trans 'الحالة' %}">                        {% include "includes/referral_status_badge.html" %}</td>
+                    <td data-label="{% trans 'الأولوية' %}">{{ referral.get_priority_display|choice_label }}</td>
+                    <td data-label="{% trans 'الإجراء' %}" class="text-end"><a href="{% url 'referrals:referral_detail' referral.pk %}" class="btn btn-sm btn-outline-primary">{% trans "عرض" %}</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    {% trans "لا توجد تحويلات لعرضها حالياً." as msg %}{% include "includes/empty_state.html" with icon="refer" text=msg %}
+    {% endif %}
+</section>
+</div>
+{% endblock %}
